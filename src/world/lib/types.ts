@@ -63,6 +63,7 @@ export interface Inspect {
   provenance: Fact[];
   image?: { url: string; credit: string; link: string };
   about?: { text: string; url: string; source: string };
+  links?: { label: string; href: string; external?: boolean }[];
   loading?: boolean;
 }
 export interface Coverage {

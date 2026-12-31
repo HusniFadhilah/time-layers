@@ -17,6 +17,8 @@ import { cx } from "./ui";
 import { setUiLang } from "@/world/i18n/translate";
 import { useTr } from "@/components/ui";
 import { Home, LangSwitch } from "./Host";
+import { HistoryChip } from "./Records";
+import { parseShare } from "@/world/lib/share";
 import { ArrowRight, LoaderCircle, MoveHorizontal } from "lucide-react";
 
 export interface Actions {
@@ -102,6 +104,17 @@ export default function App() {
   useEffect(() => {
     if (!engine || linked.current) return;
     linked.current = true;
+    const shared = parseShare(location.search);
+    if (shared) {
+      const { cam, history } = shared;
+      S().set({ started: true, mode: "drone", panel: null, history });
+      daylight(cam.lon, cam.lat);
+      engine.setCam(cam);
+      engine.focus(true);
+      void discover();
+      void aerial(cam.lon, cam.lat);
+      return;
+    }
     const q = new URLSearchParams(location.search),
       lat = Number(q.get("lat") ?? NaN),
       lon = Number(q.get("lon") ?? NaN);
@@ -149,6 +162,7 @@ export default function App() {
         <div className="pointer-events-none absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full bg-snow/80 shadow-[0_0_0_1.5px_rgba(8,12,20,.5)]" />
       )}
       <div aria-live="polite" className="pointer-events-none absolute inset-x-0 top-[72px] z-50 flex flex-col items-center gap-2 px-3">
+        <HistoryChip />
         {busy && (
           <div className="glass rise flex items-center gap-2.5 rounded-full px-4 py-2 text-[13px]">
             <LoaderCircle size={15} className="animate-spin text-ice" />

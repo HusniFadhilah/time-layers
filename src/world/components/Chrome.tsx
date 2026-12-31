@@ -20,11 +20,13 @@ import {
   Settings,
   SplitSquareHorizontal,
   Sun,
+  Share2,
 } from "lucide-react";
 import { S, useStore, type Panel } from "@/world/lib/store";
 import type { Mode } from "@/world/lib/types";
 import { fmtDist, fmtLL, solarPosition } from "@/world/lib/geo";
 import type { Actions } from "./App";
+import { shareUrl } from "@/world/lib/share";
 import { cx } from "./ui";
 
 export const MODES: [Mode, string, typeof Globe][] = [
@@ -137,6 +139,19 @@ export function Rail({ a }: { a: Actions }) {
       S().say("The screenshot could not be created.");
     }
   };
+  const share = async () => {
+    const url = shareUrl(location.origin, e.cam(), S().history);
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "TIME LAYERS 3D", url });
+      else {
+        await navigator.clipboard.writeText(url);
+        S().say("Link to this view copied.");
+      }
+    } catch (x) {
+      // Closing the share sheet is not a failure.
+      if ((x as Error).name !== "AbortError") S().say(url);
+    }
+  };
   const full = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else document.documentElement.requestFullscreen?.().catch(() => S().say("Fullscreen is not available in this browser."));
@@ -187,6 +202,9 @@ export function Rail({ a }: { a: Actions }) {
       <div className="glass pointer-events-auto flex flex-col rounded-xl p-1">
         <T label="Saved places and notes" on={panel === "saved"} act={() => open("saved")}>
           <Bookmark size={18} />
+        </T>
+        <T label="Share this view" act={() => void share()}>
+          <Share2 size={18} />
         </T>
         <T label="Save a screenshot" act={() => void shot()}>
           <Camera size={18} />

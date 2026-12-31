@@ -8,6 +8,8 @@ import { geodesic, polygonArea, type LonLat } from "@/world/lib/geo";
 import { heightNow } from "@/world/lib/terrain";
 import { regionForTile } from "@/world/lib/city";
 import { City } from "./city";
+import { LANDMARKS } from "@/world/lib/landmarks";
+import { currentLang } from "@/world/i18n/translate";
 
 export const HEIGHT_BASIS: Record<number, { c: Confidence; label: string; note: string }> = {
   1: {
@@ -38,12 +40,18 @@ const cap = (s: unknown) => {
   return t ? t[0].toUpperCase() + t.slice(1) : "";
 };
 let run = 0;
+interface Study {
+  key: string;
+  documented: Record<"en" | "id", string>;
+  estimated: Record<"en" | "id", string>;
+  sources: { title: string; url: string }[];
+}
 
 export async function inspect(e: Engine, p: Cartesian3, tag?: unknown) {
   const id = ++run,
     C = e.C,
     q = e.carto(p),
-    g = tag as { kind?: string; basis?: string } | undefined;
+    g = tag as { kind?: string; basis?: string; key?: string } | undefined;
   S().set({ panel: innerWidth < 760 ? null : S().panel });
   if (e.photoreal) {
     e.select(null);
@@ -66,6 +74,42 @@ export async function inspect(e: Engine, p: Cartesian3, tag?: unknown) {
       },
     });
     return;
+  }
+  if (g?.kind === "landmark") {
+    const m = LANDMARKS.find((x) => x.key === g.key);
+    if (m) {
+      e.select(null);
+      const study = await fetch("/reality/studies.json")
+        .then((r) => (r.ok ? (r.json() as Promise<Study[]>) : []))
+        .then((l) => l.find((x) => x.key === m.key))
+        .catch(() => undefined);
+      if (id !== run) return;
+      const lang = currentLang();
+      S().set({
+        inspect: {
+          kind: "building",
+          title: m.name,
+          subtitle: "Study model (Blender)",
+          lon: m.lon,
+          lat: m.lat,
+          elevation: heightNow(m.lon, m.lat) ?? q.height,
+          confidence: "estimated",
+          confidenceNote: "Built from the footprint and published sources. It is not a survey and not a photograph.",
+          facts: study
+            ? [
+                { label: "Documented", value: study.documented[lang] },
+                { label: "Estimated", value: study.estimated[lang] },
+              ]
+            : [],
+          provenance: [{ label: "Footprint", value: "OpenStreetMap contributors (ODbL)" }],
+          links: [
+            { label: "Study page and renders", href: `/reality/?place=${m.key}` },
+            ...(study?.sources ?? []).slice(1, 5).map((s) => ({ label: s.title, href: s.url, external: true })),
+          ],
+        },
+      });
+      return;
+    }
   }
   if (g?.kind === "tree") {
     e.select(null);

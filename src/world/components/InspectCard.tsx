@@ -104,6 +104,21 @@ export function InspectCard({ a }: { a: Actions }) {
             </a>
           </>
         )}
+        {i.links && (
+          <ul className="mt-3 grid gap-1">
+            {i.links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  className="inline-flex items-center gap-1.5 text-[12.5px] text-ice hover:underline"
+                >
+                  {l.label} <ExternalLink size={12} className="shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <H>Position</H>
         <p className="num text-[12.5px] select-text">{fmtLL(i.lon, i.lat, 6)}</p>
         <p className="num text-[12.5px] text-mist">

@@ -60,3 +60,14 @@ Browser tests ran in Chrome with software WebGL, with every external host blocke
 2. Check the dates and positions against primary sources and with local historians.
 3. Field-check the land-cover classes and improve the pre-2014 composites.
 4. Test on real phones and with assistive technology.
+
+## Views, study models and dated records in the 3D explorer (31 Dec 2026)
+
+- **Share this view**: `/world/?v=lat,lon,height,heading,pitch[&year=YYYY]` reopens the same camera and historical year.
+- **Study models**: the Reality page's Marba, Tawang and Lawang Sewu GLBs stand at the OpenStreetMap footprints they were
+  modelled from (`src/world/lib/landmarks.ts`), with terrain height at the lowest corner. They load within 2.5 km, only in
+  the realistic view, and the streamed block under a loaded model is hidden. Tapping one shows what is documented and what
+  is estimated. They are study models, not surveys.
+- **Historical year**: markers come from the dated records in `src/data/features.json`. Today's blocks turn grey and are
+  labelled as present-day context. A study model is shown in a past year only when its record places it there; Marba has
+  no dated record, so it stays a grey block. This is not a reconstruction of the historical city.

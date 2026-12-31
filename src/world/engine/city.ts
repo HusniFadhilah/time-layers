@@ -68,9 +68,10 @@ export class City {
       u_yearL: { type: T.FLOAT, value: 0 },
       u_yearR: { type: T.FLOAT, value: 0 },
       u_splitPx: { type: T.FLOAT, value: 0 },
+      u_hist: { type: T.FLOAT, value: 0 },
     });
     this.shader = new C.CustomShader({
-      uniforms: u(),
+      uniforms: { ...u(), u_cover: { type: T.VEC3, value: new C.Cartesian3() } },
       varyings: { v_wuv: V.VEC4, v_inf: V.VEC4 },
       vertexShaderText: BUILDING_VS,
       fragmentShaderText: BUILDING_FS,
@@ -81,6 +82,10 @@ export class City {
       vertexShaderText: TREE_VS,
       fragmentShaderText: TREE_FS,
     });
+  }
+  /** Hides the blocks that a study model replaces (one component per landmark). */
+  cover(v: [number, number, number]) {
+    this.shader.setUniform("u_cover", new this.C.Cartesian3(...v));
   }
   uniform(k: string, v: number) {
     this.shader.setUniform(k, v);

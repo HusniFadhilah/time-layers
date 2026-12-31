@@ -4,6 +4,7 @@ import { cityTile, treeTile, type Feat, type Pt } from "@/world/lib/city";
 import { enuFrame, pointInRing, xToLon, yToLat, R, DEG } from "@/world/lib/geo";
 import { heightNow, sourceTile } from "@/world/lib/terrain";
 import { writeGlb, type Mesh } from "@/world/lib/glb";
+import { landmarkIndex } from "@/world/lib/landmarks";
 import { hash, lin, look, rng, type RGB } from "@/world/lib/look";
 
 export interface ChunkMeta {
@@ -129,7 +130,7 @@ export function inset(r: V2[], d: number): V2[] | null {
 
 const L3 = (c: RGB): RGB => [lin(c[0]), lin(c[1]), lin(c[2])];
 
-function addBuilding(S: Sink, rings: V2[][], ground: number, zc: number, p: Feat["p"], lat: number) {
+function addBuilding(S: Sink, rings: V2[][], ground: number, zc: number, p: Feat["p"], lat: number, lm = 0) {
   let outer = rings[0];
   if (area2(outer) < 0) outer = outer.slice().reverse();
   const holes = rings.slice(1).map((h) => (area2(h) > 0 ? h.slice().reverse() : h)),
@@ -164,7 +165,8 @@ function addBuilding(S: Sink, rings: V2[][], ground: number, zc: number, p: Feat
   if (form === "point") rise = Math.min(sh * (rs === "dome" || rs === "onion" ? 0.5 : 0.6), h * 0.7);
   const eave = zc + h - rise,
     par = form === "flat" && h > 5 && !lk.metal ? 0.7 : 0,
-    B = (k: number): [number, number, number, number] => [k, conf, fy, lk.style];
+    // The kind also carries which study model stands here (0 = none), so the block can be hidden without a rebuild.
+    B = (k: number): [number, number, number, number] => [k + 8 * lm, conf, fy, lk.style];
   // Walls
   for (const r of [outer, ...holes]) {
     for (let i = 0; i < r.length; i++) {
@@ -383,6 +385,7 @@ export async function buildChunk(cx: number, cy: number): Promise<ChunkResult> {
           k[2],
           f.p,
           lat0,
+          landmarkIndex(o),
         );
       }
       if (register) {

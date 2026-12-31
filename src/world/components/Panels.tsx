@@ -14,6 +14,8 @@ import { Btn, cx, H, Note, Seg, Sheet, Slider, Toggle } from "./ui";
 import { localTime, zone } from "./Chrome";
 import { useSearch } from "./Search";
 import { History, LangSwitch } from "./Host";
+import { Records } from "./Records";
+import { LANDMARKS } from "@/world/lib/landmarks";
 
 const close = () => S().set({ panel: null });
 export function Panels({ a }: { a: Actions }) {
@@ -21,7 +23,7 @@ export function Panels({ a }: { a: Actions }) {
   const M: Partial<Record<NonNullable<Panel>, React.ReactNode>> = {
     place: <Place a={a} />,
     layers: <LayersP a={a} />,
-    time: <Time />,
+    time: <Time a={a} />,
     data: <Data a={a} />,
     saved: <Saved a={a} />,
     measure: <MeasureP a={a} />,
@@ -173,6 +175,28 @@ function LayersP({ a }: { a: Actions }) {
       <Toggle label="Buildings" on={l.buildings} onChange={(v) => set({ buildings: v })} />
       <Toggle label="Trees" on={l.trees} onChange={(v) => set({ trees: v })} />
       <Toggle
+        label="Study models"
+        note="Three Semarang buildings modelled in Blender. They appear in the realistic view when you are near."
+        on={l.models}
+        onChange={(v) => set({ models: v })}
+      />
+      {l.models && (
+        <div className="flex flex-wrap gap-2">
+          {LANDMARKS.map((m) => (
+            <Btn
+              key={m.key}
+              kind="line"
+              onClick={() => {
+                S().set({ view: "real", history: 0 });
+                void a.engine.flyTo({ name: m.name, lon: m.lon, lat: m.lat, source: "" }, { range: m.key === "marba" ? 90 : 220, pitch: -28 });
+              }}
+            >
+              {m.name}
+            </Btn>
+          ))}
+        </div>
+      )}
+      <Toggle
         label="Detailed ground"
         note="Roads, water and land cover drawn from vectors"
         on={l.ground}
@@ -260,7 +284,7 @@ const Year = ({ label, value, onChange }: { label: string; value: number; onChan
     onChange={(i) => onChange(S2_YEARS[i])}
   />
 );
-function Time() {
+function Time({ a }: { a: Actions }) {
   const { year, imagery, region, compare: c, coverage, measure } = useStore(),
     [play, setPlay] = useState(false),
     here = region && coverage.origin === "snapshot",
@@ -270,7 +294,7 @@ function Time() {
     if (!play || !ys.length) return;
     const t = setInterval(() => {
       const y = S().year || ys[0] - 1;
-      S().set({ year: y >= ys[ys.length - 1] ? ys[0] : y + 1, view: "age" });
+      S().set({ year: y >= ys[ys.length - 1] ? ys[0] : y + 1, view: "age", history: 0 });
     }, 1300);
     return () => clearInterval(t);
   }, [play, ys]);
@@ -284,6 +308,7 @@ function Time() {
         close();
       }}
     >
+      <Records a={a} />
       <H>Satellite year</H>
       <Year label="Sentinel-2 yearly mosaic" value={imagery} onChange={(v) => S().set({ imagery: v })} />
       <Note>10 m per pixel. Visible once you are above the detailed ground, or with that layer off.</Note>
@@ -293,6 +318,7 @@ function Time() {
         on={c.on && c.kind === "imagery"}
         onChange={(v) => {
           cmp({ on: v, kind: "imagery" });
+          if (v) S().set({ history: 0 });
           if (!v) S().set({ measure: null });
         }}
       />
@@ -335,7 +361,7 @@ function Time() {
                 key={y}
                 type="button"
                 title={`${st!.footprints_detected_by_year[i].toLocaleString("en")} footprints by ${y}`}
-                onClick={() => S().set({ year: y })}
+                onClick={() => S().set({ year: y, history: 0 })}
                 className="group flex h-full flex-1 flex-col justify-end gap-1"
               >
                 <span

@@ -10,16 +10,21 @@ void vertexMain(VertexInput vsInput, inout czm_modelVertexOutput vsOutput){
   v_wuv=vsInput.attributes.fa; v_inf=vsInput.attributes.fb;
   float ymax=max(u_yearL,u_yearR);
   if(ymax>0.&&v_inf.z>ymax+.5) vsOutput.positionMC=vec3(0.,0.,-50.);
+  float lm=floor((v_inf.x+.5)/8.);
+  if(lm>.5&&(lm<1.5?u_cover.x:lm<2.5?u_cover.y:u_cover.z)>.5) vsOutput.positionMC=vec3(0.,0.,-50.);
 }`;
 export const BUILDING_FS =
   COMMON +
   /* glsl */ `
 void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial m){
   // Interpolated constants differ by tiny amounts per pixel: snap them before hashing.
-  float kind=floor(v_inf.x+.5), conf=floor(v_inf.y+.5), fy=floor(v_inf.z+.5), style=floor(v_inf.w+.5), seed=floor(v_wuv.z*2048.+.5)/2048., H=v_wuv.w; vec2 uv=v_wuv.xy;
+  float kind=mod(floor(v_inf.x+.5),8.), conf=floor(v_inf.y+.5), fy=floor(v_inf.z+.5), style=floor(v_inf.w+.5), seed=floor(v_wuv.z*2048.+.5)/2048., H=v_wuv.w; vec2 uv=v_wuv.xy;
   if(u_yearL>0.){ float y=gl_FragCoord.x<u_splitPx?u_yearL:u_yearR; if(fy>y+.5) discard; }
   vec3 base=fsInput.attributes.color_0.rgb;
   float d=length(fsInput.attributes.positionEC);
+  if(u_hist>.5){ // a historical year is chosen: today's blocks are context only
+    m.diffuse=kind<.5?vec3(.2,.22,.25):vec3(.27,.29,.32); m.roughness=.95; m.specular=vec3(.012); return;
+  }
   if(u_view>.5){
     vec3 c=vec3(.42,.45,.5);
     if(u_view<1.5) c=kind<.5?vec3(.36,.4,.46):vec3(.52,.57,.64);

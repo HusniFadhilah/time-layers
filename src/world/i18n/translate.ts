@@ -31,3 +31,5 @@ export function translateProps<P>(props: P): P {
     set("options", p.options.map((o) => (Array.isArray(o) && typeof o[1] === "string" ? [o[0], t(o[1])] : o)));
   return (copy ?? props) as P;
 }
+
+export const currentLang = () => lang;

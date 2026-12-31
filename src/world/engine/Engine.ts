@@ -16,6 +16,8 @@ import { Drive } from "./drive";
 import { Cinema } from "./cinema";
 import { Measure } from "./measure";
 import { ChangeMap } from "./change";
+import { LandmarkLayer } from "./landmarks";
+import { recordsAt } from "@/world/lib/history";
 import type { GroundStyle } from "@/world/workers/ground";
 
 export interface Controller {
@@ -70,6 +72,7 @@ export class Engine {
   cinema!: Cinema;
   measure!: Measure;
   change!: ChangeMap;
+  landmarks!: LandmarkLayer;
   cfg: CityConfig = { regions: [], release: null, origin: "" };
   keys = new Set<string>();
   stick = { x: 0, y: 0 };
@@ -93,6 +96,7 @@ export class Engine {
   private dead = false;
   private selection?: Entity;
   private marks: Entity[] = [];
+  private records: Entity[] = [];
   private terrainErr = 0;
   peer: Engine | null = null;
   private aerialAt = "";
@@ -165,6 +169,9 @@ export class Engine {
     });
     this.city = new City(C, s, this.pool, this.ibl, PRESET.medium.limits);
     this.city.onChange = () => this.coverage();
+    this.landmarks = new LandmarkLayer(C, s, this.ibl);
+    this.landmarks.onChange = (cover) => this.city.cover(cover);
+    this.landmarks.onError = (name) => S().say(`The model of ${name} could not be loaded.`);
     this.roads = new RoadNet(this.pool);
     this.walk = new Walk(this);
     this.drive = new Drive(this);
@@ -205,6 +212,7 @@ export class Engine {
     this.dead = true;
     this.unsub();
     this.ctl?.stop();
+    this.landmarks?.destroy();
     window.removeEventListener("keydown", this.kd);
     window.removeEventListener("keyup", this.ku);
     window.removeEventListener("blur", this.kb);
@@ -222,6 +230,7 @@ export class Engine {
     this.applyEnv(s);
     this.applyView(s);
     this.applyImagery(s);
+    if (!this.secondary) this.drawRecords(s.history);
   }
   private guess(): Q {
     const m = matchMedia("(pointer: coarse)").matches,
@@ -236,10 +245,11 @@ export class Engine {
       this.applyEnv(a);
       this.applyTime(a.date);
     }
-    if (a.view !== b.view || a.layers !== b.layers || a.provider !== b.provider || a.compare !== b.compare || a.year !== b.year)
+    if (a.view !== b.view || a.layers !== b.layers || a.provider !== b.provider || a.compare !== b.compare || a.year !== b.year || a.history !== b.history)
       this.applyView(a);
     if (a.imagery !== b.imagery || a.compare !== b.compare || a.layers !== b.layers || a.provider !== b.provider) this.applyImagery(a);
     if (this.secondary) return;
+    if (a.history !== b.history || a.provider !== b.provider) this.drawRecords(a.history);
     if (a.mode !== b.mode) this.setMode(a.mode, b.mode);
     if (a.provider !== b.provider) void this.setProvider(a.provider);
     if (a.notes !== b.notes || a.layers.notes !== b.layers.notes) this.drawNotes(a);
@@ -372,7 +382,16 @@ export class Engine {
     const twoD = s.compare.on && s.compare.kind === "imagery",
       build = open && s.layers.buildings && !s.layers.recon && !["terrain", "roads", "elevation"].includes(s.view),
       yr = s.region?.years;
-    this.city.visible(build, open && s.layers.trees && ["real", "confidence"].includes(s.view) && !(twoD && s.compare.change));
+    this.city.visible(build, open && s.layers.trees && !s.history && ["real", "confidence"].includes(s.view) && !(twoD && s.compare.change));
+    this.city.uniform("u_hist", s.history ? 1 : 0);
+    // Study models keep their own materials, so they only join the realistic view.
+    if (!this.secondary) this.landmarks.set(open && s.layers.models && s.layers.buildings && !s.layers.recon && s.view === "real", s.history);
+    if (!this.secondary) {
+      // Models switched back on while standing still would otherwise wait for the next camera move.
+      const c = this.cam(),
+        p = this.look();
+      this.landmarks.update(p[0], p[1], c.height - (heightNow(c.lon, c.lat) ?? 0));
+    }
     const clampY = (y: number) => (yr ? Math.max(yr[0], Math.min(yr[yr.length - 1], y)) : 0);
     this.city.uniform("u_yearL", twoD ? clampY(s.compare.left) : s.year);
     this.city.uniform("u_yearR", twoD ? clampY(s.compare.right) : s.year);
@@ -616,7 +635,10 @@ export class Engine {
       agl = c.height - (heightNow(c.lon, c.lat) ?? 0),
       k = agl < 60 ? 0.35 : 0.6,
       q: [number, number] = [c.lon + (p[0] - c.lon) * k, c.lat + (p[1] - c.lat) * k];
-    if (S().provider === "open") this.city.update(q[0], q[1], agl, force);
+    if (S().provider === "open") {
+      this.city.update(q[0], q[1], agl, force);
+      if (!this.secondary) this.landmarks.update(q[0], q[1], agl);
+    }
   }
   halt() {
     this.viewer.camera.cancelFlight();
@@ -859,6 +881,7 @@ export class Engine {
       live = true;
     }
     if (this.atmos?.enabled && this.atmos.uniforms.u_rain) live = true;
+    if (this.landmarks.pending) live = true;
     if (live) this.render();
     if (this.focusDue()) {
       this.focus(true);
@@ -1010,6 +1033,52 @@ export class Engine {
       });
     this.render();
   }
+  /** Markers for the dated records that existed, or may have existed, in a historical year. */
+  private drawRecords(year: number) {
+    const C = this.C,
+      e = this.viewer.entities;
+    this.records.forEach((m) => e.remove(m));
+    this.records = [];
+    // The markers belong to the open-data map; they are not drawn over another provider’s tiles.
+    if (year && S().provider === "open")
+      for (const r of recordsAt(year)) {
+        const sure = r.presence === "present",
+          colour = C.Color.fromCssColorString(r.lost ? "#ff7a59" : "#ffd27a").withAlpha(sure ? 1 : 0.55);
+        this.records.push(
+          e.add({
+            position: C.Cartesian3.fromDegrees(r.lon, r.lat),
+            point: {
+              pixelSize: sure ? 12 : 9,
+              color: colour,
+              outlineColor: C.Color.fromCssColorString("#080C14"),
+              outlineWidth: 2,
+              heightReference: C.HeightReference.CLAMP_TO_GROUND,
+              disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            },
+            label: {
+              text: sure ? r.name : `${r.name} ?`,
+              font: "600 13px system-ui, sans-serif",
+              fillColor: C.Color.WHITE,
+              outlineColor: C.Color.fromCssColorString("#080C14"),
+              outlineWidth: 4,
+              style: C.LabelStyle.FILL_AND_OUTLINE,
+              pixelOffset: new C.Cartesian2(0, -18),
+              heightReference: C.HeightReference.CLAMP_TO_GROUND,
+              disableDepthTestDistance: Number.POSITIVE_INFINITY,
+              distanceDisplayCondition: new C.DistanceDisplayCondition(0, 6000),
+            },
+          }),
+        );
+        if (r.ring)
+          this.records.push(
+            e.add({
+              polyline: { positions: C.Cartesian3.fromDegreesArray(r.ring), width: 3, material: colour, clampToGround: true },
+            }),
+          );
+      }
+    this.render();
+  }
+
   private drawNotes(s: State) {
     const C = this.C,
       e = this.viewer.entities;

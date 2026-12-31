@@ -329,3 +329,52 @@ test.describe("phone", () => {
     expect(Math.hypot(c.lon - a.lon, c.lat - a.lat) * 111000).toBeGreaterThan(0.4);
   });
 });
+
+test("study models stand on their footprints and replace the plain blocks", async ({ page }) => {
+  await open(page);
+  await goto(page, 110.4278185, -6.9645614, 260);
+  await expect.poll(() => page.evaluate(() => window.__engine.landmarks.ready.sort().join()), { timeout: 90_000 }).toContain("tawang");
+  // The centre of the model, measured in metres east and north of its georeferenced origin.
+  const [east, north] = await page.evaluate(() => {
+    const e = window.__engine,
+      C = e.C,
+      m = e.landmarks.model("tawang")!,
+      o = e.groundAt(110.4278185, -6.9645614),
+      f = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(110.4278185, -6.9645614, o)),
+      p = C.Matrix4.multiplyByPoint(C.Matrix4.inverseTransformation(f, new C.Matrix4()), m.boundingSphere.center, new C.Cartesian3());
+    return [p.x, p.y];
+  });
+  expect(Math.abs(east + 0.45)).toBeLessThan(5);
+  expect(Math.abs(north - 12.45)).toBeLessThan(5);
+  const cover = () => page.evaluate(() => (window.__engine.city.shader.uniforms.u_cover.value as { y: number }).y);
+  expect(await cover()).toBe(1);
+  await page.evaluate(() => window.__store.getState().patch("layers", { models: false }));
+  await expect.poll(cover).toBe(0);
+  expect(await page.evaluate(() => window.__engine.landmarks.model("tawang")!.show)).toBe(false);
+});
+test("a historical year marks dated records and says what is from today", async ({ page }) => {
+  await open(page);
+  await goto(page, 110.431, -6.966, 1600);
+  await page.getByRole("button", { name: "Time travel" }).click();
+  await page.getByRole("button", { name: "1870", exact: true }).click();
+  const list = page.getByTestId("records");
+  await expect(list.getByText(/show today, for orientation only/)).toBeVisible();
+  await expect(list.getByRole("button", { name: /Samarang NIS/ })).toBeVisible();
+  await expect(list.getByRole("button", { name: /Lawang Sewu/ })).toHaveCount(0);
+  expect(await page.evaluate(() => window.__engine.city.shader.uniforms.u_hist.value)).toBe(1);
+  await page.getByRole("button", { name: "Time travel" }).click();
+  await page.getByRole("button", { name: /Back to today/ }).click();
+  expect(await state(page, "history")).toBe(0);
+  expect(await page.evaluate(() => window.__engine.city.shader.uniforms.u_hist.value)).toBe(0);
+});
+test("a shared link opens the same camera and year", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("rw3d.quality", '"low"'));
+  await page.goto("/world/?v=-6.970000,110.427000,260.0,35.0,-30.0&year=1910");
+  await page.waitForFunction(() => window.__store?.getState().ready, null, { timeout: 90_000 });
+  await expect.poll(async () => (await cam(page)).heading, { timeout: 60_000 }).toBeCloseTo(35, 0);
+  const c = await cam(page);
+  expect(c.lat).toBeCloseTo(-6.97, 3);
+  expect(c.lon).toBeCloseTo(110.427, 3);
+  expect(Math.abs(c.pitch + 30)).toBeLessThan(2);
+  expect(await state(page, "history")).toBe(1910);
+});

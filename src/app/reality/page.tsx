@@ -50,6 +50,8 @@ export default function Reality() {
 
   useEffect(() => {
     setLod(window.matchMedia("(max-width: 640px)").matches ? 1 : 0);
+    const wanted = new URLSearchParams(window.location.search).get("place");
+    if (wanted) setPlace(wanted);
     fetch("/reality/pilot.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(setData).catch(() => setFailed(true));
     fetch("/reality/studies.json").then((r) => (r.ok ? r.json() : [])).then(setStudies).catch(() => setStudies([]));
   }, []);

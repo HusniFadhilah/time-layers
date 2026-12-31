@@ -66,6 +66,7 @@ export interface Layers {
   satellite: boolean;
   settlement: boolean;
   recon: boolean;
+  models: boolean;
   aerial: string | null;
 }
 
@@ -87,6 +88,8 @@ export interface State {
   env: Env;
   layers: Layers;
   year: number;
+  /** Historical year shown with dated records; 0 = today. */
+  history: number;
   imagery: number;
   compare: { on: boolean; kind: "imagery" | "place"; left: number; right: number; split: number; change: boolean };
   coverage: Coverage;
@@ -139,9 +142,11 @@ export const useStore = create<State>((set, get) => ({
     satellite: true,
     settlement: false,
     recon: false,
+    models: true,
     aerial: null,
   },
   year: 0,
+  history: 0,
   imagery: 2025,
   compare: { on: false, kind: "imagery", left: 2016, right: 2025, split: 0.5, change: false },
   coverage: {
