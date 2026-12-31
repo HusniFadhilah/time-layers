@@ -16,10 +16,11 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
       const THREE = await import("three");
       const { OrbitControls } = await import("three/examples/jsm/controls/OrbitControls.js");
       const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+      const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
       let renderer: THREE_NS.WebGLRenderer;
       try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); }
       catch { setState("nowebgl"); return; }
-      const gltf = await new GLTFLoader().loadAsync(src).catch((e) => { renderer.dispose(); throw e; });
+      const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(src).catch((e) => { renderer.dispose(); throw e; });
       if (dead || !el.current) { renderer.dispose(); return; }
 
       const scene = new THREE.Scene();
@@ -35,6 +36,7 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
         if (!m.isMesh) return;
         const mat = m.material as THREE_NS.MeshStandardMaterial;
         mat.side = THREE.DoubleSide; mat.flatShading = true;
+        if (mat.map) mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
       });
 
       const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 3000);
@@ -58,7 +60,7 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
       resize(); frame(); setState("ready");
       cleanup = () => {
         cancelAnimationFrame(raf); ro.disconnect(); controls.dispose();
-        scene.traverse((o) => { const m = o as THREE_NS.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE_NS.Material).dispose(); } });
+        scene.traverse((o) => { const m = o as THREE_NS.Mesh; if (m.isMesh) { m.geometry.dispose(); const mt = m.material as THREE_NS.MeshStandardMaterial; mt.map?.dispose(); mt.dispose(); } });
         renderer.dispose(); renderer.domElement.remove();
       };
     })().catch((err) => { console.error(err); if (!dead) setState("error"); });

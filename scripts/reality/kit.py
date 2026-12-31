@@ -2,11 +2,15 @@
 hip roofs, turned profiles and lettering. 1 Blender unit = 1 m; z is up."""
 import math
 import bpy
+from mathutils import Vector
 import numpy as np
 import mapbox_earcut as earcut
 from shapely.geometry import Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
+import textures
+
+TEXTURED = False   # build_landmarks turns this on; the city scene keeps flat colours
 
 PALETTE = {
     "brick": ((160, 92, 72), 0.9), "plaster": ((232, 228, 217), 0.75), "cream": ((226, 221, 207), 0.75),
@@ -16,7 +20,7 @@ PALETTE = {
     "roof_tile": ((152, 78, 56), 0.8), "dome_red": ((148, 54, 42), 0.45), "metal": ((70, 72, 74), 0.45),
     "road": ((98, 96, 94), 0.95),
     "steel": ((110, 116, 120), 0.4), "black": ((28, 26, 25), 0.6), "sign_red": ((176, 40, 28), 0.5),
-    "flag_red": ((206, 24, 30), 0.7), "paving": ((150, 143, 128), 0.95),
+    "flag_red": ((206, 24, 30), 0.7), "stained": ((110, 100, 80), 0.18), "paving": ((150, 143, 128), 0.95),
 }
 
 
@@ -33,7 +37,27 @@ def mat(name):
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = 0.6 if name in ("metal", "steel") else 0.0
     m.diffuse_color = (*lin, 1)
+    if TEXTURED and name in textures.SPEC:
+        node = m.node_tree.nodes.new("ShaderNodeTexImage")
+        node.image = textures.image(name, rgb)
+        m.node_tree.links.new(node.outputs["Color"], b.inputs["Base Color"])
     return m
+
+
+def project_uv(me, material):
+    """UVs in real metres: u runs horizontally along each face, v up its slope."""
+    _, width, height = textures.SPEC[material]
+    layer = me.uv_layers.new(name="UVMap")
+    for p in me.polygons:
+        n = p.normal
+        if abs(n.z) > 0.999:
+            t, up = Vector((1, 0, 0)), Vector((0, 1, 0))
+        else:
+            t = Vector((0, 0, 1)).cross(n).normalized()
+            up = n.cross(t)
+        for li in p.loop_indices:
+            v = me.vertices[me.loops[li].vertex_index].co
+            layer.data[li].uv = (v.dot(t) / width, v.dot(up) / height)
 
 
 # ---- 2D shapes in facade coordinates (u along the wall, z up) --------------
@@ -88,6 +112,8 @@ class Kit:
         me.from_pydata([(float(x), float(y), float(z) + self.base) for x, y, z in verts], [], faces)
         me.materials.append(mat(material))
         me.update()
+        if TEXTURED and material in textures.SPEC:
+            project_uv(me, material)
         o = bpy.data.objects.new(name, me)
         self.col.objects.link(o)
         for k, v in self.props.items():

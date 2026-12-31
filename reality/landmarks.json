@@ -49,8 +49,8 @@
    "id": "Tapak (OSM). Dua lantai, tinggi tiap lantai, total 15,87 m, ukuran pintu dan jendela bawah, bata ekspos dengan pilaster putih, atap limasan, dan tulisan nama (Tesa Arsitektur 2025)."
   },
   "estimated": {
-   "en": "Number and position of bays, parapet, awnings and colours. The two sides without evidence are plain brick. Sources disagree on plan size (24 x 20 m vs about 29 x 19 m in OSM, which is used) and roof material (zinc vs tile).",
-   "id": "Jumlah dan posisi jendela serta pintu, parapet, kanopi, dan warna. Dua sisi tanpa bukti dibiarkan bata polos. Sumber berbeda soal ukuran denah (24 x 20 m vs sekitar 29 x 19 m di OSM, yang dipakai) dan bahan atap (seng vs genteng)."
+   "en": "Number and position of bays, parapet, awnings and colours. The two sides without evidence are plain brick. Sources disagree on plan size (24 x 20 m vs about 29 x 19 m in OSM, which is used) and roof material (zinc vs tile). Surface textures (brick, tiles, plaster, wood) are computer-generated patterns, not photographs of this building.",
+   "id": "Jumlah dan posisi jendela serta pintu, parapet, kanopi, dan warna. Dua sisi tanpa bukti dibiarkan bata polos. Sumber berbeda soal ukuran denah (24 x 20 m vs sekitar 29 x 19 m di OSM, yang dipakai) dan bahan atap (seng vs genteng). Tekstur permukaan (bata, genteng, plester, kayu) adalah pola buatan komputer, bukan foto bangunan ini."
   }
  },
  "tawang": {
@@ -102,8 +102,8 @@
    "id": "Tapak (OSM). Massa linear simetris menghadap tenggara, lobi persegi beratap tajug dan kubah kecil, atap pelana di sisinya, teritis 1 m, kanopi peron, dibangun 1911-1914 (RISA 2017)."
   },
   "estimated": {
-   "en": "Every height; the number and spacing of doors and windows; canopy size; colours. No survey drawing was available.",
-   "id": "Semua tinggi; jumlah dan jarak pintu serta jendela; ukuran kanopi; warna. Gambar ukur tidak tersedia."
+   "en": "Every height; the number and spacing of doors and windows; canopy size; colours. No survey drawing was available. Surface textures (brick, tiles, plaster, wood) are computer-generated patterns, not photographs of this building.",
+   "id": "Semua tinggi; jumlah dan jarak pintu serta jendela; ukuran kanopi; warna. Gambar ukur tidak tersedia. Tekstur permukaan (bata, genteng, plester, kayu) adalah pola buatan komputer, bukan foto bangunan ini."
   }
  },
  "lawang": {
@@ -161,8 +161,8 @@
    "id": "Tapak empat massa dan kedua menara (OSM). Gedung utama berbentuk L dua lantai (1908-1913) dengan loteng dan menara kembar di pintu sudut; massa kedua yang lebih polos (1916-1918) di belakang."
   },
   "estimated": {
-   "en": "Every height; the number of arches, doors and dormers; gable ornament; domes. Stained glass and ceramic ornament are not reproduced; bridges and interiors are not modelled.",
-   "id": "Semua tinggi; jumlah lengkung, pintu, dan jendela atap; ornamen pelana; kubah. Kaca patri dan ornamen keramik tidak ditiru; jembatan penghubung dan interior tidak dimodelkan."
+   "en": "Every height; the number of arches, doors and dormers; gable ornament; domes. Stained glass and ceramic ornament are not reproduced; bridges and interiors are not modelled. Surface textures (brick, tiles, plaster, wood) are computer-generated patterns, not photographs of this building. The coloured glass is a generic pattern, not the real stained-glass artwork; interiors and bridges are not modelled.",
+   "id": "Semua tinggi; jumlah lengkung, pintu, dan jendela atap; ornamen pelana; kubah. Kaca patri dan ornamen keramik tidak ditiru; jembatan penghubung dan interior tidak dimodelkan. Tekstur permukaan (bata, genteng, plester, kayu) adalah pola buatan komputer, bukan foto bangunan ini. Kaca berwarna adalah pola umum, bukan karya kaca patri aslinya; interior dan jembatan tidak dimodelkan."
   }
  }
 }

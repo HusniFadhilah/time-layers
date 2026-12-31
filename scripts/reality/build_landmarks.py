@@ -1,6 +1,6 @@
 """Standalone building studies (flat ground, OSM roads/rail around), rendered with Cycles and
 exported as GLB. Usage: build_landmarks.py marba|tawang|lawang [--preview]"""
-import importlib, json, math, sys, time
+import importlib, json, math, subprocess, sys, time
 from pathlib import Path
 import bpy
 import numpy as np
@@ -9,6 +9,7 @@ from pyproj import Transformer
 from shapely.geometry import LineString, box
 from shapely.ops import unary_union
 from config import ROOT, OUT, RAW, BLEND, PUBLIC
+import kit as kitmod
 from kit import Kit, mat
 
 SPECS = json.loads((ROOT / "reality" / "landmarks.json").read_text())
@@ -86,7 +87,7 @@ def lighting(azimuth, elevation=40):
 
 
 def export_glb(path, col):
-    """Merge by (part, material, fidelity) so the browser gets few draw calls."""
+    """Merge by (part, material, fidelity) so the browser gets few draw calls; meshopt-compressed."""
     groups = {}
     for o in col.objects:
         if o.type == "MESH":
@@ -94,14 +95,18 @@ def export_glb(path, col):
     out = bpy.data.collections.new("export")
     bpy.context.scene.collection.children.link(out)
     for n, objs in enumerate(groups.values()):
-        verts, faces = [], []
+        verts, faces, uvs = [], [], []
         for o in objs:
+            if o.data.uv_layers:
+                uvs += [tuple(d.uv) for d in o.data.uv_layers[0].data]
             b = len(verts)
             verts += [tuple(v.co) for v in o.data.vertices]
             faces += [[b + i for i in p.vertices] for p in o.data.polygons]
         me = bpy.data.meshes.new(f"m{n}")
         me.from_pydata(verts, [], faces)
         me.materials.append(objs[0].data.materials[0])
+        if uvs:
+            me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array(uvs, np.float32).ravel())
         new = bpy.data.objects.new(f"n{n}", me)
         for k, v in objs[0].items():
             new[k] = v
@@ -111,11 +116,18 @@ def export_glb(path, col):
         o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_extras=True, export_yup=True,
                               export_cameras=False, export_lights=False, use_selection=True)
+    compress(path)
+
+
+def compress(path):
+    """EXT_meshopt_compression via gltf-transform (needs Node); node extras are preserved."""
+    subprocess.run(["npx", "--yes", "@gltf-transform/cli@4.5.1", "meshopt", str(path), str(path), "--level", "high"], check=True, cwd=ROOT)
 
 
 def main(key, preview):
     spec = SPECS[key]
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    kitmod.TEXTURED = True
     scene = bpy.context.scene
     col = bpy.data.collections.new("building")
     ground = bpy.data.collections.new("site")

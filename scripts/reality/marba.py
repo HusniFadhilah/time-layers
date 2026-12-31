@@ -1,5 +1,5 @@
 """Gedung Marba: OSM footprint, storey heights and opening sizes from Widiangkoso & Estika (2025),
-arrangement of bays estimated by looking at public photographs (no photogrammetry, no textures)."""
+arrangement of bays estimated by looking at public photographs (no photogrammetry; surface textures are generated in textures.py)."""
 import numpy as np
 from shapely.ops import unary_union
 from shapely.geometry import box, Point, Polygon

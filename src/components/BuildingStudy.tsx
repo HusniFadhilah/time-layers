@@ -38,7 +38,7 @@ export default function BuildingStudy({ study }: { study: Study }) {
       <section className="card">
         <h3 className="text-lg">{tr("Sources and download", "Sumber dan unduhan")}</h3>
         <ul className="mt-1 space-y-1 text-sm">{study.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a><div className="note">{s.institution} · {s.license}</div></li>)}</ul>
-        <p className="mt-2 text-sm"><a href={`/reality/${study.glb}`} download>{study.glb}</a> <span className="note">{(study.bytes / 1e6).toFixed(2)} MB · © OpenStreetMap contributors (ODbL)</span></p>
+        <p className="mt-2 text-sm"><a href={`/reality/${study.glb}`} download>{study.glb}</a> <span className="note">{(study.bytes / 1e6).toFixed(2)} MB · © OpenStreetMap contributors (ODbL) · EXT_meshopt_compression, {tr("which some 3D editors cannot open", "yang tidak bisa dibuka sebagian editor 3D")}</span></p>
       </section>
     </div>
   );

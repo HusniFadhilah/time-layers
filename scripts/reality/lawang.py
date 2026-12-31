@@ -112,10 +112,10 @@ def build(col, rings, base):
         openg.window(f, h, off=-0.45, cols=2, transoms=(3.1,), bar=0.12)
         trim.panel(f, h.buffer(0.34).difference(h).intersection(box(0, h.bounds[3] - (h.bounds[2] - h.bounds[0]) / 2, L, 20)), 0.1, 0.12, "plaster")
     lights = [arch(m - 2.7, 6.4, 2.2, 4.9), arch(m, 6.4, 2.5, 6.3), arch(m + 2.7, 6.4, 2.2, 4.9)]
-    tymp = kit.with_props(part="stained_glass", fidelity="E", method="arched window group; glazing pattern is not reproduced")
+    tymp = kit.with_props(part="stained_glass", fidelity="E", method="arched window group; coloured glazing is a generic pattern, not the real stained-glass design")
     wall.panel(f, big.difference(unary_union(lights)), -0.35, 0.25, "plaster")
     for h in lights:
-        tymp.window(f, h, off=-0.5, frame="timber", cols=3, transoms=tuple(np.arange(7.5, h.bounds[3] - 0.6, 1.1)))
+        tymp.window(f, h, off=-0.5, frame="timber", glass="stained", cols=3, transoms=tuple(np.arange(7.5, h.bounds[3] - 0.6, 1.1)))
     trim.panel(f, big.buffer(0.45).difference(big).intersection(box(0, 9.2, L, 20)), 0.14, 0.18, "plaster")
     for u in (m - 4.75, m + 4.75):
         trim.slab(f, u - 0.35, u + 0.35, 5.4, 9.3, 0.18, 0.22, "plaster")
