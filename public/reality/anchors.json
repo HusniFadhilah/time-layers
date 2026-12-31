@@ -121,7 +121,9 @@
   "texture_version": "none (flat materials)",
   "evidence": [
    "osm",
-   "indraswara"
+   "indraswara",
+   "tesa_marba",
+   "gnfi_marba"
   ],
   "method": "see fidelity and height_method in footprints.geojson",
   "fidelity": "D",

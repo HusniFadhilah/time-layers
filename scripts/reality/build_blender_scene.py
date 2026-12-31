@@ -6,6 +6,7 @@ import numpy as np
 from shapely.geometry import Polygon, LineString, box
 from shapely.ops import unary_union
 from config import OUT, BLEND, ROOT, ACCESSED
+import marba
 
 scene_data = json.loads((OUT / "scene.json").read_text())
 evidence = json.loads((ROOT / "reality" / "evidence.json").read_text())
@@ -191,7 +192,6 @@ for b in scene_data["buildings"]:
         church_fp = Polygon(b["ring"])
 assert church_fp is not None
 
-SPECIAL_WALL = {"marba": BRICK}
 for b in scene_data["buildings"]:
     ring, poly = b["ring"], Polygon(b["ring"])
     if b["slug"] == "blenduk" or church_fp.contains(poly.representative_point()) or len(ring) < 3:
@@ -202,12 +202,15 @@ for b in scene_data["buildings"]:
     props = dict(asset_id=b["id"], label=b["name"], fidelity=b["fidelity"], method=b["height_method"],
                  sources=",".join(b["sources"]), valid_from=b["start"], confidence=b["confidence"], group="building")
     name = (b["slug"] or b["id"].replace("/", "_"))[:55]
-    wall = SPECIAL_WALL.get(b["slug"]) or (WALL_E if b["fidelity"] == "E" else WALL)
-    roofm = ROOFS["tile"] if b["slug"] == "marba" else ROOFS.get(b["roof_material"], ROOFS[None])
-    prism(name, ring, z0, z1, wall, col, **props)
-    shaped = b["roof_shape"] in ("gabled", "hipped", "pyramidal", "half-hipped") and roof_on_rect(name + "_roof", ring, z1, b["roof_angle"], b["roof_shape"], roofm, col, part="roof", **props)
-    if not shaped:
-        prism(name + "_cap", ring, z1, z1 + 0.15, roofm, col, part="roof", **props)
+    if b["slug"] == "marba":  # detailed study model, see marba.py
+        marba.build(COLS[col], {340412397: ring}, b["base"])
+    else:
+        wall = WALL_E if b["fidelity"] == "E" else WALL
+        roofm = ROOFS.get(b["roof_material"], ROOFS[None])
+        prism(name, ring, z0, z1, wall, col, **props)
+        shaped = b["roof_shape"] in ("gabled", "hipped", "pyramidal", "half-hipped") and roof_on_rect(name + "_roof", ring, z1, b["roof_angle"], b["roof_shape"], roofm, col, part="roof", **props)
+        if not shaped:
+            prism(name + "_cap", ring, z1, z1 + 0.15, roofm, col, part="roof", **props)
     fp = [(x, y, b["base"] + 0.02) for x, y in ring]
     me = bpy.data.meshes.new(name + "_fp")
     me.from_pydata(fp, [(i, (i + 1) % len(fp)) for i in range(len(fp))], [])

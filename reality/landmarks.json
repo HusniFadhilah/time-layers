@@ -1,0 +1,168 @@
+{
+ "marba": {
+  "label": "Gedung Marba",
+  "osm": "osm_extract.json",
+  "ways": [
+   340412397
+  ],
+  "sun_azimuth": 70,
+  "cameras": {
+   "front": {
+    "pos": [
+     34,
+     33,
+     3.5
+    ],
+    "target": [
+     9.5,
+     6,
+     7.3
+    ],
+    "lens": 40
+   },
+   "aerial": {
+    "pos": [
+     52,
+     40,
+     34
+    ],
+    "target": [
+     -2,
+     -1,
+     5
+    ],
+    "lens": 50,
+    "size": [
+     1600,
+     1100
+    ]
+   }
+  },
+  "sources": [
+   "osm",
+   "tesa_marba",
+   "indraswara",
+   "gnfi_marba"
+  ],
+  "documented": {
+   "en": "Footprint (OSM). Two storeys, storey heights, 15.87 m total, door and ground-window sizes, exposed brick with white pilasters, hipped roof and the name on the gable (Tesa Arsitektur 2025).",
+   "id": "Tapak (OSM). Dua lantai, tinggi tiap lantai, total 15,87 m, ukuran pintu dan jendela bawah, bata ekspos dengan pilaster putih, atap limasan, dan tulisan nama (Tesa Arsitektur 2025)."
+  },
+  "estimated": {
+   "en": "Number and position of bays, parapet, awnings and colours. The two sides without evidence are plain brick. Sources disagree on plan size (24 x 20 m vs about 29 x 19 m in OSM, which is used) and roof material (zinc vs tile).",
+   "id": "Jumlah dan posisi jendela serta pintu, parapet, kanopi, dan warna. Dua sisi tanpa bukti dibiarkan bata polos. Sumber berbeda soal ukuran denah (24 x 20 m vs sekitar 29 x 19 m di OSM, yang dipakai) dan bahan atap (seng vs genteng)."
+  }
+ },
+ "tawang": {
+  "label": "Stasiun Semarang Tawang",
+  "osm": "osm_tawang.json",
+  "ways": [
+   23960262
+  ],
+  "sun_azimuth": 160,
+  "cameras": {
+   "front": {
+    "pos": [
+     65.9,
+     -25.6,
+     5.5
+    ],
+    "target": [
+     18.9,
+     9.4,
+     8.5
+    ],
+    "lens": 38
+   },
+   "aerial": {
+    "pos": [
+     149.9,
+     -15.2,
+     68.0
+    ],
+    "target": [
+     3.8,
+     11.0,
+     4.0
+    ],
+    "lens": 48,
+    "size": [
+     1600,
+     1000
+    ]
+   }
+  },
+  "sources": [
+   "osm",
+   "risa_tawang",
+   "visitjateng_tawang"
+  ],
+  "documented": {
+   "en": "Footprint (OSM). Symmetrical linear massing facing south-east, square lobby with tajug roof and cupola, gable roofs beside it, 1 m eaves overhang, platform canopy, built 1911-1914 (RISA 2017).",
+   "id": "Tapak (OSM). Massa linear simetris menghadap tenggara, lobi persegi beratap tajug dan kubah kecil, atap pelana di sisinya, teritis 1 m, kanopi peron, dibangun 1911-1914 (RISA 2017)."
+  },
+  "estimated": {
+   "en": "Every height; the number and spacing of doors and windows; canopy size; colours. No survey drawing was available.",
+   "id": "Semua tinggi; jumlah dan jarak pintu serta jendela; ukuran kanopi; warna. Gambar ukur tidak tersedia."
+  }
+ },
+ "lawang": {
+  "label": "Lawang Sewu",
+  "osm": "osm_lawang.json",
+  "sun_azimuth": 250,
+  "ways": [
+   23960198,
+   112669210,
+   339297018,
+   339297076,
+   1594196352,
+   1594196353,
+   1594196354
+  ],
+  "cameras": {
+   "front": {
+    "pos": [
+     -86,
+     -13,
+     3
+    ],
+    "target": [
+     -28,
+     -2.6,
+     11.5
+    ],
+    "lens": 42
+   },
+   "aerial": {
+    "pos": [
+     -132,
+     -78,
+     92
+    ],
+    "target": [
+     14,
+     -4,
+     0
+    ],
+    "lens": 50,
+    "size": [
+     1600,
+     1100
+    ]
+   }
+  },
+  "sources": [
+   "osm",
+   "undip_teknik_lawang",
+   "visitjateng_lawang"
+  ],
+  "documented": {
+   "en": "Footprints of the four masses and both towers (OSM). L-shaped two-storey main building of 1908-1913 with attic and twin towers at the corner entrance; plainer second mass of 1916-1918 set back.",
+   "id": "Tapak empat massa dan kedua menara (OSM). Gedung utama berbentuk L dua lantai (1908-1913) dengan loteng dan menara kembar di pintu sudut; massa kedua yang lebih polos (1916-1918) di belakang."
+  },
+  "estimated": {
+   "en": "Every height; the number of arches, doors and dormers; gable ornament; domes. Stained glass and ceramic ornament are not reproduced; bridges and interiors are not modelled.",
+   "id": "Semua tinggi; jumlah lengkung, pintu, dan jendela atap; ornamen pelana; kubah. Kaca patri dan ornamen keramik tidak ditiru; jembatan penghubung dan interior tidak dimodelkan."
+  }
+ }
+}

@@ -21,7 +21,7 @@ def export(path, lod):
         col = o.users_collection[0].name
         drop = o.type != "MESH" or col in SKIP
         if lod == 1 and not drop:
-            drop = o.get("part") in ("openings", "cornice", "plinth") or (o.get("part") == "roof" and o.get("fidelity") != None and o.get("valid_from") is None)
+            drop = o.get("asset_id") != "way/340412397" and o.get("part") in ("openings", "cornice", "plinth") or (o.get("part") == "roof" and o.get("fidelity") != None and o.get("valid_from") is None)
         if drop:
             bpy.data.objects.remove(o)
             continue
@@ -56,6 +56,11 @@ def export(path, lod):
                               export_cameras=False, export_lights=False, export_apply=False)
     return len(groups)
 
+for b in scene_data["buildings"]:  # the detailed study model replaces the two-storey massing
+    if b["slug"] == "marba":
+        b.update(height=15.87, height_method="published total height (Tesa Arsitektur 2025); parts classed C to E",
+                 sources=b["sources"] + ["tesa_marba", "gnfi_marba"])
+
 PUBLIC.mkdir(parents=True, exist_ok=True)
 counts = {lod: export(PUBLIC / f"kota_lama_lod{lod}.glb", lod) for lod in (0, 1)}
 shutil.copy(BLEND / "TIME_LAYERS_CITY.blend", PUBLIC / "TIME_LAYERS_CITY.blend")
@@ -84,13 +89,15 @@ for b in scene_data["buildings"]:
 (PUBLIC / "georeference.json").write_text(json.dumps({**meta, "gltf_axes": "x = east, y = up, z = south (glTF Y-up)",
     "to_utm": "easting = origin_utm[0] + x; northing = origin_utm[1] - z; height = origin_height_m + y"}, indent=1))
 
+studies = tuple(json.loads((ROOT / "reality" / "landmarks.json").read_text()))
 renders = json.loads((OUT / "render_log.json").read_text()) if (OUT / "render_log.json").exists() else {}
+renders = {k: v for k, v in renders.items() if not k.startswith(tuple(f"{s}_" for s in studies))}  # studies.json lists those
 (PUBLIC / "pilot.json").write_text(json.dumps({
     "meta": meta, "generated": ACCESSED, "facts": facts, "periods": evidence["periods"], "sources": evidence["sources"],
     "buildings": [{"id": b["id"], "n": b["name"], "r": [[round(x, 1), round(y, 1)] for x, y in b["ring"]], "h": b["height"], "m": b["height_method"],
                    "f": "C" if b["slug"] == "blenduk" else b["fidelity"], "s": b["sources"], "from": b["start"], "note": b["start_note"], "c": b["confidence"]}
                   for b in scene_data["buildings"]],
     "renders": renders,
-    "downloads": [{"file": f.name, "bytes": f.stat().st_size} for f in sorted(PUBLIC.iterdir()) if f.suffix in (".glb", ".blend", ".geojson") or f.name in ("anchors.json", "georeference.json")],
+    "downloads": [{"file": f.name, "bytes": f.stat().st_size} for f in sorted(PUBLIC.iterdir()) if f.stem not in studies and f.suffix in (".glb", ".blend", ".geojson") or f.name in ("anchors.json", "georeference.json")],
 }, ensure_ascii=False))
 print(counts, [(f.name, f.stat().st_size) for f in PUBLIC.iterdir() if f.is_file()])

@@ -9,7 +9,7 @@
  "collections": {
   "01_TERRAIN": 1,
   "02_BUILDING_FOOTPRINTS": 1102,
-  "03_LANDMARK_BUILDINGS": 123,
+  "03_LANDMARK_BUILDINGS": 430,
   "04_CONTEXT_BUILDINGS": 2198,
   "05_ROADS": 2,
   "06_RAILWAYS": 1,
@@ -24,16 +24,16 @@
  },
  "glb": {
   "lod0": {
-   "meshes": 47,
-   "triangles": 60837,
+   "meshes": 57,
+   "triangles": 70293,
    "terrain_extent_error_m": 0.0,
-   "bytes": 3431284
+   "bytes": 3950520
   },
   "lod1": {
-   "meshes": 39,
-   "triangles": 44879,
+   "meshes": 49,
+   "triangles": 54335,
    "terrain_extent_error_m": 0.0,
-   "bytes": 2607760
+   "bytes": 3126796
   }
  },
  "elevation_agreement_glo30_vs_srtm": {
@@ -52,9 +52,9 @@
    "width": 1920,
    "height": 1080,
    "samples": 48,
-   "seconds": 87.5,
+   "seconds": 84.2,
    "year_shown": 2026,
-   "bytes": 235628,
+   "bytes": 238541,
    "exists": true
   },
   "landmark": {
@@ -64,9 +64,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 64,
-   "seconds": 116.6,
+   "seconds": 127.9,
    "year_shown": 2026,
-   "bytes": 134911,
+   "bytes": 137583,
    "exists": true
   },
   "street": {
@@ -76,9 +76,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 64,
-   "seconds": 82.7,
+   "seconds": 75.0,
    "year_shown": 2026,
-   "bytes": 91904,
+   "bytes": 92925,
    "exists": true
   },
   "now": {
@@ -88,9 +88,9 @@
    "width": 1600,
    "height": 1100,
    "samples": 56,
-   "seconds": 104.8,
+   "seconds": 109.7,
    "year_shown": 2026,
-   "bytes": 143359,
+   "bytes": 143342,
    "exists": true
   },
   "then_1850": {
@@ -100,7 +100,7 @@
    "width": 1600,
    "height": 1100,
    "samples": 56,
-   "seconds": 73.4,
+   "seconds": 89.3,
    "year_shown": 1850,
    "bytes": 67931,
    "exists": true
@@ -112,9 +112,81 @@
    "width": 3840,
    "height": 2160,
    "samples": 32,
-   "seconds": 249.7,
+   "seconds": 251.4,
    "year_shown": 2026,
-   "bytes": 603389,
+   "bytes": 614541,
+   "exists": true
+  },
+  "marba_front": {
+   "file": "renders/marba_front.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1200,
+   "samples": 48,
+   "seconds": 57.0,
+   "year_shown": 2026,
+   "bytes": 197150,
+   "exists": true
+  },
+  "marba_aerial": {
+   "file": "renders/marba_aerial.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1100,
+   "samples": 48,
+   "seconds": 61.2,
+   "year_shown": 2026,
+   "bytes": 164301,
+   "exists": true
+  },
+  "tawang_front": {
+   "file": "renders/tawang_front.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1200,
+   "samples": 48,
+   "seconds": 73.8,
+   "year_shown": 2026,
+   "bytes": 147500,
+   "exists": true
+  },
+  "tawang_aerial": {
+   "file": "renders/tawang_aerial.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1000,
+   "samples": 48,
+   "seconds": 77.8,
+   "year_shown": 2026,
+   "bytes": 178953,
+   "exists": true
+  },
+  "lawang_front": {
+   "file": "renders/lawang_front.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1200,
+   "samples": 48,
+   "seconds": 74.9,
+   "year_shown": 2026,
+   "bytes": 179772,
+   "exists": true
+  },
+  "lawang_aerial": {
+   "file": "renders/lawang_aerial.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1100,
+   "samples": 48,
+   "seconds": 102.3,
+   "year_shown": 2026,
+   "bytes": 154586,
    "exists": true
   }
  }

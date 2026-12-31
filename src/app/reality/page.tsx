@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import RealityViewer, { type Shot } from "@/components/RealityViewer";
+import BuildingStudy, { type Study } from "@/components/BuildingStudy";
 import { Page, useTr, Badge } from "@/components/ui";
 import { PRESENT, type PilotBuilding, type Fidelity } from "@/lib/reality";
 import type { L10n } from "@/lib/types";
@@ -44,22 +45,34 @@ export default function Reality() {
   const [lod, setLod] = useState<0 | 1 | null>(null);
   const [shot, setShot] = useState<{ name: Shot; n: number }>({ name: "landmark", n: 0 });
   const [picked, setPicked] = useState<PilotBuilding | null>(null);
+  const [studies, setStudies] = useState<Study[]>([]);
+  const [place, setPlace] = useState("kotalama");
 
   useEffect(() => {
     setLod(window.matchMedia("(max-width: 640px)").matches ? 1 : 0);
     fetch("/reality/pilot.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then(setData).catch(() => setFailed(true));
+    fetch("/reality/studies.json").then((r) => (r.ok ? r.json() : [])).then(setStudies).catch(() => setStudies([]));
   }, []);
 
   const count = (f: Fidelity) => data?.buildings.filter((b) => b.f === f).length ?? 0;
   const toggle = (f: Fidelity) => setHidden((h) => { const n = new Set(h); if (!n.delete(f)) n.add(f); return n; });
   const renders = Object.entries(data?.renders ?? {});
+  const study = studies.find((s) => s.key === place);
 
   return (
     <Page title={tr("Reality Engine · Kota Lama Semarang", "Reality Engine · Kota Lama Semarang")}
       intro={tr("A digital twin built in Blender from open data, around Gereja Blenduk. It is not photorealistic and not survey-accurate: geographic accuracy has not been evaluated.",
         "Kembaran digital yang dibuat di Blender dari data terbuka, di sekitar Gereja Blenduk. Ini bukan model fotorealistis dan bukan akurasi survei: akurasi geografis belum dievaluasi.")}>
       {failed && <p role="alert" className="card">{tr("The pilot data could not be loaded.", "Data pilot tidak dapat dimuat.")}</p>}
-      {data && lod !== null && (
+      {studies.length > 0 && (
+        <div role="group" aria-label={tr("Place", "Tempat")} className="mb-4 flex flex-wrap gap-1" data-testid="places">
+          {[{ key: "kotalama", label: tr("Kota Lama (Blenduk)", "Kota Lama (Blenduk)") }, ...studies].map((p) => (
+            <button key={p.key} type="button" className="btn" aria-pressed={place === p.key} onClick={() => setPlace(p.key)}>{p.label}</button>
+          ))}
+        </div>
+      )}
+      {study && <BuildingStudy study={study} />}
+      {!study && data && lod !== null && (
         <div className="space-y-4">
           <section aria-label={tr("Period", "Periode")} className="space-y-2">
             <div role="group" className="flex flex-wrap gap-1" data-testid="periods">
@@ -99,7 +112,7 @@ export default function Reality() {
             </section>
             <section className="card">
               <h2 className="text-lg">{tr("Fidelity filter", "Saringan fidelitas")}</h2>
-              <p className="note mb-2">{tr("Counts are buildings. Classes apply per part of the church.", "Angka adalah jumlah bangunan. Pada gereja, kelas berlaku per bagian.")}</p>
+              <p className="note mb-2">{tr("Counts are buildings. On the church and Gedung Marba, classes apply per part.", "Angka adalah jumlah bangunan. Pada gereja dan Gedung Marba, kelas berlaku per bagian.")}</p>
               <ul className="space-y-1 text-sm">
                 {(Object.keys(CLASSES) as Fidelity[]).map((f) => {
                   const empty = f === "A" || f === "B";

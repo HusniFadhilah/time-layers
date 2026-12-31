@@ -90,6 +90,54 @@
    "license": "Cited for facts only",
    "accessed": "2026-12-31",
    "note": "Gives 1916 and Thomas Karsten."
+  },
+  "tesa_marba": {
+   "title": "Gedung Marba architectural study",
+   "institution": "Widiangkoso & Estika, Tesa Arsitektur 23(2), 2025, Unika Soegijapranata",
+   "url": "https://journal.unika.ac.id/index.php/tesa/article/download/14137/pdf",
+   "license": "Cited for facts only",
+   "accessed": "2026-12-31",
+   "note": "Storey and total heights, opening sizes, brick and pilasters. States a 24 x 20 m plan and zinc roofing, which differ from OSM (about 29 x 19 m) and from a tiled roof reported elsewhere."
+  },
+  "gnfi_marba": {
+   "title": "Gedung Marba dan jejak waktu (photograph)",
+   "institution": "Good News From Indonesia",
+   "url": "https://ceritakawan.goodnewsfromindonesia.id/wisata/gedung-marba-dan-jejak-waktu",
+   "license": "Viewed as visual reference only; not reused",
+   "accessed": "2026-12-31",
+   "note": "Arrangement of the corner facade. No texture or photogrammetry."
+  },
+  "risa_tawang": {
+   "title": "Semarang Tawang station architecture",
+   "institution": "Santoso & Fauzy, RISA 1(3), 2017, Universitas Katolik Parahyangan",
+   "url": "https://journal.unpar.ac.id/index.php/risa/article/view/2595/2247",
+   "license": "Cited for facts only",
+   "accessed": "2026-12-31",
+   "note": "Composition, cupola, tajug roof, gable roofs, 1 m overhang, platform canopy. No heights."
+  },
+  "visitjateng_tawang": {
+   "title": "Semarang Tawang railway station (photograph)",
+   "institution": "Central Java provincial tourism site",
+   "url": "https://visitjawatengah.jatengprov.go.id/en/destinations/semarang-tawang-railway-station",
+   "license": "Viewed as visual reference only; not reused",
+   "accessed": "2026-12-31",
+   "note": "Portico, lobby front and name lettering."
+  },
+  "undip_teknik_lawang": {
+   "title": "Lawang Sewu building study",
+   "institution": "Teknik, Universitas Diponegoro",
+   "url": "https://ejournal.undip.ac.id/index.php/teknik/article/download/1820/1574",
+   "license": "Cited for facts only",
+   "accessed": "2026-12-31",
+   "note": "L-shaped two-storey mass of 1908-1913 with attic and twin towers; plainer second mass of 1916-1918. No heights."
+  },
+  "visitjateng_lawang": {
+   "title": "Lawang Sewu (photograph)",
+   "institution": "Central Java provincial tourism site",
+   "url": "https://visitjawatengah.jatengprov.go.id/en/destinations/lawang-sewu",
+   "license": "Viewed as visual reference only; not reused",
+   "accessed": "2026-12-31",
+   "note": "Front gable, towers, arcades and roofs."
   }
  },
  "periods": [

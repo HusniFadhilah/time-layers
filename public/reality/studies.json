@@ -1,0 +1,278 @@
+[
+ {
+  "key": "marba",
+  "label": "Gedung Marba",
+  "glb": "marba.glb",
+  "bytes": 487396,
+  "cameras": {
+   "front": {
+    "pos": [
+     34,
+     33,
+     3.5
+    ],
+    "target": [
+     9.5,
+     6,
+     7.3
+    ],
+    "lens": 40
+   },
+   "aerial": {
+    "pos": [
+     52,
+     40,
+     34
+    ],
+    "target": [
+     -2,
+     -1,
+     5
+    ],
+    "lens": 50,
+    "size": [
+     1600,
+     1100
+    ]
+   }
+  },
+  "renders": {
+   "front": {
+    "file": "renders/marba_front.jpg",
+    "engine": "Cycles CPU",
+    "blender": "5.3.1",
+    "width": 1600,
+    "height": 1200,
+    "samples": 48,
+    "seconds": 57.0,
+    "year_shown": 2026,
+    "bytes": 197150
+   },
+   "aerial": {
+    "file": "renders/marba_aerial.jpg",
+    "engine": "Cycles CPU",
+    "blender": "5.3.1",
+    "width": 1600,
+    "height": 1100,
+    "samples": 48,
+    "seconds": 61.2,
+    "year_shown": 2026,
+    "bytes": 164301
+   }
+  },
+  "documented": {
+   "en": "Footprint (OSM). Two storeys, storey heights, 15.87 m total, door and ground-window sizes, exposed brick with white pilasters, hipped roof and the name on the gable (Tesa Arsitektur 2025).",
+   "id": "Tapak (OSM). Dua lantai, tinggi tiap lantai, total 15,87 m, ukuran pintu dan jendela bawah, bata ekspos dengan pilaster putih, atap limasan, dan tulisan nama (Tesa Arsitektur 2025)."
+  },
+  "estimated": {
+   "en": "Number and position of bays, parapet, awnings and colours. The two sides without evidence are plain brick. Sources disagree on plan size (24 x 20 m vs about 29 x 19 m in OSM, which is used) and roof material (zinc vs tile).",
+   "id": "Jumlah dan posisi jendela serta pintu, parapet, kanopi, dan warna. Dua sisi tanpa bukti dibiarkan bata polos. Sumber berbeda soal ukuran denah (24 x 20 m vs sekitar 29 x 19 m di OSM, yang dipakai) dan bahan atap (seng vs genteng)."
+  },
+  "sources": [
+   {
+    "title": "OpenStreetMap extract of the study area",
+    "institution": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/#map=18/-6.96815/110.42740",
+    "license": "ODbL 1.0"
+   },
+   {
+    "title": "Gedung Marba architectural study",
+    "institution": "Widiangkoso & Estika, Tesa Arsitektur 23(2), 2025, Unika Soegijapranata",
+    "url": "https://journal.unika.ac.id/index.php/tesa/article/download/14137/pdf",
+    "license": "Cited for facts only"
+   },
+   {
+    "title": "Kajian Konservasi Gedung Marba",
+    "institution": "M. Sahid Indraswara, MODUL, Universitas Diponegoro",
+    "url": "https://ejournal.undip.ac.id/index.php/modul/article/download/1456/1221",
+    "license": "Cited for facts only"
+   },
+   {
+    "title": "Gedung Marba dan jejak waktu (photograph)",
+    "institution": "Good News From Indonesia",
+    "url": "https://ceritakawan.goodnewsfromindonesia.id/wisata/gedung-marba-dan-jejak-waktu",
+    "license": "Viewed as visual reference only; not reused"
+   }
+  ]
+ },
+ {
+  "key": "tawang",
+  "label": "Stasiun Semarang Tawang",
+  "glb": "tawang.glb",
+  "bytes": 3354720,
+  "cameras": {
+   "front": {
+    "pos": [
+     65.9,
+     -25.6,
+     5.5
+    ],
+    "target": [
+     18.9,
+     9.4,
+     8.5
+    ],
+    "lens": 38
+   },
+   "aerial": {
+    "pos": [
+     149.9,
+     -15.2,
+     68.0
+    ],
+    "target": [
+     3.8,
+     11.0,
+     4.0
+    ],
+    "lens": 48,
+    "size": [
+     1600,
+     1000
+    ]
+   }
+  },
+  "renders": {
+   "front": {
+    "file": "renders/tawang_front.jpg",
+    "engine": "Cycles CPU",
+    "blender": "5.3.1",
+    "width": 1600,
+    "height": 1200,
+    "samples": 48,
+    "seconds": 73.8,
+    "year_shown": 2026,
+    "bytes": 147500
+   },
+   "aerial": {
+    "file": "renders/tawang_aerial.jpg",
+    "engine": "Cycles CPU",
+    "blender": "5.3.1",
+    "width": 1600,
+    "height": 1000,
+    "samples": 48,
+    "seconds": 77.8,
+    "year_shown": 2026,
+    "bytes": 178953
+   }
+  },
+  "documented": {
+   "en": "Footprint (OSM). Symmetrical linear massing facing south-east, square lobby with tajug roof and cupola, gable roofs beside it, 1 m eaves overhang, platform canopy, built 1911-1914 (RISA 2017).",
+   "id": "Tapak (OSM). Massa linear simetris menghadap tenggara, lobi persegi beratap tajug dan kubah kecil, atap pelana di sisinya, teritis 1 m, kanopi peron, dibangun 1911-1914 (RISA 2017)."
+  },
+  "estimated": {
+   "en": "Every height; the number and spacing of doors and windows; canopy size; colours. No survey drawing was available.",
+   "id": "Semua tinggi; jumlah dan jarak pintu serta jendela; ukuran kanopi; warna. Gambar ukur tidak tersedia."
+  },
+  "sources": [
+   {
+    "title": "OpenStreetMap extract of the study area",
+    "institution": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/#map=18/-6.96815/110.42740",
+    "license": "ODbL 1.0"
+   },
+   {
+    "title": "Semarang Tawang station architecture",
+    "institution": "Santoso & Fauzy, RISA 1(3), 2017, Universitas Katolik Parahyangan",
+    "url": "https://journal.unpar.ac.id/index.php/risa/article/view/2595/2247",
+    "license": "Cited for facts only"
+   },
+   {
+    "title": "Semarang Tawang railway station (photograph)",
+    "institution": "Central Java provincial tourism site",
+    "url": "https://visitjawatengah.jatengprov.go.id/en/destinations/semarang-tawang-railway-station",
+    "license": "Viewed as visual reference only; not reused"
+   }
+  ]
+ },
+ {
+  "key": "lawang",
+  "label": "Lawang Sewu",
+  "glb": "lawang.glb",
+  "bytes": 12068672,
+  "cameras": {
+   "front": {
+    "pos": [
+     -86,
+     -13,
+     3
+    ],
+    "target": [
+     -28,
+     -2.6,
+     11.5
+    ],
+    "lens": 42
+   },
+   "aerial": {
+    "pos": [
+     -132,
+     -78,
+     92
+    ],
+    "target": [
+     14,
+     -4,
+     0
+    ],
+    "lens": 50,
+    "size": [
+     1600,
+     1100
+    ]
+   }
+  },
+  "renders": {
+   "front": {
+    "file": "renders/lawang_front.jpg",
+    "engine": "Cycles CPU",
+    "blender": "5.3.1",
+    "width": 1600,
+    "height": 1200,
+    "samples": 48,
+    "seconds": 74.9,
+    "year_shown": 2026,
+    "bytes": 179772
+   },
+   "aerial": {
+    "file": "renders/lawang_aerial.jpg",
+    "engine": "Cycles CPU",
+    "blender": "5.3.1",
+    "width": 1600,
+    "height": 1100,
+    "samples": 48,
+    "seconds": 102.3,
+    "year_shown": 2026,
+    "bytes": 154586
+   }
+  },
+  "documented": {
+   "en": "Footprints of the four masses and both towers (OSM). L-shaped two-storey main building of 1908-1913 with attic and twin towers at the corner entrance; plainer second mass of 1916-1918 set back.",
+   "id": "Tapak empat massa dan kedua menara (OSM). Gedung utama berbentuk L dua lantai (1908-1913) dengan loteng dan menara kembar di pintu sudut; massa kedua yang lebih polos (1916-1918) di belakang."
+  },
+  "estimated": {
+   "en": "Every height; the number of arches, doors and dormers; gable ornament; domes. Stained glass and ceramic ornament are not reproduced; bridges and interiors are not modelled.",
+   "id": "Semua tinggi; jumlah lengkung, pintu, dan jendela atap; ornamen pelana; kubah. Kaca patri dan ornamen keramik tidak ditiru; jembatan penghubung dan interior tidak dimodelkan."
+  },
+  "sources": [
+   {
+    "title": "OpenStreetMap extract of the study area",
+    "institution": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/#map=18/-6.96815/110.42740",
+    "license": "ODbL 1.0"
+   },
+   {
+    "title": "Lawang Sewu building study",
+    "institution": "Teknik, Universitas Diponegoro",
+    "url": "https://ejournal.undip.ac.id/index.php/teknik/article/download/1820/1574",
+    "license": "Cited for facts only"
+   },
+   {
+    "title": "Lawang Sewu (photograph)",
+    "institution": "Central Java provincial tourism site",
+    "url": "https://visitjawatengah.jatengprov.go.id/en/destinations/lawang-sewu",
+    "license": "Viewed as visual reference only; not reused"
+   }
+  ]
+ }
+]

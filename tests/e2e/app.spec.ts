@@ -162,6 +162,16 @@ test("reality engine: model loads, periods change, a building shows its evidence
   await expect(page.getByTestId("renders").locator("img").first()).toHaveAttribute("src", /renders/);
 });
 
+test("reality engine: a building study shows its model, renders and limits", async ({ page }) => {
+  await page.goto("/reality/");
+  await page.getByTestId("places").getByRole("button", { name: "Lawang Sewu" }).click();
+  await expect(page.getByTestId("study-viewer")).toHaveAttribute("data-status", "ready", { timeout: 60_000 });
+  await expect(page.getByTestId("building-study")).toContainText("Every height");
+  await expect(page.getByTestId("building-study").locator("img")).toHaveCount(2);
+  await page.getByTestId("places").getByRole("button", { name: /Kota Lama/ }).click();
+  await expect(page.getByTestId("reality-viewer")).toBeVisible();
+});
+
 test("google 3d page draws nothing and calls nobody until a key is given", async ({ page }) => {
   const google: string[] = [];
   page.on("request", (r) => { if (/google/.test(new URL(r.url()).hostname)) google.push(r.url()); });

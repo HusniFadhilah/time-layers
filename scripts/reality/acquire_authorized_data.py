@@ -65,6 +65,9 @@ def dem():
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
     get(f"https://api.openstreetmap.org/api/0.6/map.json?bbox={W},{S},{E},{N}", RAW / "osm_extract.json")
+    # building studies outside the main box (Tawang station, Lawang Sewu)
+    get("https://api.openstreetmap.org/api/0.6/map.json?bbox=110.4255,-6.9668,110.4305,-6.9630", RAW / "osm_tawang.json")
+    get("https://api.openstreetmap.org/api/0.6/map.json?bbox=110.4090,-6.9855,110.4128,-6.9822", RAW / "osm_lawang.json")
     dem()
     (RAW / "srtm").mkdir(exist_ok=True)
     get(SRTM_URL, RAW / "srtm" / "S07E110.hgt.gz")

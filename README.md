@@ -60,6 +60,10 @@ Each record carries an evidence class (A recorded source, B geographic observati
 loads Google's photorealistic 3D map with the visitor's own API key (untested with a key). Google content
 never enters the .blend, GLB or renders. Geographic accuracy has not been evaluated.
 
+The page also has study models of Gedung Marba, Stasiun Semarang Tawang and Lawang Sewu (`marba.py`,
+`tawang.py`, `lawang.py`, settings in `reality/landmarks.json`). Footprints come from OpenStreetMap; most
+heights and all bay counts are estimated from looking at public photographs, which are not reused.
+
 The viewer works from the committed files in `public/reality/`. To rebuild them (Python 3.13):
 
 ```bash
@@ -68,8 +72,10 @@ cd scripts/reality
 ../../.venv/bin/python acquire_authorized_data.py
 ../../.venv/bin/python prepare_geospatial_data.py
 ../../.venv/bin/python build_blender_scene.py
+../../.venv/bin/python build_landmarks.py marba    # also: tawang, lawang
 ../../.venv/bin/python render_cycles.py        # CPU, several minutes
 ../../.venv/bin/python export_glb.py           # after rendering, so the page lists the renders
+../../.venv/bin/python studies_manifest.py
 ../../.venv/bin/python validate_outputs.py
 ../../.venv/bin/python -m pytest -q .
 ```

@@ -8,5 +8,7 @@
 | D | Geospatial massing | 603 buildings (footprint plus mapped height or floors), terrain, roads, water |
 | E | Illustrative | 499 buildings with no height record; church lantern, tower tops, mouldings, openings, pre-1894 roof closure |
 
+Building studies (Gedung Marba, Stasiun Tawang, Lawang Sewu): footprints from OpenStreetMap; walls and trim C or D, openings D or E, heights estimated except where a study publishes them. What is documented and what is estimated per building: `reality/landmarks.json` and the web page.
+
 Height source for the 1103 footprints: floors x 3.5 m: 590, assumed one storey: 499, OSM height tag: 14.
 Roof shapes are drawn only where the map records one and the plan is near-rectangular; the pitch is the mapped angle or 30 degrees.
