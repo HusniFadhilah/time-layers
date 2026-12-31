@@ -3,10 +3,17 @@ Run with a Python that has the bpy module. 1 Blender unit = 1 m."""
 import json, math
 import bpy
 import numpy as np
-from shapely.geometry import Polygon, LineString, box
+from pyproj import Transformer
+from shapely.geometry import Polygon, LineString, Point, box
+from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
-from config import OUT, BLEND, ROOT, ACCESSED
+from config import OUT, BLEND, ROOT, RAW, ACCESSED
+import context
+import kit as kitmod
 import marba
+from kit import Kit
+
+kitmod.TEXTURED = True
 
 scene_data = json.loads((OUT / "scene.json").read_text())
 evidence = json.loads((ROOT / "reality" / "evidence.json").read_text())
@@ -158,33 +165,12 @@ for l in scene_data["lines"]:
         drape("waterway_" + l["id"].split("/")[1], LineString(l["points"]).buffer(l["width"] / 2).intersection(extent), 0.14, WATER, "07_RIVERS", asset_id=l["id"], sources="osm", fidelity="D")
 for k, w in enumerate(scene_data["parks"]):
     drape(f"park_{k}", Polygon(w["ring"]).buffer(0).difference(drivable), 0.08, GRASS, "09_VEGETATION", asset_id=w["id"], label=w["name"], sources="osm", fidelity="D",
-          method="Park surface only. No individual trees: none are recorded.")
+          method="Park surface; trees are placed separately, only where OpenStreetMap maps one.")
 
 # ---------------------------------------------------------------- context buildings
-def roof_on_rect(name, ring, z, angle, shape, material, col, **props):
-    """Gabled or hipped roof on a near-rectangular footprint."""
-    poly = Polygon(ring)
-    mrr = poly.minimum_rotated_rectangle
-    if poly.area / mrr.area < 0.86:
-        return False
-    c = list(mrr.exterior.coords)[:-1]
-    if not mrr.exterior.is_ccw:
-        c = c[::-1]
-    e = [np.array(c[(i + 1) % 4]) - np.array(c[i]) for i in range(4)]
-    if np.linalg.norm(e[0]) < np.linalg.norm(e[1]):
-        c = c[1:] + c[:1]
-    a, b, cc, d = (np.array(p) for p in c)  # a->b is a long side
-    short = np.linalg.norm(cc - b)
-    long_ = np.linalg.norm(b - a)
-    rise = math.tan(math.radians(min(max(angle or 30, 10), 45))) * short / 2
-    u = (b - a) / long_
-    inset = min(short / 2, long_ / 2 - 0.05) if shape in ("hipped", "pyramidal", "half-hipped") else 0.0
-    r0 = (a + d) / 2 + u * inset
-    r1 = (b + cc) / 2 - u * inset
-    v = [(*a, z), (*b, z), (*cc, z), (*d, z), (*r0, z + rise), (*r1, z + rise)]
-    f = [[0, 1, 5, 4], [2, 3, 4, 5], [1, 2, 5], [3, 0, 4]]
-    obj(name, v, f, material, col, **props)
-    return True
+# Footprints, heights and tagged roofs come from the data; window patterns, wall colours and
+# roof forms or materials that are not recorded are illustrative.
+ROOF_TEX = {"tile": "roof_tile", "concrete": "roof_flat", "tin": "roof_dark", "asbestos": "roof_flat"}
 
 church_fp = None
 for b in scene_data["buildings"]:
@@ -205,18 +191,30 @@ for b in scene_data["buildings"]:
     if b["slug"] == "marba":  # detailed study model, see marba.py
         marba.build(COLS[col], {340412397: ring}, b["base"])
     else:
-        wall = WALL_E if b["fidelity"] == "E" else WALL
-        roofm = ROOFS.get(b["roof_material"], ROOFS[None])
-        prism(name, ring, z0, z1, wall, col, **props)
-        shaped = b["roof_shape"] in ("gabled", "hipped", "pyramidal", "half-hipped") and roof_on_rect(name + "_roof", ring, z1, b["roof_angle"], b["roof_shape"], roofm, col, part="roof", **props)
-        if not shaped:
-            prism(name + "_cap", ring, z1, z1 + 0.15, roofm, col, part="roof", **props)
+        poly = poly.buffer(0)
+        bk = Kit(COLS[col], 0.0, props)
+        for part in getattr(poly, "geoms", [poly]):
+            outline = list(orient(part, 1.0).exterior.coords)[:-1]
+            context.walls(bk.with_props(part="walls"), outline, z0, z1, context.COLOURS[context.pick(b["id"], 4)],
+                          part.area > 1400, b["base"])
+            shape = "flat" if b["roof_shape"] == "flat" else b["roof_shape"]
+            context.roof(bk.with_props(part="roof"), part, z1, shape, b["id"], ROOF_TEX.get(b["roof_material"]), b["roof_angle"])
     fp = [(x, y, b["base"] + 0.02) for x, y in ring]
     me = bpy.data.meshes.new(name + "_fp")
     me.from_pydata(fp, [(i, (i + 1) % len(fp)) for i in range(len(fp))], [])
     o = bpy.data.objects.new(name + "_fp", me)
     o.hide_render = True
     COLS["02_BUILDING_FOOTPRINTS"].objects.link(o)
+
+# ---------------------------------------------------------------- mapped trees
+_to_utm = Transformer.from_crs("EPSG:4326", meta["crs"], always_xy=True)
+_blocks = unary_union([Polygon(b["ring"]).buffer(0) for b in scene_data["buildings"] if len(b["ring"]) > 2])
+for e in json.loads((RAW / "osm_extract.json").read_text())["elements"]:
+    if e["type"] == "node" and e.get("tags", {}).get("natural") == "tree":
+        x, y = _to_utm.transform(e["lon"], e["lat"])
+        x, y = x - meta["origin_utm"][0], y - meta["origin_utm"][1]
+        if xs[0] < x < xs[-1] and ys[0] < y < ys[-1] and not _blocks.contains(Point(x, y)):
+            context.tree(COLS["09_VEGETATION"], x, y, ground(x, y), f"node/{e['id']}", {"sources": "osm", "fidelity": "E"})
 
 # ---------------------------------------------------------------- Gereja Blenduk
 P = [tuple(p) for p in next(b for b in scene_data["buildings"] if b["slug"] == "blenduk")["ring"]]

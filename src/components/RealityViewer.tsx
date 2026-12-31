@@ -49,7 +49,7 @@ export default function RealityViewer({ year, ghost, hidden, lod, shot, building
         const node = { ...(o.parent?.userData ?? {}), ...o.userData } as AssetNode;
         const solid = m.material as THREE_NS.MeshStandardMaterial;
         solid.side = THREE.DoubleSide; solid.flatShading = true;
-        const g = solid.clone(); g.transparent = true; g.opacity = 0.16; g.depthWrite = false; g.color.set(0xdfe6f2);
+        const g = solid.clone(); g.transparent = true; g.opacity = 0.16; g.depthWrite = false; g.color.set(0xdfe6f2); g.map = null;
         meshes.push({ m, node, solid, ghost: g });
       });
 

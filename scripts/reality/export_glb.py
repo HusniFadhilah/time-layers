@@ -21,9 +21,12 @@ def export(path, lod):
         col = o.users_collection[0].name
         drop = o.type != "MESH" or col in SKIP
         if lod == 1 and not drop:
-            drop = o.get("asset_id") != "way/340412397" and o.get("part") in ("openings", "cornice", "plinth") or (o.get("part") == "roof" and o.get("fidelity") != None and o.get("valid_from") is None)
+            drop = o.get("asset_id") != "way/340412397" and o.get("part") in ("openings", "cornice", "plinth") 
         if drop:
             bpy.data.objects.remove(o)
+            continue
+        if o.name.startswith("tree_"):  # instances of a shared mesh: exported as they are
+            o["layer"] = "trees"
             continue
         separate = o.get("group") == "building" and o.get("valid_from") is not None
         key = ((o.get("asset_id") if separate else None), *[o.get(k) for k in KEYS], o.data.materials[0].name)
@@ -33,16 +36,21 @@ def export(path, lod):
     merged = bpy.data.collections.new("export")
     bpy.context.scene.collection.children.link(merged)
     for n, (key, objs) in enumerate(groups.items()):
-        verts, faces = [], []
+        verts, faces, uvs = [], [], []
         for o in objs:
             base = len(verts)
             mw = o.matrix_world
             verts += [tuple(mw @ v.co) for v in o.data.vertices]
             faces += [[base + i for i in p.vertices] for p in o.data.polygons]
+            layer = o.data.uv_layers[0].data if o.data.uv_layers else None
+            uvs += [tuple(layer[i].uv) if layer else (0.0, 0.0) for p in o.data.polygons for i in p.loop_indices]
         first = objs[0]
         me = bpy.data.meshes.new(f"m{n}")
         me.from_pydata(verts, [], faces)
         me.materials.append(first.data.materials[0])
+        if any(o.data.uv_layers for o in objs):
+            for loop, uv in zip(me.uv_layers.new(name="UVMap").data, uvs):
+                loop.uv = uv
         new = bpy.data.objects.new(f"n{n}", me)
         merged.objects.link(new)
         for k in (*KEYS, "asset_id"):
@@ -82,7 +90,7 @@ for b in scene_data["buildings"]:
         continue
     anchors.append({"asset_id": b["id"], "name": b["name"], "anchor_lonlat": b["lonlat"], "anchor_height_m": round(b["base"] + meta["origin_height_m"], 2),
         "crs": meta["crs"], "vertical_datum": meta["vertical_datum"], "transform": {"translation_utm": meta["origin_utm"] + [meta["origin_height_m"]], "rotation_deg": 0, "scale": 1},
-        "valid_from": b["start"], "valid_to": None, "geometry_version": "1", "texture_version": "none (flat materials)",
+        "valid_from": b["start"], "valid_to": None, "geometry_version": "1", "texture_version": "generated patterns, not photographs",
         "evidence": b["sources"], "method": "see fidelity and height_method in footprints.geojson", "fidelity": "C" if b["slug"] == "blenduk" else b["fidelity"],
         "license": "ODbL 1.0 (footprint-derived)"})
 (PUBLIC / "anchors.json").write_text(json.dumps(anchors, indent=1, ensure_ascii=False))
@@ -98,6 +106,6 @@ renders = {k: v for k, v in renders.items() if not k.startswith(tuple(f"{s}_" fo
                    "f": "C" if b["slug"] == "blenduk" else b["fidelity"], "s": b["sources"], "from": b["start"], "note": b["start_note"], "c": b["confidence"]}
                   for b in scene_data["buildings"]],
     "renders": renders,
-    "downloads": [{"file": f.name, "bytes": f.stat().st_size} for f in sorted(PUBLIC.iterdir()) if f.stem not in studies and f.suffix in (".glb", ".blend", ".geojson") or f.name in ("anchors.json", "georeference.json")],
+    "downloads": [{"file": f.name, "bytes": f.stat().st_size} for f in sorted(PUBLIC.iterdir()) if f.stem.removesuffix("_context") not in studies and f.suffix in (".glb", ".blend", ".geojson") or f.name in ("anchors.json", "georeference.json")],
 }, ensure_ascii=False))
 print(counts, [(f.name, f.stat().st_size) for f in PUBLIC.iterdir() if f.is_file()])

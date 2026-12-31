@@ -167,7 +167,11 @@ test("reality engine: a building study shows its model, renders and limits", asy
   await page.getByTestId("places").getByRole("button", { name: "Lawang Sewu" }).click();
   await expect(page.getByTestId("study-viewer")).toHaveAttribute("data-status", "ready", { timeout: 60_000 });
   await expect(page.getByTestId("building-study")).toContainText("Every height");
-  await expect(page.getByTestId("building-study").locator("img")).toHaveCount(2);
+  await expect(page.getByTestId("building-study").locator("img")).toHaveCount(3);
+  await expect(page.getByTestId("study-viewer")).toHaveAttribute("data-context", "ready", { timeout: 60_000 });
+  await page.getByRole("button", { name: "Area", exact: true }).click();
+  await page.getByRole("button", { name: "Surroundings", exact: true }).click();
+  await expect(page.getByTestId("study-viewer")).toHaveAttribute("data-context", "off");
   await page.getByTestId("places").getByRole("button", { name: /Kota Lama/ }).click();
   await expect(page.getByTestId("reality-viewer")).toBeVisible();
 });

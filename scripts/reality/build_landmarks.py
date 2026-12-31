@@ -4,28 +4,16 @@ import importlib, json, math, subprocess, sys, time
 from pathlib import Path
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from pyproj import Transformer
-from shapely.geometry import LineString, box
+from shapely.geometry import MultiPoint, Polygon
 from shapely.ops import unary_union
 from config import ROOT, OUT, RAW, BLEND, PUBLIC
 import kit as kitmod
-from kit import Kit, mat
+import context
 
 SPECS = json.loads((ROOT / "reality" / "landmarks.json").read_text())
 TO_UTM = Transformer.from_crs("EPSG:4326", "EPSG:32749", always_xy=True)
-ROAD_W = {"primary": 9, "secondary": 8, "tertiary": 7, "residential": 5, "unclassified": 5, "service": 3.5,
-          "living_street": 4, "pedestrian": 4, "footway": 1.5, "path": 1.2}
-
-
-def flat(col, geom, z, material, name):
-    """Flat polygon(s) at height z."""
-    k = Kit(col, 0.0, {"part": name, "group": "site"})
-    for p in getattr(geom, "geoms", [geom]):
-        if p.geom_type == "Polygon" and p.area > 0.05:
-            k.plate(p, z, material)
-
-
 def load(spec):
     """OSM footprints of the listed ways, in metres from the vertex mean of the first one."""
     data = json.loads((RAW / spec["osm"]).read_text())
@@ -34,31 +22,28 @@ def load(spec):
     utm = {w: [TO_UTM.transform(*nodes[n]) for n in ways[w]["nodes"][:-1]] for w in spec["ways"]}
     centre = np.mean(utm[spec["ways"][0]], axis=0)
     rings = {w: [(float(x - centre[0]), float(y - centre[1])) for x, y in r] for w, r in utm.items()}
-    return data, nodes, centre, rings
+    return data, centre, rings
 
 
-def site(col, data, nodes, centre, extent=110):
-    clip = box(-extent, -extent, extent, extent)
-    flat(col, box(-600, -600, 600, 600), -0.02, "paving", "ground")
-    ox, oy = centre
-    roads = []
-    for e in data["elements"]:
-        tags = e.get("tags", {}) if e["type"] == "way" else {}
-        kind = "rail" if tags.get("railway") == "rail" else tags.get("highway")
-        if kind != "rail" and kind not in ROAD_W:
+def church(col, centre):
+    """The detailed Gereja Blenduk from the city scene, moved into a study's local frame."""
+    meta = json.loads((OUT / "scene.json").read_text())["meta"]
+    base = json.loads((OUT / "model_facts.json").read_text())["church_base_z"]
+    with bpy.data.libraries.load(str(BLEND / "TIME_LAYERS_CITY.blend")) as (src, dst):
+        dst.collections = ["03_LANDMARK_BUILDINGS"]
+    shift = Vector((meta["origin_utm"][0] - centre[0], meta["origin_utm"][1] - centre[1], -base))
+    parts = []
+    for o in dst.collections[0].objects:
+        if o.get("group") != "church" or o.type != "MESH":
             continue
-        pts = [TO_UTM.transform(*nodes[n]) for n in e["nodes"] if n in nodes]
-        if len(pts) < 2:
-            continue
-        line = LineString([(x - ox, y - oy) for x, y in pts])
-        if kind == "rail":
-            flat(col, line.buffer(1.6, cap_style="flat").intersection(clip), 0.03, "roof_dark", "ballast")
-            for side in (-0.53, 0.53):
-                flat(col, line.offset_curve(side).buffer(0.07).intersection(clip), 0.12, "steel", "rail")
-        else:
-            roads.append(line.buffer(ROAD_W[kind] / 2))
+        o.data = o.data.copy()
+        o.data.transform(Matrix.Translation(shift))
+        o["group"] = "surroundings"
+        col.objects.link(o)
+        parts.append(o)
+    pts = [(v.co.x, v.co.y) for o in parts for v in o.data.vertices if o.name.startswith("blenduk_body")]
+    return MultiPoint(pts).convex_hull
 
-    flat(col, unary_union(roads).intersection(clip), 0.02, "road", "road")  # one sheet: no coplanar overlaps
 
 def aim(name, pos, target, lens):
     cam = bpy.data.cameras.new(name)
@@ -68,6 +53,18 @@ def aim(name, pos, target, lens):
     o.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
     bpy.context.scene.collection.objects.link(o)
     return o
+
+
+def clear_view(col, pos, target):
+    """Hide, for this view only, mapped trees that stand right in front of the lens."""
+    a, b = Vector(pos[:2]), Vector(target[:2])
+    d = (b - a).normalized()
+    for o in col.objects:
+        if o.get("part") != "tree":
+            continue
+        v = Vector(o.location[:2]) - a
+        along = v.dot(d)
+        o.hide_render = pos[2] < 20 and (v.length < 16 or (0 < along < 40 and abs(v.cross(d)) < 4 + along * 0.2))
 
 
 def lighting(azimuth, elevation=40):
@@ -81,18 +78,26 @@ def lighting(azimuth, elevation=40):
     world = bpy.data.worlds.new("sky")
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
-    bg.inputs["Color"].default_value = (0.42, 0.55, 0.78, 1)
-    bg.inputs["Strength"].default_value = 0.75
+    nt = world.node_tree
+    coord, sep, ramp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(coord.outputs["Generated"], sep.inputs[0])
+    nt.links.new(sep.outputs["Z"], ramp.inputs[0])
+    stops = ramp.color_ramp.elements
+    stops[0].position, stops[0].color = 0.0, (0.78, 0.80, 0.82, 1)
+    stops[1].position, stops[1].color = 0.55, (0.24, 0.40, 0.72, 1)
+    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = 0.8
     bpy.context.scene.world = world
 
 
-def export_glb(path, col):
+def export_glb(path, col, name="export"):
     """Merge by (part, material, fidelity) so the browser gets few draw calls; meshopt-compressed."""
     groups = {}
+    instances = [o for o in col.objects if o.type == "MESH" and o.get("part") == "tree"]
     for o in col.objects:
-        if o.type == "MESH":
+        if o.type == "MESH" and o not in instances:
             groups.setdefault((o.get("asset_id"), o.get("part"), o.get("fidelity"), o.data.materials[0].name), []).append(o)
-    out = bpy.data.collections.new("export")
+    out = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(out)
     for n, objs in enumerate(groups.values()):
         verts, faces, uvs = [], [], []
@@ -112,7 +117,7 @@ def export_glb(path, col):
             new[k] = v
         out.objects.link(new)
     bpy.ops.object.select_all(action="DESELECT")
-    for o in out.objects:
+    for o in list(out.objects) + instances:
         o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_extras=True, export_yup=True,
                               export_cameras=False, export_lights=False, use_selection=True)
@@ -133,9 +138,14 @@ def main(key, preview):
     ground = bpy.data.collections.new("site")
     scene.collection.children.link(col)
     scene.collection.children.link(ground)
-    data, nodes, centre, rings = load(spec)
+    data, centre, rings = load(spec)
     importlib.import_module(key).build(col, rings, 0.0)
-    site(ground, data, nodes, centre)
+    footprint = unary_union([Polygon(r).buffer(0) for r in rings.values()])
+    skip = set(spec["ways"])
+    if spec.get("church"):
+        hull = church(ground, centre)
+        footprint = unary_union([footprint, hull])
+    context.build(ground, data, centre, TO_UTM.transform, footprint, spec["radius"], skip)
     lighting(spec["sun_azimuth"])
     scene.render.engine = "CYCLES"
     s = scene.cycles
@@ -149,6 +159,7 @@ def main(key, preview):
     log_path = OUT / "render_log.json"
     for view, cam in spec["cameras"].items():
         scene.camera = aim(f"cam_{view}", cam["pos"], cam["target"], cam["lens"])
+        clear_view(ground, cam["pos"], cam["target"])
         w, h = cam.get("size", [1600, 1200])
         if preview:
             w, h = w // 2, h // 2
@@ -167,6 +178,7 @@ def main(key, preview):
             log_path.write_text(json.dumps(log, indent=1))
     if not preview:
         export_glb(PUBLIC / f"{key}.glb", col)
+        export_glb(PUBLIC / f"{key}_context.glb", ground, "context")
         BLEND.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(BLEND / f"{key}.blend"), compress=True)
         print("exported", (PUBLIC / f"{key}.glb").stat().st_size)

@@ -125,7 +125,7 @@ export default function Reality() {
 
           <section>
             <h2 className="text-xl">{tr("Blender renders", "Hasil render Blender")}</h2>
-            <p className="note mb-2">{tr("Rendered from the same .blend file. Flat materials, no photographic textures; lighting is illustrative.", "Dirender dari berkas .blend yang sama. Material polos tanpa tekstur foto; pencahayaan hanya ilustrasi.")}</p>
+            <p className="note mb-2">{tr("Rendered from the same .blend file. Windows, wall colours, unrecorded roof forms and textures are illustrative, not photographs; trees stand only where OpenStreetMap maps one.", "Dirender dari berkas .blend yang sama. Jendela, warna dinding, bentuk atap yang tidak tercatat, dan teksturnya hanya ilustrasi, bukan foto; pohon hanya ada di titik yang terpetakan di OpenStreetMap.")}</p>
             <div className="grid gap-3 sm:grid-cols-2" data-testid="renders">
               {renders.map(([k, r]) => (
                 <figure key={k} className="card">

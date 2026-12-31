@@ -26,16 +26,19 @@ SRTM (skadi tile S07E110, AWS Terrain Tiles; NASA/USGS public domain) was used o
 **Google:** no Google Maps imagery, tiles, geometry or measurements enter the .blend, GLB or renders. "Google Open Buildings" footprints (via Overture) are a separate open dataset.
 
 ## Delivered files
-- `TIME_LAYERS_CITY.blend`: 2464441 bytes, sha256 `0da94ad852f64794…`
-- `anchors.json`: 2796 bytes, sha256 `0e80947fbf7b6948…`
+- `TIME_LAYERS_CITY.blend`: 7007366 bytes, sha256 `f7d2cea8ec53528a…`
+- `anchors.json`: 2852 bytes, sha256 `543195648b5146e5…`
 - `footprints.geojson`: 534849 bytes, sha256 `d4cfdd865bf60165…`
 - `georeference.json`: 546 bytes, sha256 `5108cf40c6afeef9…`
-- `kota_lama_lod0.glb`: 3950520 bytes, sha256 `351a30b5c4173123…`
-- `kota_lama_lod1.glb`: 3126796 bytes, sha256 `f6b6a67f7f2fa5cd…`
-- `lawang.glb`: 12068672 bytes, sha256 `13c50edffbfd1b3f…`
-- `marba.glb`: 487396 bytes, sha256 `ef935c8ea91bb561…`
-- `pilot.json`: 305056 bytes, sha256 `c8e6c2b11b5a585e…`
-- `sources.json`: 4314 bytes, sha256 `0c880b804e4c4e44…`
-- `studies.json`: 7739 bytes, sha256 `3c1583a19c5cb852…`
-- `tawang.glb`: 3354720 bytes, sha256 `af1c611b35c9c112…`
-- `validation.json`: 4071 bytes, sha256 `0ac84b7f7cfde082…`
+- `kota_lama_lod0.glb`: 4806852 bytes, sha256 `f2cf0344779a8517…`
+- `kota_lama_lod1.glb`: 4775048 bytes, sha256 `62b7b3bb85363710…`
+- `lawang.glb`: 5226532 bytes, sha256 `826aaa09a11fb1a8…`
+- `lawang_context.glb`: 658024 bytes, sha256 `f765594b5916a058…`
+- `marba.glb`: 521948 bytes, sha256 `525bbe253d67a105…`
+- `marba_context.glb`: 646652 bytes, sha256 `36bce52e95d7a90b…`
+- `pilot.json`: 305058 bytes, sha256 `67e13acf623c84b0…`
+- `sources.json`: 6730 bytes, sha256 `728fc7ee7b2c02be…`
+- `studies.json`: 12570 bytes, sha256 `b9f857a0ad049054…`
+- `tawang.glb`: 1499380 bytes, sha256 `da2a0aa29386c359…`
+- `tawang_context.glb`: 634524 bytes, sha256 `3054c64ac8b51e8a…`
+- `validation.json`: 4828 bytes, sha256 `6a0dec4b177e6f98…`
