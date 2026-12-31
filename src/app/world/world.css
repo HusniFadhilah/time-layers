@@ -1,0 +1,32 @@
+/* Styles of the 3D world explorer, scoped to .rw so the rest of TIME LAYERS keeps its own look. */
+.rw { --color-ink: #080c14; --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace; color: #f5f8ff; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+html:has(.rw-app), body:has(.rw-app) { height: 100%; overflow: hidden; overscroll-behavior: none; background: #080c14; }
+.rw h1, .rw h2, .rw h3 { font-family: var(--font-sans); }
+.rw button, .rw [role="button"], .rw select, .rw input[type="range"] { cursor: pointer; }
+.rw button:disabled { cursor: not-allowed; opacity: 0.45; }
+.rw :focus-visible { outline: 2px solid var(--color-ice); outline-offset: 2px; }
+.glass { background: rgba(10, 15, 25, 0.72); backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25); box-shadow: inset 0 0 0 1px rgba(150, 190, 240, 0.13), 0 12px 40px rgba(2, 5, 12, 0.35); }
+.wordmark { font-stretch: 122%; font-weight: 640; letter-spacing: -0.012em; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(121, 207, 255, 0.25) transparent; overscroll-behavior: contain; }
+.rw input[type="range"] { appearance: none; width: 100%; height: 24px; background: transparent; touch-action: pan-y; }
+.rw input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--color-ice) var(--v, 0%), rgba(150, 180, 220, 0.25) var(--v, 0%)); }
+.rw input[type="range"]::-moz-range-track { height: 3px; border-radius: 3px; background: rgba(150, 180, 220, 0.25); }
+.rw input[type="range"]::-moz-range-progress { height: 3px; background: var(--color-ice); }
+.rw input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border-radius: 50%; background: #f5f8ff; box-shadow: 0 0 0 4px rgba(52, 120, 246, 0.45); }
+.rw input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #f5f8ff; }
+.rw input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+.rise { animation: rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.cesium-widget, .cesium-widget canvas, .cesium-viewer, .cesium-viewer-cesiumWidgetContainer { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+.cesium-viewer { position: relative; overflow: hidden; }
+#credits { font-size: 10px; line-height: 1.35; color: rgba(214, 226, 245, 0.82); text-shadow: 0 1px 2px #000; }
+#credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+#credits img { max-height: 18px; vertical-align: middle; }
+#credits .cesium-credit-textContainer, #credits .cesium-credit-logoContainer { display: inline; }
+#credits .cesium-credit-delimiter { margin: 0 4px; }
+.cesium-credit-expand-link { cursor: pointer; margin-left: 4px; text-decoration: underline; }
+.cesium-credit-lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(4, 7, 13, 0.7); z-index: 80; }
+.cesium-credit-lightbox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; background: #101827; border-radius: 14px; padding: 22px 24px; color: #dbe6f7; font-size: 13px; line-height: 1.55; }
+.cesium-credit-lightbox-title { font-weight: 650; margin-bottom: 8px; } .cesium-credit-lightbox-close { position: absolute; top: 10px; right: 16px; font-size: 24px; cursor: pointer; } .cesium-credit-lightbox ul { padding-left: 16px; list-style: disc; } .cesium-credit-lightbox a { color: #79cfff; }

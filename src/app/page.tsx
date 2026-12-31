@@ -45,6 +45,7 @@ export default function Home() {
           <div className="mt-3 flex flex-wrap gap-2">
             <Link className="btn btn-primary" href="/explore/">{tr("Explore a Place", "Jelajahi Tempat")}</Link>
             <Link className="btn" href="/time-machine/?city=semarang">{tr("Travel Through Time", "Jelajahi Waktu")}</Link>
+            <a className="btn" href="/world/">{tr("Explore in 3D", "Jelajahi dalam 3D")}</a>
             <Link className="btn" href="/lost/">{tr("Discover Lost History", "Temukan Sejarah yang Hilang")}</Link>
             <button className="btn" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? "▶" : "❚❚"} <span className="sr-only">{tr("Pause hero animation", "Jeda animasi")}</span></button>
           </div>

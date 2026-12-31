@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { Evidence, FactKind, L10n, Lang } from "@/lib/types";
 
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "en", setLang: () => {} });
+export const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "en", setLang: () => {} });
 /** tr("English", "Indonesia") or tr({en, id}). */
 export function useTr() {
   const { lang } = useContext(Ctx);
@@ -62,7 +62,7 @@ export function useQuery(key: string, fallback: string): [string, (v: string) =>
 }
 
 const NAV: [string, string, string][] = [
-  ["/explore/", "Explore the World", "Jelajahi Dunia"], ["/place/", "Location Explorer", "Penjelajah Lokasi"], ["/time-machine/", "Time Machine", "Mesin Waktu"],
+  ["/explore/", "Explore the World", "Jelajahi Dunia"], ["/world/", "3D World Explorer", "Penjelajah Dunia 3D"], ["/place/", "Location Explorer", "Penjelajah Lokasi"], ["/time-machine/", "Time Machine", "Mesin Waktu"],
   ["/compare/", "Then and Now", "Dulu dan Kini"], ["/lost/", "Lost World", "Dunia yang Hilang"], ["/ghost/", "Ghost Architecture", "Arsitektur Bayangan"],
   ["/reality/", "Reality Engine 3D", "Reality Engine 3D"], ["/google-3d/", "Google 3D view", "Tampilan 3D Google"], ["/evolution/", "Urban Evolution Lab", "Lab Evolusi Kota"], ["/future/", "Future Layers", "Lapisan Masa Depan"], ["/stories/", "Historical Stories", "Cerita Sejarah"],
   ["/georeference/", "Map Alignment", "Penyelarasan Peta"], ["/collections/", "My Collections", "Koleksi Saya"], ["/community/", "Community Contributions", "Kontribusi Komunitas"],
@@ -82,6 +82,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => setOpen(false), [path]);
   const setLang = (l: Lang) => { setL(l); try { localStorage.setItem("tl-lang", l); } catch {} };
   const t = (en: string, id: string) => (lang === "id" ? id : en);
+  // The 3D explorer fills the window and brings its own controls.
+  if (path?.replace(/\/$/, "") === "/world") return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
   return (
     <Ctx.Provider value={{ lang, setLang }}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-2 focus:text-ink">{t("Skip to content", "Lewati ke konten")}</a>
@@ -95,7 +97,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         {open && (
           <nav id="nav" aria-label={t("Sections", "Bagian")} className="mx-auto grid max-w-7xl grid-cols-2 gap-1 px-3 pb-3 sm:grid-cols-4 sm:px-5">
-            {NAV.map(([h, en, id]) => <Link key={h} href={h} className="btn" aria-current={path === h ? "page" : undefined}>{t(en, id)}</Link>)}
+            {NAV.map(([h, en, id]) => h === "/world/"
+              ? <a key={h} href={h} className="btn">{t(en, id)}</a>
+              : <Link key={h} href={h} className="btn" aria-current={path === h ? "page" : undefined}>{t(en, id)}</Link>)}
           </nav>
         )}
       </header>

@@ -1,0 +1,122 @@
+{
+ "region": "Semarang, Central Java, Indonesia",
+ "overture_release": "2026-12-16.0",
+ "fetched": "2026-12-31",
+ "building_height": {
+  "open_buildings_vs_height_tag": {
+   "n": 79,
+   "bias_m": -1.94,
+   "mae_m": 3.01,
+   "rmse_m": 4.08,
+   "median_abs_m": 1.97
+  },
+  "open_buildings_vs_floor_count": {
+   "n": 7520,
+   "bias_m": 1.43,
+   "mae_m": 2.28,
+   "rmse_m": 3.49,
+   "median_abs_m": 1.77
+  },
+  "open_buildings_vs_floor_count_4plus": {
+   "n": 278,
+   "bias_m": 0.51,
+   "mae_m": 5.99,
+   "rmse_m": 9.82,
+   "median_abs_m": 3.68
+  },
+  "note": "Neither source is a survey. OSM height tags and floor counts are volunteer-collected (HOT InAWARE 2018); Open Buildings 2.5D is a model estimate. The table measures agreement, not absolute accuracy."
+ },
+ "height_source_share": {
+  "height_tag": 0.0002,
+  "floor_count": 0.0205,
+  "open_buildings_2_5d": 0.9026,
+  "assumed_default": 0.0767
+ },
+ "temporal": {
+  "years": [
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "threshold": 0.35,
+  "source": "Google Open Buildings 2.5D Temporal v1 (CC BY 4.0)",
+  "footprints_detected_by_year": [
+   276126,
+   288491,
+   300845,
+   310614,
+   318391,
+   335504,
+   342753,
+   348456
+  ],
+  "footprints_never_detected": 26019,
+  "possibly_removed": 1061,
+  "raster_built_km2": [
+   47.44,
+   48.49,
+   50.03,
+   50.67,
+   51.18,
+   52.1,
+   52.9,
+   53.63
+  ]
+ },
+ "horizontal_alignment": {
+  "method": "FFT cross-correlation of OSM footprints against Open Buildings presence in 1.6 km blocks, 2 m grid",
+  "blocks": 50,
+  "mean_offset_east_m": 1.84,
+  "mean_offset_north_m": -1.32,
+  "median_offset_m": 2.83,
+  "rmse_m": 2.64,
+  "mean_iou": 0.569
+ },
+ "footprint_completeness": {
+  "built_pixels_within_4m_of_a_footprint": 0.94,
+  "note": "Share of 2023 detected built-up pixels lying within 4 m of a mapped footprint."
+ },
+ "terrain": {
+  "glo30_vs_srtm_all": {
+   "bias_m": -1.58,
+   "mae_m": 2.55,
+   "rmse_m": 3.37,
+   "coverage": 0.832
+  },
+  "glo30_vs_srtm_open_ground": {
+   "bias_m": -1.73,
+   "mae_m": 2.66,
+   "rmse_m": 3.52,
+   "coverage": 0.295
+  },
+  "bare_earth_minus_glo30_open_ground": {
+   "bias_m": -0.24,
+   "mae_m": 0.36,
+   "rmse_m": 0.84,
+   "coverage": 0.295
+  },
+  "bare_earth_minus_glo30_built_up": {
+   "bias_m": -0.82,
+   "mae_m": 1.14,
+   "rmse_m": 1.95,
+   "coverage": 0.252
+  },
+  "note": "Copernicus GLO-30 and SRTM are independent surface models. No ground control points were available, so absolute vertical error is not reported."
+ },
+ "vegetation": {
+  "detected_tree_crowns": 295649,
+  "source": "Meta/WRI Global Canopy Height v1, 1 m (CC BY 4.0)",
+  "note": "Positions are local maxima of a modelled canopy raster. Crown shape and species are visual enhancements."
+ },
+ "buildings_in_tiles": 343964,
+ "roads": {
+  "segments": 48635,
+  "length_km": 5773.0,
+  "note": "Completeness against an official road inventory was not assessed: no open reference dataset was found."
+ }
+}

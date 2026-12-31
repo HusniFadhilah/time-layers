@@ -1,0 +1,36 @@
+{
+ "bbox": [
+  110.4245,
+  -6.9715,
+  110.4315,
+  -6.9655
+ ],
+ "origin": [
+  110.428,
+  -6.9685,
+  6.042405881314782
+ ],
+ "source_buildings": 1170,
+ "source_road_segments": 256,
+ "blender": "5.3.1",
+ "lods": {
+  "lod0": {
+   "triangles": 26470,
+   "bytes": 1429560,
+   "buildings_exported": 1170,
+   "mesh_completeness": 1.0,
+   "roof_height_roundtrip_mae_m": 0.0001,
+   "roof_height_roundtrip_rmse_m": 0.0002,
+   "vertices_inside_bbox_after_georeferencing": 1.0
+  },
+  "lod1": {
+   "triangles": 12240,
+   "bytes": 675656,
+   "buildings_exported": 1170,
+   "mesh_completeness": 1.0,
+   "roof_height_roundtrip_mae_m": 0.0002,
+   "roof_height_roundtrip_rmse_m": 0.0003,
+   "vertices_inside_bbox_after_georeferencing": 1.0
+  }
+ }
+}

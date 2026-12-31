@@ -9,6 +9,7 @@ playwright-report/
 __pycache__/
 .pytest_cache/
 public/vendor/
+public/cesium/
 
 # Reality Engine inputs are re-downloadable
 reality/data/

@@ -1,0 +1,23 @@
+{
+  "id": "semarang",
+  "name": "Semarang, Central Java, Indonesia",
+  "bbox": [
+    110.36865,
+    -7.10089,
+    110.45655,
+    -6.92643
+  ],
+  "utm": "EPSG:32749",
+  "open_buildings_cell": "2e70c",
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "tiles_note": "bbox is aligned to complete z14 tiles x 13215-13218, y 8508-8515"
+}

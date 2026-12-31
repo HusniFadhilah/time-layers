@@ -17,6 +17,7 @@ export default function Sources() {
   ];
   return (
     <Page title={tr("Sources and Methodology", "Sumber dan Metodologi")} intro={tr("What this atlas rests on, and where it is weak.", "Apa dasar atlas ini, dan di mana kelemahannya.")}>
+      <p className="mb-3"><a className="btn" href="/world/sources/">{tr("Data and licences of the 3D World Explorer", "Data dan lisensi Penjelajah Dunia 3D")} →</a></p>
       <section className="card mb-3">
         <h2 className="text-lg">{tr("Coverage", "Cakupan")}</h2>
         <p className="note">{FEATURES.length} {tr("historical features", "objek sejarah")} · {EVENTS.length} {tr("events", "peristiwa")} · {SOURCES.length} {tr("sources", "sumber")} · {PLACES.filter((p) => p.city).length} {tr("of", "dari")} {PLACES.length} {tr("listed places have detailed data (Semarang, Yogyakarta, Jakarta). The rest are map locations only. No licensed historical photographs or maps are bundled.", "tempat punya data rinci (Semarang, Yogyakarta, Jakarta). Sisanya hanya lokasi peta. Tidak ada foto atau peta sejarah berlisensi yang disertakan.")}</p>

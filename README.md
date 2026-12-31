@@ -50,6 +50,26 @@ python3 scripts/build-data.py
 python3 scripts/build-data-sources-doc.py
 ```
 
+## 3D World Explorer
+
+`/world/` is a CesiumJS explorer for real places anywhere (previously built as "REALWORLD 3D"): globe, drone,
+street walking, driving, cinematic camera and landmark modes, simulated light and weather, satellite years,
+measurement, saved views and notes, in English and Bahasa Indonesia. Geometry comes from open data; every
+object says how it is known. Kota Lama and central Semarang have a processed snapshot in `public/world/data/`.
+
+- A place name is sent to OpenStreetMap's Nominatim only after the visitor picks "Search OpenStreetMap".
+- Facades, roof shapes, lane markings and tree crowns are drawn for appearance. This is not a photograph.
+- About 90 % of Semarang building heights are model estimates, not measurements.
+- Photorealistic mode needs a Google Map Tiles key and has not been tested with one.
+- The frame rate has only been run on software rendering, so performance on real devices is not measured.
+- Aerial photos go through the `/api/oam` rewrite in `vercel.json`; on other hosts that layer is empty.
+
+Optional build variables (see `.env.example`): `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`,
+`NEXT_PUBLIC_GOOGLE_DAILY_SESSION_LIMIT`, `NEXT_PUBLIC_MAPILLARY_TOKEN`. All of them are visible in the browser.
+
+Code: `src/world/`, data pipeline `scripts/world/`, optional PostGIS service `services/world-api/` (not used by
+the site and not needed to deploy it).
+
 ## Honesty rules the app follows
 
 Each record carries an evidence class (A recorded source, B geographic observation, C reconstruction, D approximation, E speculative future). Missing data is shown as missing. No image is generated and presented as historical.

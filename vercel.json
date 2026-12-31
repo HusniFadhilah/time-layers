@@ -1,0 +1,7 @@
+{
+  "rewrites": [{ "source": "/api/oam/:path*", "destination": "https://api.openaerialmap.org/:path*" }],
+  "headers": [
+    { "source": "/cesium/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/world/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}
