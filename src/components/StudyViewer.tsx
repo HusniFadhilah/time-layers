@@ -4,9 +4,11 @@ import type * as THREE_NS from "three";
 import { useTr } from "./ui";
 
 /** Orbit viewer for one building study. Camera is given in Blender axes (x east, y north, z up). */
-export default function StudyViewer({ src, pos, target }: { src: string; pos: number[]; target: number[] }) {
+export default function StudyViewer({ src, context, pos, target }: { src: string; context?: string; pos: number[]; target: number[] }) {
   const { tr } = useTr();
   const el = useRef<HTMLDivElement>(null);
+  const live = useRef<{ context?: string; pos: number[]; target: number[] }>({ context, pos, target });
+  live.current = { context, pos, target };
   const [state, setState] = useState<"loading" | "ready" | "nowebgl" | "error">("loading");
 
   useEffect(() => {
@@ -20,7 +22,8 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
       let renderer: THREE_NS.WebGLRenderer;
       try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); }
       catch { setState("nowebgl"); return; }
-      const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(src).catch((e) => { renderer.dispose(); throw e; });
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+      const gltf = await loader.loadAsync(src).catch((e) => { renderer.dispose(); throw e; });
       if (dead || !el.current) { renderer.dispose(); return; }
 
       const scene = new THREE.Scene();
@@ -31,21 +34,43 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
       scene.add(sun);
       const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: 0x8f887a }));
       ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
-      gltf.scene.traverse((o) => {
+      const prepare = (root: THREE_NS.Object3D) => root.traverse((o) => {
         const m = o as THREE_NS.Mesh;
         if (!m.isMesh) return;
         const mat = m.material as THREE_NS.MeshStandardMaterial;
         mat.side = THREE.DoubleSide; mat.flatShading = true;
         if (mat.map) mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
       });
+      prepare(gltf.scene);
+      // the surroundings are a second, larger file: fetched only when asked for, without blocking the building
+      let around: THREE_NS.Object3D | undefined, fetching = false;
+      const surroundings = () => {
+        const url = live.current.context;
+        if (url && !around && !fetching) {
+          fetching = true;
+          loader.loadAsync(url).then((c) => {
+            if (dead) return;
+            around = c.scene; prepare(around); scene.add(around);
+          }).catch((e) => console.error(e));
+        }
+        if (around) around.visible = !!url;
+        ground.visible = !(around && url); // the surroundings carry their own ground
+        el.current?.parentElement?.setAttribute("data-context", !url ? "off" : around ? "ready" : "loading");
+      };
 
       const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 3000);
-      // a little closer than the Cycles camera: the viewer is small, especially on phones
-      const at = pos.map((v, i) => target[i] + (v - target[i]) * 0.65);
-      camera.position.set(at[0], at[2], -at[1]);
       const controls = new OrbitControls(camera, renderer.domElement);
-      controls.target.set(target[0], target[2], -target[1]);
-      controls.maxPolarAngle = Math.PI / 1.98; controls.minDistance = 6; controls.maxDistance = 600;
+      let seen: number[] | undefined;
+      const aim = () => {
+        const { pos, target } = live.current;
+        if (pos === seen) return;
+        seen = pos;
+        // a little closer than the Cycles camera: the viewer is small, especially on phones
+        const at = pos.map((v, i) => target[i] + (v - target[i]) * 0.65);
+        camera.position.set(at[0], at[2], -at[1]);
+        controls.target.set(target[0], target[2], -target[1]);
+      };
+      controls.maxPolarAngle = Math.PI / 1.98; controls.minDistance = 6; controls.maxDistance = 900;
       controls.listenToKeyEvents(renderer.domElement);
       renderer.domElement.tabIndex = 0;
       renderer.domElement.setAttribute("aria-label", "3D building model. Arrow keys pan; drag to rotate; scroll or pinch to zoom.");
@@ -56,7 +81,7 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
         camera.fov = W < H ? 66 : 42; camera.updateProjectionMatrix();
       };
       const ro = new ResizeObserver(resize); ro.observe(el.current);
-      const frame = () => { controls.update(); renderer.render(scene, camera); raf = requestAnimationFrame(frame); };
+      const frame = () => { aim(); surroundings(); controls.update(); renderer.render(scene, camera); raf = requestAnimationFrame(frame); };
       resize(); frame(); setState("ready");
       cleanup = () => {
         cancelAnimationFrame(raf); ro.disconnect(); controls.dispose();
@@ -65,7 +90,7 @@ export default function StudyViewer({ src, pos, target }: { src: string; pos: nu
       };
     })().catch((err) => { console.error(err); if (!dead) setState("error"); });
     return () => { dead = true; cleanup(); };
-  }, [src, pos, target]);
+  }, [src]); // eslint-disable-line react-hooks/exhaustive-deps -- camera and surroundings are read live
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-gold/25" data-testid="study-viewer" data-status={state}>

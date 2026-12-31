@@ -21,7 +21,7 @@
   "valid_from": 1994,
   "valid_to": null,
   "geometry_version": "1",
-  "texture_version": "none (flat materials)",
+  "texture_version": "generated patterns, not photographs",
   "evidence": [
    "osm"
   ],
@@ -51,7 +51,7 @@
   "valid_from": 1753,
   "valid_to": null,
   "geometry_version": "1",
-  "texture_version": "none (flat materials)",
+  "texture_version": "generated patterns, not photographs",
   "evidence": [
    "osm",
    "bayuaji2015",
@@ -87,7 +87,7 @@
   "valid_from": 1916,
   "valid_to": null,
   "geometry_version": "1",
-  "texture_version": "none (flat materials)",
+  "texture_version": "generated patterns, not photographs",
   "evidence": [
    "osm",
    "nillmij_blog"
@@ -118,7 +118,7 @@
   "valid_from": 1894,
   "valid_to": null,
   "geometry_version": "1",
-  "texture_version": "none (flat materials)",
+  "texture_version": "generated patterns, not photographs",
   "evidence": [
    "osm",
    "indraswara",

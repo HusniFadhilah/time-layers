@@ -132,7 +132,7 @@ RTK/total-station control points with stated datum, or an authorised survey or L
 Building studies (Gedung Marba, Stasiun Tawang, Lawang Sewu): footprints from OpenStreetMap; walls and trim C or D, openings D or E, heights estimated except where a study publishes them. What is documented and what is estimated per building: `reality/landmarks.json` and the web page.
 
 Height source for the {len(B)} footprints: {", ".join(f"{k}: {v}" for k, v in methods.items())}.
-Roof shapes are drawn only where the map records one and the plan is near-rectangular; the pitch is the mapped angle or 30 degrees.
+Window patterns, wall colours and textures on context buildings are illustrative. Hip roofs are drawn on near-rectangular plans (mapped shape where recorded, otherwise illustrative; pitch is the mapped angle or 20 to 30 degrees), flat roofs elsewhere. Trees appear only at mapped nodes; their size and shape are illustrative.
 """)
 per = "\n".join(f"| {p['year']} | {p['status']} | {p['reason']} |" for p in evidence["periods"])
 (R / "historical_uncertainty.md").write_text(f"""# Historical uncertainty

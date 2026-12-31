@@ -27,7 +27,7 @@ def test_validation_results():
     v = json.loads((P / "validation.json").read_text())
     assert v["assets_missing_metadata"] == 0
     assert v["footprint_fidelity_to_source"]["max_m"] < 0.01
-    assert all(r["exists"] for r in v["renders"].values()) and len(v["renders"]) == 12  # six city views, two per building study
+    assert all(r["exists"] for r in v["renders"].values()) and len(v["renders"]) == 15  # six city views, three per building study
 
 def test_building_studies_are_real_and_labelled():
     studies = json.loads((P / "studies.json").read_text())
@@ -36,6 +36,9 @@ def test_building_studies_are_real_and_labelled():
         extras = [n.get("extras", {}) for n in glb_json(P / s["glb"])["nodes"]]
         assert extras and all(e.get("asset_id") and e.get("sources") and e.get("fidelity") in ("C", "D", "E") for e in extras)
         assert all((P / r["file"]).stat().st_size > 20_000 for r in s["renders"].values())
+        around = glb_json(P / s["context"])
+        parts = {n.get("extras", {}).get("part") for n in around["nodes"]}
+        assert {"neighbour", "neighbour_roof", "road"} <= parts  # surroundings are a separate, labelled file
 
 
 def test_no_google_content_in_manifest():

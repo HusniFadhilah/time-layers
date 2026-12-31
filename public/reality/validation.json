@@ -9,13 +9,13 @@
  "collections": {
   "01_TERRAIN": 1,
   "02_BUILDING_FOOTPRINTS": 1102,
-  "03_LANDMARK_BUILDINGS": 430,
-  "04_CONTEXT_BUILDINGS": 2198,
+  "03_LANDMARK_BUILDINGS": 459,
+  "04_CONTEXT_BUILDINGS": 9615,
   "05_ROADS": 2,
   "06_RAILWAYS": 1,
   "07_RIVERS": 5,
   "08_COASTLINE": 0,
-  "09_VEGETATION": 8,
+  "09_VEGETATION": 298,
   "10_HISTORICAL_ASSETS": 23,
   "11_LIGHTING": 1,
   "12_CAMERAS": 5,
@@ -24,16 +24,16 @@
  },
  "glb": {
   "lod0": {
-   "meshes": 57,
-   "triangles": 70293,
+   "meshes": 363,
+   "triangles": 142957,
    "terrain_extent_error_m": 0.0,
-   "bytes": 3950520
+   "bytes": 4806852
   },
   "lod1": {
-   "meshes": 49,
-   "triangles": 54335,
+   "meshes": 361,
+   "triangles": 142105,
    "terrain_extent_error_m": 0.0,
-   "bytes": 3126796
+   "bytes": 4775048
   }
  },
  "elevation_agreement_glo30_vs_srtm": {
@@ -52,9 +52,9 @@
    "width": 1920,
    "height": 1080,
    "samples": 48,
-   "seconds": 84.2,
+   "seconds": 99.5,
    "year_shown": 2026,
-   "bytes": 238541,
+   "bytes": 622366,
    "exists": true
   },
   "landmark": {
@@ -64,9 +64,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 64,
-   "seconds": 127.9,
+   "seconds": 110.5,
    "year_shown": 2026,
-   "bytes": 137583,
+   "bytes": 268930,
    "exists": true
   },
   "street": {
@@ -76,9 +76,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 64,
-   "seconds": 75.0,
+   "seconds": 82.0,
    "year_shown": 2026,
-   "bytes": 92925,
+   "bytes": 115678,
    "exists": true
   },
   "now": {
@@ -88,9 +88,9 @@
    "width": 1600,
    "height": 1100,
    "samples": 56,
-   "seconds": 109.7,
+   "seconds": 102.5,
    "year_shown": 2026,
-   "bytes": 143342,
+   "bytes": 313762,
    "exists": true
   },
   "then_1850": {
@@ -100,7 +100,7 @@
    "width": 1600,
    "height": 1100,
    "samples": 56,
-   "seconds": 89.3,
+   "seconds": 69.4,
    "year_shown": 1850,
    "bytes": 67931,
    "exists": true
@@ -112,9 +112,9 @@
    "width": 3840,
    "height": 2160,
    "samples": 32,
-   "seconds": 251.4,
+   "seconds": 274.6,
    "year_shown": 2026,
-   "bytes": 614541,
+   "bytes": 2121784,
    "exists": true
   },
   "marba_front": {
@@ -124,9 +124,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 48,
-   "seconds": 57.0,
+   "seconds": 141.3,
    "year_shown": 2026,
-   "bytes": 197150,
+   "bytes": 313882,
    "exists": true
   },
   "marba_aerial": {
@@ -136,9 +136,9 @@
    "width": 1600,
    "height": 1100,
    "samples": 48,
-   "seconds": 61.2,
+   "seconds": 149.5,
    "year_shown": 2026,
-   "bytes": 164301,
+   "bytes": 436583,
    "exists": true
   },
   "tawang_front": {
@@ -148,9 +148,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 48,
-   "seconds": 73.8,
+   "seconds": 147.1,
    "year_shown": 2026,
-   "bytes": 147500,
+   "bytes": 195601,
    "exists": true
   },
   "tawang_aerial": {
@@ -160,9 +160,9 @@
    "width": 1600,
    "height": 1000,
    "samples": 48,
-   "seconds": 77.8,
+   "seconds": 163.7,
    "year_shown": 2026,
-   "bytes": 178953,
+   "bytes": 403434,
    "exists": true
   },
   "lawang_front": {
@@ -172,9 +172,9 @@
    "width": 1600,
    "height": 1200,
    "samples": 48,
-   "seconds": 74.9,
+   "seconds": 116.0,
    "year_shown": 2026,
-   "bytes": 179772,
+   "bytes": 230257,
    "exists": true
   },
   "lawang_aerial": {
@@ -184,9 +184,45 @@
    "width": 1600,
    "height": 1100,
    "samples": 48,
-   "seconds": 102.3,
+   "seconds": 167.1,
    "year_shown": 2026,
-   "bytes": 154586,
+   "bytes": 358007,
+   "exists": true
+  },
+  "marba_area": {
+   "file": "renders/marba_area.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1000,
+   "samples": 48,
+   "seconds": 111.9,
+   "year_shown": 2026,
+   "bytes": 402915,
+   "exists": true
+  },
+  "tawang_area": {
+   "file": "renders/tawang_area.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1000,
+   "samples": 48,
+   "seconds": 99.1,
+   "year_shown": 2026,
+   "bytes": 242654,
+   "exists": true
+  },
+  "lawang_area": {
+   "file": "renders/lawang_area.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1000,
+   "samples": 48,
+   "seconds": 111.1,
+   "year_shown": 2026,
+   "bytes": 323297,
    "exists": true
   }
  }
