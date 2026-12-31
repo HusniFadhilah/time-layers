@@ -1,0 +1,402 @@
+[
+ {
+  "n": 1,
+  "region": "id",
+  "name": "Kota Lama Semarang",
+  "lat": -6.968,
+  "lon": 110.428,
+  "city": "semarang"
+ },
+ {
+  "n": 2,
+  "region": "id",
+  "name": "Lawang Sewu",
+  "lat": -6.984,
+  "lon": 110.411,
+  "city": "semarang"
+ },
+ {
+  "n": 3,
+  "region": "id",
+  "name": "Simpang Lima Semarang",
+  "lat": -6.99,
+  "lon": 110.423,
+  "city": "semarang"
+ },
+ {
+  "n": 4,
+  "region": "id",
+  "name": "Tugu Muda Semarang",
+  "lat": -6.984,
+  "lon": 110.409,
+  "city": "semarang"
+ },
+ {
+  "n": 5,
+  "region": "id",
+  "name": "Kawasan Tembalang",
+  "lat": -7.051,
+  "lon": 110.441,
+  "city": null
+ },
+ {
+  "n": 6,
+  "region": "id",
+  "name": "Kota Tua Jakarta",
+  "lat": -6.135,
+  "lon": 106.813,
+  "city": "jakarta"
+ },
+ {
+  "n": 7,
+  "region": "id",
+  "name": "Monumen Nasional",
+  "lat": -6.175,
+  "lon": 106.827,
+  "city": "jakarta"
+ },
+ {
+  "n": 8,
+  "region": "id",
+  "name": "Kawasan Sunda Kelapa",
+  "lat": -6.123,
+  "lon": 106.81,
+  "city": "jakarta"
+ },
+ {
+  "n": 9,
+  "region": "id",
+  "name": "Malioboro Yogyakarta",
+  "lat": -7.793,
+  "lon": 110.366,
+  "city": "yogyakarta"
+ },
+ {
+  "n": 10,
+  "region": "id",
+  "name": "Keraton Yogyakarta",
+  "lat": -7.805,
+  "lon": 110.364,
+  "city": "yogyakarta"
+ },
+ {
+  "n": 11,
+  "region": "id",
+  "name": "Benteng Vredeburg",
+  "lat": -7.8,
+  "lon": 110.366,
+  "city": "yogyakarta"
+ },
+ {
+  "n": 12,
+  "region": "id",
+  "name": "Candi Borobudur",
+  "lat": -7.608,
+  "lon": 110.204,
+  "city": null
+ },
+ {
+  "n": 13,
+  "region": "id",
+  "name": "Candi Prambanan",
+  "lat": -7.752,
+  "lon": 110.491,
+  "city": null
+ },
+ {
+  "n": 14,
+  "region": "id",
+  "name": "Kota Bandung",
+  "lat": -6.917,
+  "lon": 107.61,
+  "city": null
+ },
+ {
+  "n": 15,
+  "region": "id",
+  "name": "Kota Surabaya",
+  "lat": -7.246,
+  "lon": 112.738,
+  "city": null
+ },
+ {
+  "n": 16,
+  "region": "as",
+  "name": "Tokyo",
+  "lat": 35.682,
+  "lon": 139.759,
+  "city": null
+ },
+ {
+  "n": 17,
+  "region": "as",
+  "name": "Kyoto",
+  "lat": 35.012,
+  "lon": 135.768,
+  "city": null
+ },
+ {
+  "n": 18,
+  "region": "as",
+  "name": "Seoul",
+  "lat": 37.567,
+  "lon": 126.978,
+  "city": null
+ },
+ {
+  "n": 19,
+  "region": "as",
+  "name": "Beijing",
+  "lat": 39.904,
+  "lon": 116.397,
+  "city": null
+ },
+ {
+  "n": 20,
+  "region": "as",
+  "name": "Shanghai",
+  "lat": 31.23,
+  "lon": 121.474,
+  "city": null
+ },
+ {
+  "n": 21,
+  "region": "as",
+  "name": "Singapore",
+  "lat": 1.29,
+  "lon": 103.852,
+  "city": null
+ },
+ {
+  "n": 22,
+  "region": "as",
+  "name": "Kuala Lumpur",
+  "lat": 3.139,
+  "lon": 101.687,
+  "city": null
+ },
+ {
+  "n": 23,
+  "region": "as",
+  "name": "Bangkok",
+  "lat": 13.756,
+  "lon": 100.502,
+  "city": null
+ },
+ {
+  "n": 24,
+  "region": "as",
+  "name": "Hong Kong",
+  "lat": 22.319,
+  "lon": 114.169,
+  "city": null
+ },
+ {
+  "n": 25,
+  "region": "as",
+  "name": "Istanbul",
+  "lat": 41.008,
+  "lon": 28.978,
+  "city": null
+ },
+ {
+  "n": 26,
+  "region": "eu",
+  "name": "Rome",
+  "lat": 41.903,
+  "lon": 12.496,
+  "city": null
+ },
+ {
+  "n": 27,
+  "region": "eu",
+  "name": "Paris",
+  "lat": 48.857,
+  "lon": 2.352,
+  "city": null
+ },
+ {
+  "n": 28,
+  "region": "eu",
+  "name": "London",
+  "lat": 51.507,
+  "lon": -0.128,
+  "city": null
+ },
+ {
+  "n": 29,
+  "region": "eu",
+  "name": "Berlin",
+  "lat": 52.52,
+  "lon": 13.405,
+  "city": null
+ },
+ {
+  "n": 30,
+  "region": "eu",
+  "name": "Amsterdam",
+  "lat": 52.37,
+  "lon": 4.895,
+  "city": null
+ },
+ {
+  "n": 31,
+  "region": "eu",
+  "name": "Athens",
+  "lat": 37.984,
+  "lon": 23.728,
+  "city": null
+ },
+ {
+  "n": 32,
+  "region": "eu",
+  "name": "Barcelona",
+  "lat": 41.388,
+  "lon": 2.17,
+  "city": null
+ },
+ {
+  "n": 33,
+  "region": "eu",
+  "name": "Venice",
+  "lat": 45.438,
+  "lon": 12.327,
+  "city": null
+ },
+ {
+  "n": 34,
+  "region": "eu",
+  "name": "Vienna",
+  "lat": 48.208,
+  "lon": 16.373,
+  "city": null
+ },
+ {
+  "n": 35,
+  "region": "eu",
+  "name": "Prague",
+  "lat": 50.076,
+  "lon": 14.438,
+  "city": null
+ },
+ {
+  "n": 36,
+  "region": "ot",
+  "name": "New York",
+  "lat": 40.713,
+  "lon": -74.006,
+  "city": null
+ },
+ {
+  "n": 37,
+  "region": "ot",
+  "name": "San Francisco",
+  "lat": 37.775,
+  "lon": -122.419,
+  "city": null
+ },
+ {
+  "n": 38,
+  "region": "ot",
+  "name": "Chicago",
+  "lat": 41.878,
+  "lon": -87.63,
+  "city": null
+ },
+ {
+  "n": 39,
+  "region": "ot",
+  "name": "Cairo",
+  "lat": 30.044,
+  "lon": 31.236,
+  "city": null
+ },
+ {
+  "n": 40,
+  "region": "ot",
+  "name": "Dubai",
+  "lat": 25.205,
+  "lon": 55.271,
+  "city": null
+ },
+ {
+  "n": 41,
+  "region": "ot",
+  "name": "Sydney",
+  "lat": -33.869,
+  "lon": 151.209,
+  "city": null
+ },
+ {
+  "n": 42,
+  "region": "ot",
+  "name": "Melbourne",
+  "lat": -37.814,
+  "lon": 144.963,
+  "city": null
+ },
+ {
+  "n": 43,
+  "region": "ot",
+  "name": "Mexico City",
+  "lat": 19.433,
+  "lon": -99.133,
+  "city": null
+ },
+ {
+  "n": 44,
+  "region": "ot",
+  "name": "Rio de Janeiro",
+  "lat": -22.907,
+  "lon": -43.173,
+  "city": null
+ },
+ {
+  "n": 45,
+  "region": "ot",
+  "name": "Singapore waterfront development",
+  "lat": 1.283,
+  "lon": 103.86,
+  "city": null
+ },
+ {
+  "n": 46,
+  "region": "ot",
+  "name": "Ancient Pompeii",
+  "lat": 40.75,
+  "lon": 14.487,
+  "city": null
+ },
+ {
+  "n": 47,
+  "region": "ot",
+  "name": "Machu Picchu",
+  "lat": -13.163,
+  "lon": -72.545,
+  "city": null
+ },
+ {
+  "n": 48,
+  "region": "ot",
+  "name": "Angkor Wat",
+  "lat": 13.412,
+  "lon": 103.867,
+  "city": null
+ },
+ {
+  "n": 49,
+  "region": "ot",
+  "name": "Petra",
+  "lat": 30.329,
+  "lon": 35.444,
+  "city": null
+ },
+ {
+  "n": 50,
+  "region": "ot",
+  "name": "Alexandria",
+  "lat": 31.2,
+  "lon": 29.919,
+  "city": null
+ }
+]

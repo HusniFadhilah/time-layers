@@ -1,0 +1,543 @@
+{
+ "city": "yogyakarta",
+ "crs": "EPSG:32749",
+ "resolutionM": 30,
+ "width": 478,
+ "height": 443,
+ "corners": [
+  [
+   110.309879,
+   -7.739943
+  ],
+  [
+   110.439918,
+   -7.740133
+  ],
+  [
+   110.439758,
+   -7.860344
+  ],
+  [
+   110.309682,
+   -7.86015
+  ]
+ ],
+ "bbox": [
+  110.31,
+  -7.86,
+  110.44,
+  -7.74
+ ],
+ "commonValidKm2": 190.579,
+ "totalKm2": 190.579,
+ "classes": [
+  "water",
+  "tree_cover",
+  "crops_grass_shrub",
+  "built_or_bare"
+ ],
+ "epochs": [
+  {
+   "epoch": "1990-1996",
+   "reliable": false,
+   "start": "1990-08-28",
+   "end": "1996-08-12",
+   "scenes": [
+    {
+     "id": "LT05_L2SP_120065_19950522_02_T1",
+     "date": "1995-05-22",
+     "platform": "landsat-5",
+     "sceneCloudCover": 4.0
+    },
+    {
+     "id": "LT05_L2SP_120065_19900828_02_T1",
+     "date": "1990-08-28",
+     "platform": "landsat-5",
+     "sceneCloudCover": 5.0
+    },
+    {
+     "id": "LT05_L2SP_120065_19930905_02_T1",
+     "date": "1993-09-05",
+     "platform": "landsat-5",
+     "sceneCloudCover": 6.0
+    },
+    {
+     "id": "LT05_L2SP_120065_19960812_02_T1",
+     "date": "1996-08-12",
+     "platform": "landsat-5",
+     "sceneCloudCover": 7.0
+    },
+    {
+     "id": "LT05_L2SP_120065_19960524_02_T1",
+     "date": "1996-05-24",
+     "platform": "landsat-5",
+     "sceneCloudCover": 7.0
+    },
+    {
+     "id": "LT05_L2SP_120065_19950623_02_T1",
+     "date": "1995-06-23",
+     "platform": "landsat-5",
+     "sceneCloudCover": 10.0
+    }
+   ],
+   "normalisation": {
+    "blue": [
+     0.4036,
+     0.04009
+    ],
+    "green": [
+     0.2278,
+     0.06242
+    ],
+    "red": [
+     0.4439,
+     0.0499
+    ],
+    "nir08": [
+     0.8535,
+     0.03184
+    ],
+    "swir16": [
+     0.4919,
+     0.11824
+    ]
+   },
+   "areaKm2": {
+    "water": 0.0,
+    "tree_cover": 31.837,
+    "crops_grass_shrub": 2.164,
+    "built_or_bare": 156.578
+   }
+  },
+  {
+   "epoch": "2004-2009",
+   "reliable": false,
+   "start": "2007-08-27",
+   "end": "2009-10-19",
+   "scenes": [
+    {
+     "id": "LT05_L2SP_120065_20091019_02_T1",
+     "date": "2009-10-19",
+     "platform": "landsat-5",
+     "sceneCloudCover": 3.0
+    },
+    {
+     "id": "LT05_L2SP_120065_20090816_02_T1",
+     "date": "2009-08-16",
+     "platform": "landsat-5",
+     "sceneCloudCover": 3.0
+    },
+    {
+     "id": "LT05_L2SP_120065_20090731_02_T1",
+     "date": "2009-07-31",
+     "platform": "landsat-5",
+     "sceneCloudCover": 3.0
+    },
+    {
+     "id": "LT05_L2SP_120065_20080626_02_T1",
+     "date": "2008-06-26",
+     "platform": "landsat-5",
+     "sceneCloudCover": 6.0
+    },
+    {
+     "id": "LT05_L2SP_120065_20080930_02_T1",
+     "date": "2008-09-30",
+     "platform": "landsat-5",
+     "sceneCloudCover": 7.0
+    },
+    {
+     "id": "LT05_L2SP_120065_20070827_02_T1",
+     "date": "2007-08-27",
+     "platform": "landsat-5",
+     "sceneCloudCover": 9.0
+    }
+   ],
+   "normalisation": {
+    "blue": [
+     1.0564,
+     -0.0021
+    ],
+    "green": [
+     0.6599,
+     0.02356
+    ],
+    "red": [
+     0.8839,
+     0.00467
+    ],
+    "nir08": [
+     1.0573,
+     -0.00459
+    ],
+    "swir16": [
+     0.8233,
+     0.0461
+    ]
+   },
+   "areaKm2": {
+    "water": 0.0,
+    "tree_cover": 53.086,
+    "crops_grass_shrub": 9.016,
+    "built_or_bare": 128.477
+   }
+  },
+  {
+   "epoch": "2014-2016",
+   "reliable": true,
+   "start": "2014-05-10",
+   "end": "2015-09-18",
+   "scenes": [
+    {
+     "id": "LC08_L2SP_120065_20150614_02_T1",
+     "date": "2015-06-14",
+     "platform": "landsat-8",
+     "sceneCloudCover": 2.58
+    },
+    {
+     "id": "LC08_L2SP_120065_20150630_02_T1",
+     "date": "2015-06-30",
+     "platform": "landsat-8",
+     "sceneCloudCover": 3.47
+    },
+    {
+     "id": "LC08_L2SP_120065_20140830_02_T1",
+     "date": "2014-08-30",
+     "platform": "landsat-8",
+     "sceneCloudCover": 3.65
+    },
+    {
+     "id": "LC08_L2SP_120065_20150918_02_T1",
+     "date": "2015-09-18",
+     "platform": "landsat-8",
+     "sceneCloudCover": 5.89
+    },
+    {
+     "id": "LC08_L2SP_120065_20150716_02_T1",
+     "date": "2015-07-16",
+     "platform": "landsat-8",
+     "sceneCloudCover": 7.84
+    },
+    {
+     "id": "LC08_L2SP_120065_20140510_02_T1",
+     "date": "2014-05-10",
+     "platform": "landsat-8",
+     "sceneCloudCover": 7.96
+    },
+    {
+     "id": "LC08_L2SP_120065_20140814_02_T1",
+     "date": "2014-08-14",
+     "platform": "landsat-8",
+     "sceneCloudCover": 11.07
+    }
+   ],
+   "normalisation": {
+    "blue": [
+     1.0114,
+     0.00537
+    ],
+    "green": [
+     0.7986,
+     0.01984
+    ],
+    "red": [
+     0.8726,
+     0.01391
+    ],
+    "nir08": [
+     0.9921,
+     0.00541
+    ],
+    "swir16": [
+     0.9188,
+     0.03067
+    ]
+   },
+   "areaKm2": {
+    "water": 0.0,
+    "tree_cover": 46.498,
+    "crops_grass_shrub": 21.099,
+    "built_or_bare": 122.982
+   }
+  },
+  {
+   "epoch": "2024-2026",
+   "reliable": true,
+   "start": "2024-08-17",
+   "end": "2026-10-02",
+   "scenes": [
+    {
+     "id": "LC09_L2SP_120065_20260924_02_T1",
+     "date": "2026-09-24",
+     "platform": "landsat-9",
+     "sceneCloudCover": 1.85
+    },
+    {
+     "id": "LC08_L2SP_120065_20260714_02_T1",
+     "date": "2026-07-14",
+     "platform": "landsat-8",
+     "sceneCloudCover": 2.2
+    },
+    {
+     "id": "LC09_L2SP_120065_20240817_02_T1",
+     "date": "2024-08-17",
+     "platform": "landsat-9",
+     "sceneCloudCover": 2.26
+    },
+    {
+     "id": "LC09_L2SP_120065_20250719_02_T1",
+     "date": "2025-07-19",
+     "platform": "landsat-9",
+     "sceneCloudCover": 3.93
+    },
+    {
+     "id": "LC09_L2SP_120065_20260620_02_T1",
+     "date": "2026-06-20",
+     "platform": "landsat-9",
+     "sceneCloudCover": 4.26
+    },
+    {
+     "id": "LC09_L2SP_120065_20260706_02_T1",
+     "date": "2026-07-06",
+     "platform": "landsat-9",
+     "sceneCloudCover": 5.48
+    },
+    {
+     "id": "LC08_L2SP_120065_20261002_02_T1",
+     "date": "2026-10-02",
+     "platform": "landsat-8",
+     "sceneCloudCover": 5.8
+    }
+   ],
+   "normalisation": {
+    "blue": [
+     0.9322,
+     0.00283
+    ],
+    "green": [
+     0.8591,
+     0.00923
+    ],
+    "red": [
+     0.9193,
+     0.00467
+    ],
+    "nir08": [
+     1.0243,
+     0.00647
+    ],
+    "swir16": [
+     0.9066,
+     0.02178
+    ]
+   },
+   "areaKm2": {
+    "water": 0.001,
+    "tree_cover": 44.874,
+    "crops_grass_shrub": 18.035,
+    "built_or_bare": 127.669
+   }
+  }
+ ],
+ "transitions": {
+  "1990-1996>2004-2009": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    20.625,
+    2.524,
+    8.688
+   ],
+   [
+    0.0,
+    0.609,
+    0.596,
+    0.959
+   ],
+   [
+    0.0,
+    31.851,
+    5.897,
+    118.831
+   ]
+  ],
+  "1990-1996>2014-2016": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    17.237,
+    5.484,
+    9.116
+   ],
+   [
+    0.0,
+    0.521,
+    1.047,
+    0.596
+   ],
+   [
+    0.0,
+    28.74,
+    14.568,
+    113.27
+   ]
+  ],
+  "1990-1996>2024-2026": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    15.353,
+    4.794,
+    11.689
+   ],
+   [
+    0.0,
+    0.645,
+    0.886,
+    0.633
+   ],
+   [
+    0.001,
+    28.876,
+    12.355,
+    115.347
+   ]
+  ],
+  "2004-2009>2014-2016": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    31.672,
+    10.675,
+    10.739
+   ],
+   [
+    0.0,
+    2.909,
+    4.558,
+    1.549
+   ],
+   [
+    0.0,
+    11.917,
+    5.865,
+    110.695
+   ]
+  ],
+  "2004-2009>2024-2026": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    28.783,
+    9.066,
+    15.237
+   ],
+   [
+    0.0,
+    3.757,
+    3.583,
+    1.677
+   ],
+   [
+    0.001,
+    12.335,
+    5.386,
+    110.755
+   ]
+  ],
+  "2014-2016>2024-2026": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    28.246,
+    5.794,
+    12.458
+   ],
+   [
+    0.0,
+    8.909,
+    9.406,
+    2.784
+   ],
+   [
+    0.001,
+    7.719,
+    2.835,
+    112.427
+   ]
+  ]
+ },
+ "crossCheck": {
+  "reference": "ESA WorldCover 10 m 2021 v200",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S09E108_Map.tif",
+  "overallAgreement": 0.843,
+  "holdoutPixels": 63690,
+  "perClass": {
+   "water": {
+    "usersAccuracy": null,
+    "producersAccuracy": null,
+    "referencePixels": 0
+   },
+   "tree_cover": {
+    "usersAccuracy": 0.745,
+    "producersAccuracy": 0.714,
+    "referencePixels": 16143
+   },
+   "crops_grass_shrub": {
+    "usersAccuracy": 0.722,
+    "producersAccuracy": 0.653,
+    "referencePixels": 9905
+   },
+   "built_or_bare": {
+    "usersAccuracy": 0.91,
+    "producersAccuracy": 0.949,
+    "referencePixels": 37642
+   }
+  },
+  "trainingComposite": {
+   "period": "2020-2022",
+   "scenes": [
+    "LC09_L2SP_120065_20220727_02_T1",
+    "LC08_L2SP_120065_20200627_02_T1",
+    "LC08_L2SP_120065_20210817_02_T1",
+    "LC08_L2SP_120065_20220804_02_T1",
+    "LC08_L2SP_120065_20210918_02_T1",
+    "LC09_L2SP_120065_20220913_02_T1",
+    "LC08_L2SP_120065_20201001_02_T1",
+    "LC08_L2SP_120065_20200915_02_T1"
+   ]
+  },
+  "note": "Agreement with another satellite product on spatially held-out blocks; not a field-validated accuracy. Accuracy for pre-2020 epochs is unknown and likely lower."
+ },
+ "method": "Median composite of up to 8 clear May-October Landsat 5/8/9 pixels per period (QA_PIXEL mask). Each composite is radiometrically normalised to a 2020-2022 composite on stable pixels, then classified by a random forest (80 trees, seed 42) trained on ESA WorldCover 2021. Areas are counted only on pixels valid in every period, on a UTM grid.",
+ "license": "Landsat data courtesy of the U.S. Geological Survey (public domain)."
+}

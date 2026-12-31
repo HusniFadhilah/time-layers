@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #0c111b; --color-char: #171c25; --color-ivory: #f3ebd9; --color-gold: #c9a66b;
+  --color-sepia: #927650; --color-cyan: #38bdf8; --color-violet: #8b5cf6; --color-leaf: #4ade80;
+  --font-display: "Playfair Display", Georgia, serif; --font-sans: "Inter", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+html { color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-ivory); font-family: var(--font-sans); }
+h1,h2,h3 { font-family: var(--font-display); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+.card { background: var(--color-char); border: 1px solid rgb(201 166 107 / .22); border-radius: .75rem; padding: .9rem; }
+.btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .35rem .8rem; border-radius: .5rem; border: 1px solid rgb(201 166 107 / .45); font-size: .85rem; cursor: pointer; background: transparent; text-decoration: none; }
+.btn:hover { background: rgb(201 166 107 / .14); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary, .btn[aria-pressed="true"] { background: var(--color-gold); color: var(--color-ink); border-color: var(--color-gold); font-weight: 600; }
+.btn-primary:hover, .btn[aria-pressed="true"]:hover { background: #d9b97f; }
+.field { background: var(--color-ink); border: 1px solid rgb(243 235 217 / .25); border-radius: .5rem; padding: .4rem .6rem; font-size: .85rem; color: var(--color-ivory); min-height: 2.25rem; max-width: 100%; }
+input[type="range"] { accent-color: var(--color-gold); width: 100%; }
+.label { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-gold); }
+.note { font-size: .78rem; line-height: 1.5; color: rgb(243 235 217 / .72); }
+table { border-collapse: collapse; width: 100%; font-size: .8rem; }
+th, td { border-bottom: 1px solid rgb(243 235 217 / .12); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+.maplibregl-ctrl-attrib, .maplibregl-popup-content { color: #111; }
+.pixel { image-rendering: pixelated; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

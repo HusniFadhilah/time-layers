@@ -1,0 +1,1890 @@
+[
+ {
+  "id": "sem-lawang-sewu",
+  "city": "semarang",
+  "name": "Lawang Sewu",
+  "historicalNames": [],
+  "type": "building",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      110.4101077,
+      -6.9845197
+     ],
+     [
+      110.410301,
+      -6.98447
+     ],
+     [
+      110.4107047,
+      -6.9844208
+     ],
+     [
+      110.411658,
+      -6.9843353
+     ],
+     [
+      110.4116956,
+      -6.9843353
+     ],
+     [
+      110.4117143,
+      -6.9842155
+     ],
+     [
+      110.4106066,
+      -6.9832251
+     ],
+     [
+      110.4101613,
+      -6.9836538
+     ],
+     [
+      110.4101426,
+      -6.9836964
+     ],
+     [
+      110.4101345,
+      -6.9837443
+     ],
+     [
+      110.4101305,
+      -6.984213
+     ],
+     [
+      110.4101077,
+      -6.9845197
+     ]
+    ]
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1907,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible",
+   "repurposed"
+  ],
+  "function": {
+   "en": "Colonial-era office complex, now a museum and heritage venue",
+   "id": "Kompleks kantor masa kolonial, kini museum dan cagar budaya"
+  },
+  "description": {
+   "en": "Construction began in 1904; building A was finished in 1907 and the rest in 1919. Japanese forces took it over in 1942. Listed as cultural heritage in 1992.",
+   "id": "Pembangunan dimulai 1904; gedung A selesai 1907 dan sisanya 1919. Diambil alih tentara Jepang pada 1942. Ditetapkan sebagai cagar budaya pada 1992."
+  },
+  "currentCondition": {
+   "en": "Restored; reopened in 2011",
+   "id": "Dipugar; diresmikan kembali pada 2011"
+  },
+  "sources": [
+   "wp-lawang",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [
+   {
+    "from": 1907,
+    "to": null,
+    "name": "Lawang Sewu",
+    "note": {
+     "en": "Building A complete, later wings 1919",
+     "id": "Gedung A selesai, sayap lain 1919"
+    },
+    "sources": [
+     "wp-lawang"
+    ]
+   }
+  ],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "sem-blenduk",
+  "city": "semarang",
+  "name": "Gereja Blenduk (GPIB Immanuel)",
+  "historicalNames": [
+   "Koepelkerk"
+  ],
+  "type": "worship",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.42746,
+    -6.96816
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 15,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1753,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Protestant church",
+   "id": "Gereja Protestan"
+  },
+  "description": {
+   "en": "Founded in 1753 with a joglo-style building, rebuilt in 1787 and renovated again from 1894.",
+   "id": "Didirikan 1753 dengan bangunan bergaya joglo, dibangun kembali 1787 dan direnovasi lagi mulai 1894."
+  },
+  "currentCondition": {
+   "en": "Standing",
+   "id": "Masih berdiri"
+  },
+  "sources": [
+   "wp-blenduk",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "sem-tawang",
+  "city": "semarang",
+  "name": "Stasiun Semarang Tawang",
+  "historicalNames": [],
+  "type": "station",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      110.427119,
+      -6.9648874
+     ],
+     [
+      110.4272508,
+      -6.9650427
+     ],
+     [
+      110.4274455,
+      -6.9648798
+     ],
+     [
+      110.4274724,
+      -6.9649115
+     ],
+     [
+      110.4279266,
+      -6.9645316
+     ],
+     [
+      110.4279635,
+      -6.9645751
+     ],
+     [
+      110.428091,
+      -6.9644685
+     ],
+     [
+      110.4280523,
+      -6.9644228
+     ],
+     [
+      110.4285102,
+      -6.9640399
+     ],
+     [
+      110.4283532,
+      -6.963855
+     ],
+     [
+      110.427119,
+      -6.9648874
+     ]
+    ]
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1914,
+   "precision": "day",
+   "date": "1914-06-01"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Main railway station",
+   "id": "Stasiun kereta api utama"
+  },
+  "description": {
+   "en": "Built by the Nederlandsch-Indische Spoorweg Maatschappij from April 1911 and opened on 1 June 1914. A polder was built in front of it in 1998 against flooding.",
+   "id": "Dibangun NIS mulai April 1911 dan diresmikan 1 Juni 1914. Polder dibangun di depannya pada 1998 untuk mengatasi banjir."
+  },
+  "currentCondition": {
+   "en": "In service",
+   "id": "Beroperasi"
+  },
+  "sources": [
+   "wp-tawang",
+   "wp-nis",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "sem-poncol",
+  "city": "semarang",
+  "name": "Stasiun Semarang Poncol",
+  "historicalNames": [],
+  "type": "station",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      110.4142573,
+      -6.9733283
+     ],
+     [
+      110.4143058,
+      -6.9733921
+     ],
+     [
+      110.4152531,
+      -6.9726837
+     ],
+     [
+      110.415236,
+      -6.9726612
+     ],
+     [
+      110.4153859,
+      -6.9725491
+     ],
+     [
+      110.4153545,
+      -6.9725077
+     ],
+     [
+      110.4142573,
+      -6.9733283
+     ]
+    ]
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "A",
+  "factKind": "scholarly",
+  "start": {
+   "year": 1914,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Railway station",
+   "id": "Stasiun kereta api"
+  },
+  "description": {
+   "en": "Completed in 1914; it took over the role of the older Pendrikan station.",
+   "id": "Selesai dibangun 1914; mengambil alih peran Stasiun Pendrikan."
+  },
+  "currentCondition": {
+   "en": "In service",
+   "id": "Beroperasi"
+  },
+  "sources": [
+   "unnes-rail",
+   "scs-pendrikan",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "sem-tugu-muda",
+  "city": "semarang",
+  "name": "Tugu Muda",
+  "historicalNames": [],
+  "type": "monument",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.40933,
+    -6.98432
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1953,
+   "precision": "day",
+   "date": "1953-05-20"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Independence struggle monument",
+   "id": "Monumen perjuangan kemerdekaan"
+  },
+  "description": {
+   "en": "Commemorates the Five-Day Battle of October 1945. A first stone was laid near the alun-alun in 1945; the project stalled and was restarted on the present site in 1951. Inaugurated by President Sukarno.",
+   "id": "Memperingati Pertempuran Lima Hari Oktober 1945. Batu pertama diletakkan dekat alun-alun pada 1945; proyek terbengkalai lalu dimulai lagi di lokasi sekarang pada 1951. Diresmikan Presiden Soekarno."
+  },
+  "currentCondition": {
+   "en": "Standing",
+   "id": "Masih berdiri"
+  },
+  "sources": [
+   "wp-tugumuda",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "sem-simpang-lima",
+  "city": "semarang",
+  "name": "Simpang Lima (Lapangan Pancasila)",
+  "historicalNames": [
+   "Lapangan Pancasila"
+  ],
+  "type": "square",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      110.4220601,
+      -6.9908513
+     ],
+     [
+      110.4220682,
+      -6.9909125
+     ],
+     [
+      110.4220849,
+      -6.9909854
+     ],
+     [
+      110.4221299,
+      -6.9910271
+     ],
+     [
+      110.4227874,
+      -6.9913814
+     ],
+     [
+      110.4228539,
+      -6.9914072
+     ],
+     [
+      110.4229746,
+      -6.9914279
+     ],
+     [
+      110.4230501,
+      -6.9914174
+     ],
+     [
+      110.4231097,
+      -6.9913862
+     ],
+     [
+      110.4231573,
+      -6.9913247
+     ],
+     [
+      110.4238441,
+      -6.9899339
+     ],
+     [
+      110.4238474,
+      -6.9898624
+     ],
+     [
+      110.4238424,
+      -6.9897993
+     ],
+     [
+      110.4238047,
+      -6.9897422
+     ],
+     [
+      110.4237374,
+      -6.9896901
+     ],
+     [
+      110.4230281,
+      -6.9893323
+     ],
+     [
+      110.4229423,
+      -6.9893238
+     ],
+     [
+      110.4228745,
+      -6.9893376
+     ],
+     [
+      110.422824,
+      -6.9893597
+     ],
+     [
+      110.4227811,
+      -6.9893965
+     ],
+     [
+      110.4227469,
+      -6.9894352
+     ],
+     [
+      110.4220709,
+      -6.9907809
+     ],
+     [
+      110.4220601,
+      -6.9908513
+     ]
+    ]
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 15,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1969,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Public square serving as the city's alun-alun",
+   "id": "Lapangan publik yang berfungsi sebagai alun-alun kota"
+  },
+  "description": {
+   "en": "Proposed by President Sukarno as a new alun-alun after the old one near Kauman was given over to commerce; built in 1969.",
+   "id": "Diusulkan Presiden Soekarno sebagai alun-alun baru setelah alun-alun lama di Kauman beralih fungsi menjadi pusat perbelanjaan; terwujud 1969."
+  },
+  "currentCondition": {
+   "en": "In use as a public square",
+   "id": "Dipakai sebagai lapangan publik"
+  },
+  "sources": [
+   "wp-simpanglima",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "sem-alun-kauman",
+  "city": "semarang",
+  "name": "Alun-alun Semarang (Kauman)",
+  "historicalNames": [],
+  "type": "square",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.4238,
+    -6.9722
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 150,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": null,
+  "end": {
+   "year": 1976,
+   "precision": "circa"
+  },
+  "lastDocumented": 1976,
+  "status": [
+   "demolished",
+   "uncertain",
+   "repurposed"
+  ],
+  "function": {
+   "en": "The city's former main square",
+   "id": "Alun-alun lama kota"
+  },
+  "description": {
+   "en": "The historic square near the Great Mosque of Kauman, later occupied by commercial buildings. A university thesis dates the conversion to 1976-1978. Its founding date is not documented in the sources used.",
+   "id": "Alun-alun bersejarah dekat Masjid Agung Kauman, kemudian ditempati bangunan komersial. Sebuah skripsi menempatkan alih fungsinya pada 1976-1978. Tahun pendiriannya tidak terdokumentasi dalam sumber yang dipakai."
+  },
+  "currentCondition": {
+   "en": "Built over; extent approximated",
+   "id": "Sudah terbangun; luasnya hanya perkiraan"
+  },
+  "sources": [
+   "wp-simpanglima",
+   "undip-alun"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Converted to commercial use.",
+    "id": "Beralih fungsi menjadi kawasan perdagangan."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "sem-samarang-nis",
+  "city": "semarang",
+  "name": "Stasiun Samarang NIS (Kemijen)",
+  "historicalNames": [
+   "Station Samarang",
+   "Kemidjen"
+  ],
+  "type": "station",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.43181,
+    -6.95482
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 250,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1867,
+   "precision": "day",
+   "date": "1867-08-10"
+  },
+  "end": {
+   "year": 1914,
+   "precision": "year"
+  },
+  "lastDocumented": 1914,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "Terminus of the first railway line in Indonesia",
+   "id": "Stasiun awal jalur kereta api pertama di Indonesia"
+  },
+  "description": {
+   "en": "Construction started on 17 June 1864 and the line to Tanggung opened to the public on 10 August 1867. Most station buildings were taken down from 1914 for the new alignment to Tawang. The marker is placed at the OpenStreetMap object for the former NIS workshop nearby.",
+   "id": "Mulai dibangun 17 Juni 1864 dan jalur ke Tanggung dibuka untuk umum 10 Agustus 1867. Sebagian besar bangunan dibongkar mulai 1914 untuk jalur baru ke Tawang. Penanda diletakkan pada objek OpenStreetMap bekas balai yasa NIS di dekatnya."
+  },
+  "currentCondition": {
+   "en": "Largely demolished; remains reported in the Kemijen area",
+   "id": "Sebagian besar dibongkar; sisa bangunan dilaporkan di kawasan Kemijen"
+  },
+  "sources": [
+   "wp-nis",
+   "tirto-kemijen"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Dismantled to build the new line to Tawang station.",
+    "id": "Dibongkar untuk membangun jalur rel baru ke Stasiun Tawang."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "sem-jurnatan",
+  "city": "semarang",
+  "name": "Stasiun Jurnatan",
+  "historicalNames": [
+   "Station Centraal Jurnatan",
+   "Djoernatan"
+  ],
+  "type": "station",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.4298,
+    -6.9697
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 250,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1882,
+   "precision": "year"
+  },
+  "end": {
+   "year": 1980,
+   "precision": "decade"
+  },
+  "lastDocumented": 1974,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "Central station of the Samarang-Joana steam tram",
+   "id": "Stasiun sentral trem uap Samarang-Joana"
+  },
+  "description": {
+   "en": "Built by SJS in 1882 and replaced in 1913 by a larger building with a steel-and-glass roof. The tram line closed in 1940, the station in 1974, and it was demolished in the early 1980s.",
+   "id": "Dibangun SJS pada 1882 dan diganti pada 1913 dengan bangunan besar beratap baja dan kaca. Jalur trem ditutup 1940, stasiun ditutup 1974, dan dibongkar awal 1980-an."
+  },
+  "currentCondition": {
+   "en": "A shophouse complex stands on the site",
+   "id": "Kompleks pertokoan berdiri di bekas lokasinya"
+  },
+  "sources": [
+   "wp-jurnatan"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Closed, then demolished and replaced by shops.",
+    "id": "Ditutup, lalu dibongkar dan diganti pertokoan."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "sem-pendrikan",
+  "city": "semarang",
+  "name": "Stasiun Pendrikan (SCS)",
+  "historicalNames": [
+   "Station Pendrikan"
+  ],
+  "type": "station",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.4115,
+    -6.9765
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 700,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1897,
+   "precision": "day",
+   "date": "1897-05-02"
+  },
+  "end": {
+   "year": 1914,
+   "precision": "day",
+   "date": "1914-08-06"
+  },
+  "lastDocumented": 1914,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "Main station of the Semarang-Cirebon steam tram",
+   "id": "Stasiun utama trem uap Semarang-Cirebon"
+  },
+  "description": {
+   "en": "Opened 2 May 1897 in Pendrikan Lor and closed 6 August 1914 when Poncol station took over. No coordinates are given by the source: the marker indicates the neighbourhood only.",
+   "id": "Dibuka 2 Mei 1897 di Pendrikan Lor dan ditutup 6 Agustus 1914 saat perannya diambil Stasiun Poncol. Sumber tidak memberi koordinat: penanda hanya menunjukkan kelurahannya."
+  },
+  "currentCondition": {
+   "en": "No longer in existence as a station",
+   "id": "Sudah tidak ada sebagai stasiun"
+  },
+  "sources": [
+   "scs-pendrikan"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Replaced by the larger Poncol station.",
+    "id": "Digantikan Stasiun Poncol yang lebih besar."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "sem-vijfhoek",
+  "city": "semarang",
+  "name": "Benteng De Vijfhoek & town walls",
+  "historicalNames": [
+   "De Vijfhoek van Samarang"
+  ],
+  "type": "fort",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.4252,
+    -6.9678
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 200,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1679,
+   "precision": "circa"
+  },
+  "end": {
+   "year": 1824,
+   "precision": "year"
+  },
+  "lastDocumented": 1824,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "VOC pentagonal fort and later town fortification",
+   "id": "Benteng segi lima VOC dan kemudian tembok kota"
+  },
+  "description": {
+   "en": "A pentagonal VOC fort beside the Semarang river, later absorbed into the fortified European town. Accounts disagree on the fort's own dates (one gives 1677-1741, another an enlargement in 1756); they agree the fortifications were removed in 1824.",
+   "id": "Benteng VOC segi lima di tepi Kali Semarang, kemudian menyatu dengan kota Eropa berbenteng. Sumber berbeda soal masa benteng (ada yang menyebut 1677-1741, ada perluasan 1756); sepakat bahwa fortifikasi dibongkar 1824."
+  },
+  "currentCondition": {
+   "en": "Demolished; foundations reported found in 2014",
+   "id": "Dibongkar; fondasi dilaporkan ditemukan pada 2014"
+  },
+  "sources": [
+   "wp-kotalama",
+   "amerta-vijfhoek",
+   "jp-fortress",
+   "gnfi-vijfhoek"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "The fortifications were considered unsuited to the fast-growing town.",
+    "id": "Fortifikasi dianggap tidak sesuai dengan perkembangan kota yang pesat."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "sem-kota-lama",
+  "city": "semarang",
+  "name": "Kota Lama Semarang",
+  "historicalNames": [
+   "Europeesche Buurt",
+   "Outstadt"
+  ],
+  "type": "district",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      110.4246,
+      -6.9705
+     ],
+     [
+      110.4312,
+      -6.9705
+     ],
+     [
+      110.4312,
+      -6.9655
+     ],
+     [
+      110.4246,
+      -6.9655
+     ],
+     [
+      110.4246,
+      -6.9705
+     ]
+    ]
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 100,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1678,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Colonial trading quarter, now a heritage district",
+   "id": "Kawasan dagang kolonial, kini kawasan cagar budaya"
+  },
+  "description": {
+   "en": "Grew around the VOC presence after the 1678 agreement with Mataram. The boundary shown is an approximate study envelope, not the legal heritage zone.",
+   "id": "Tumbuh di sekitar kehadiran VOC setelah perjanjian dengan Mataram 1678. Batas yang ditampilkan adalah perkiraan area kajian, bukan zona cagar budaya resmi."
+  },
+  "currentCondition": {
+   "en": "Heritage district",
+   "id": "Kawasan cagar budaya"
+  },
+  "sources": [
+   "wp-kotalama"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "yk-keraton",
+  "city": "yogyakarta",
+  "name": "Keraton Yogyakarta",
+  "historicalNames": [],
+  "type": "palace",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.3642,
+    -7.8053
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 100,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1756,
+   "precision": "day",
+   "date": "1756-10-07"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Seat of the Sultanate",
+   "id": "Istana Kesultanan"
+  },
+  "description": {
+   "en": "Sultan Hamengkubuwono I moved into the palace on 7 October 1756. It remains the seat of the reigning sultan.",
+   "id": "Sultan Hamengkubuwono I menempati keraton pada 7 Oktober 1756. Hingga kini menjadi kediaman sultan."
+  },
+  "currentCondition": {
+   "en": "Standing and in use",
+   "id": "Berdiri dan digunakan"
+  },
+  "sources": [
+   "wp-yogya",
+   "indotravel-yk"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "yk-tugu-golong-gilig",
+  "city": "yogyakarta",
+  "name": "Tugu Golong-Gilig (original form)",
+  "historicalNames": [
+   "Golong-Gilig"
+  ],
+  "type": "monument",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.36707,
+    -7.78291
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 20,
+  "geometryEvidence": "B",
+  "recordEvidence": "A",
+  "factKind": "official",
+  "start": {
+   "year": 1755,
+   "precision": "year"
+  },
+  "end": {
+   "year": 1867,
+   "precision": "day",
+   "date": "1867-06-10"
+  },
+  "lastDocumented": 1867,
+  "status": [
+   "demolished"
+  ],
+  "function": {
+   "en": "Marker on the axis between Mount Merapi, the Keraton and the sea",
+   "id": "Penanda sumbu Merapi, Keraton, dan laut selatan"
+  },
+  "description": {
+   "en": "A cylindrical shaft topped by a sphere, reported as about 25 m tall. It collapsed in the earthquake of 10 June 1867.",
+   "id": "Tiang silinder berpuncak bulat, dilaporkan setinggi sekitar 25 m. Runtuh akibat gempa 10 Juni 1867."
+  },
+  "currentCondition": {
+   "en": "Lost; replaced on the same spot",
+   "id": "Hilang; diganti di titik yang sama"
+  },
+  "sources": [
+   "jogja-tugu",
+   "antara-tugu",
+   "wp-tugu-yk",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Collapsed in an earthquake.",
+    "id": "Runtuh akibat gempa bumi."
+   },
+   "verified": true
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Cylinder and sphere drawn at the reported height of about 25 m; diameter is assumed.",
+    "id": "Silinder dan bola digambar pada tinggi yang dilaporkan sekitar 25 m; diameternya asumsi."
+   },
+   "heightM": 25
+  }
+ },
+ {
+  "id": "yk-tugu",
+  "city": "yogyakarta",
+  "name": "Tugu Pal Putih",
+  "historicalNames": [
+   "De Witte Paal",
+   "Tugu Jogja"
+  ],
+  "type": "monument",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.36707,
+    -7.78291
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "A",
+  "factKind": "official",
+  "start": {
+   "year": 1889,
+   "precision": "day",
+   "date": "1889-10-03"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible",
+   "renamed"
+  ],
+  "function": {
+   "en": "City landmark",
+   "id": "Penanda kota"
+  },
+  "description": {
+   "en": "Rebuilt in a new, shorter form (about 15 m) and inaugurated on 3 October 1889.",
+   "id": "Dibangun kembali dengan bentuk baru yang lebih pendek (sekitar 15 m), diresmikan 3 Oktober 1889."
+  },
+  "currentCondition": {
+   "en": "Standing",
+   "id": "Masih berdiri"
+  },
+  "sources": [
+   "jogja-tugu",
+   "antara-tugu",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "yk-vredeburg",
+  "city": "yogyakarta",
+  "name": "Benteng Vredeburg",
+  "historicalNames": [],
+  "type": "fort",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.36633,
+    -7.80015
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1760,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible",
+   "renamed",
+   "repurposed"
+  ],
+  "function": {
+   "en": "Former Dutch fort, now a museum",
+   "id": "Bekas benteng Belanda, kini museum"
+  },
+  "description": {
+   "en": "Requested in 1760 by the Dutch governor of Java's north coast. Destroyed in the 1867 earthquake, rebuilt and renamed Vredeburg. Museum established 1987.",
+   "id": "Diminta pada 1760 oleh gubernur Belanda pesisir utara Jawa. Hancur akibat gempa 1867, dibangun kembali dan diberi nama Vredeburg. Museum ditetapkan 1987."
+  },
+  "currentCondition": {
+   "en": "Museum",
+   "id": "Museum"
+  },
+  "sources": [
+   "wp-vredeburg",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "yk-st-lempuyangan",
+  "city": "yogyakarta",
+  "name": "Stasiun Lempuyangan",
+  "historicalNames": [
+   "Djocja Lempoejangan"
+  ],
+  "type": "station",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.37534,
+    -7.79007
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1872,
+   "precision": "day",
+   "date": "1872-03-02"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "First railway station in the city",
+   "id": "Stasiun kereta api pertama di kota"
+  },
+  "description": {
+   "en": "Inaugurated on 2 March 1872 by the private NIS company.",
+   "id": "Diresmikan 2 Maret 1872 oleh perusahaan swasta NIS."
+  },
+  "currentCondition": {
+   "en": "In service",
+   "id": "Beroperasi"
+  },
+  "sources": [
+   "wp-st-lpn",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "yk-st-tugu",
+  "city": "yogyakarta",
+  "name": "Stasiun Yogyakarta (Tugu)",
+  "historicalNames": [
+   "Djocja Toegoe"
+  ],
+  "type": "station",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.3635,
+    -7.7892
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 60,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1887,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Main railway station",
+   "id": "Stasiun utama"
+  },
+  "description": {
+   "en": "Opened in 1887 with the Staatsspoorwegen line. Sources give different days (2 May and 20 July).",
+   "id": "Dibuka 1887 bersama jalur Staatsspoorwegen. Sumber menyebut tanggal berbeda (2 Mei dan 20 Juli)."
+  },
+  "currentCondition": {
+   "en": "In service",
+   "id": "Beroperasi"
+  },
+  "sources": [
+   "wp-st-tugu"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "yk-taman-sari",
+  "city": "yogyakarta",
+  "name": "Taman Sari",
+  "historicalNames": [],
+  "type": "palace",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    110.35915,
+    -7.81003
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 20,
+  "geometryEvidence": "B",
+  "recordEvidence": "A",
+  "factKind": "official",
+  "start": {
+   "year": 1758,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Royal water garden",
+   "id": "Taman air kerajaan"
+  },
+  "description": {
+   "en": "Royal bathing complex built in 1758 under Hamengkubuwono I. Parts survive as ruins.",
+   "id": "Kompleks pemandian kerajaan dibangun 1758 pada masa Hamengkubuwono I. Sebagian tersisa sebagai puing."
+  },
+  "currentCondition": {
+   "en": "Partly restored, partly ruined",
+   "id": "Sebagian dipugar, sebagian puing"
+  },
+  "sources": [
+   "indotravel-yk",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "jkt-castle",
+  "city": "jakarta",
+  "name": "Kasteel Batavia",
+  "historicalNames": [
+   "Castle of Batavia"
+  ],
+  "type": "fort",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.8106,
+    -6.1276
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 200,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1619,
+   "precision": "circa"
+  },
+  "end": {
+   "year": 1809,
+   "precision": "year"
+  },
+  "lastDocumented": 1809,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "VOC headquarters in Asia",
+   "id": "Pusat administrasi VOC di Asia"
+  },
+  "description": {
+   "en": "Fort at the mouth of the Ciliwung, administrative centre of the VOC. Demolished in 1809 under Governor-General Daendels; the material was reused in Weltevreden. The start year shown reflects the founding of Batavia and is approximate.",
+   "id": "Benteng di muara Ciliwung, pusat administrasi VOC. Dibongkar 1809 atas perintah Gubernur Jenderal Daendels; materialnya dipakai di Weltevreden. Tahun awal mengacu pada berdirinya Batavia dan bersifat perkiraan."
+  },
+  "currentCondition": {
+   "en": "Demolished",
+   "id": "Dibongkar"
+  },
+  "sources": [
+   "wp-castle",
+   "wp-amsterdam"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Demolished to supply building material for the new seat at Weltevreden.",
+    "id": "Dibongkar sebagai bahan bangunan pusat pemerintahan baru di Weltevreden."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "jkt-amsterdam-gate",
+  "city": "jakarta",
+  "name": "Amsterdamse Poort",
+  "historicalNames": [
+   "Pinangpoort"
+  ],
+  "type": "gate",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.8115,
+    -6.1306
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 150,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": null,
+  "end": {
+   "year": 1950,
+   "precision": "year"
+  },
+  "lastDocumented": 1950,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "South gate of the castle square",
+   "id": "Gerbang selatan lapangan kastel"
+  },
+  "description": {
+   "en": "The one part of the castle complex that outlived the 1809 demolition; removed completely in 1950.",
+   "id": "Satu-satunya bagian kompleks kastel yang selamat dari pembongkaran 1809; dihapus seluruhnya pada 1950."
+  },
+  "currentCondition": {
+   "en": "Demolished",
+   "id": "Dibongkar"
+  },
+  "sources": [
+   "wp-amsterdam",
+   "wp-kotatua"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "jkt-harmonie",
+  "city": "jakarta",
+  "name": "Sociëteit de Harmonie",
+  "historicalNames": [
+   "Harmonie Club"
+  ],
+  "type": "building",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.821246,
+    -6.167927
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 40,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1810,
+   "precision": "circa"
+  },
+  "end": {
+   "year": 1985,
+   "precision": "year"
+  },
+  "lastDocumented": 1985,
+  "status": [
+   "demolished"
+  ],
+  "function": {
+   "en": "Social club of the colonial elite",
+   "id": "Klub sosial elite kolonial"
+  },
+  "description": {
+   "en": "Neoclassical clubhouse commissioned in 1810 and demolished in 1985.",
+   "id": "Gedung klub bergaya neoklasik yang mulai dirancang 1810 dan dibongkar 1985."
+  },
+  "currentCondition": {
+   "en": "Demolished",
+   "id": "Dibongkar"
+  },
+  "sources": [
+   "wp-harmonie"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "disappearance": {
+   "reason": {
+    "en": "Demolished for road widening and parking.",
+    "id": "Dibongkar untuk pelebaran jalan dan tempat parkir."
+   },
+   "verified": false
+  },
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "jkt-bastion-zeeburg",
+  "city": "jakarta",
+  "name": "Bastion Zeeburg",
+  "historicalNames": [],
+  "type": "fort",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.807639,
+    -6.126119
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 100,
+  "geometryEvidence": "D",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1635,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 1635,
+  "status": [
+   "demolished",
+   "uncertain"
+  ],
+  "function": {
+   "en": "Bastion of the Batavia city wall",
+   "id": "Bastion tembok kota Batavia"
+  },
+  "description": {
+   "en": "A city-wall bastion dated 1632-1635. It is listed as demolished; the demolition year is not given.",
+   "id": "Bastion tembok kota bertarikh 1632-1635. Tercatat sudah dibongkar; tahunnya tidak disebutkan."
+  },
+  "currentCondition": {
+   "en": "Demolished; date not documented",
+   "id": "Dibongkar; tahun tidak terdokumentasi"
+  },
+  "sources": [
+   "wp-colonial"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ],
+  "reconstruction": {
+   "method": {
+    "en": "Simplified envelope; the real plan and height are not known from the sources used.",
+    "id": "Selubung sederhana; denah dan tinggi asli tidak diketahui dari sumber yang dipakai."
+   },
+   "heightM": null
+  }
+ },
+ {
+  "id": "jkt-cityhall",
+  "city": "jakarta",
+  "name": "Stadhuis (Jakarta History Museum)",
+  "historicalNames": [
+   "Stadhuis van Batavia",
+   "Museum Fatahillah"
+  ],
+  "type": "building",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.81329,
+    -6.13516
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1710,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible",
+   "repurposed"
+  ],
+  "function": {
+   "en": "City hall of Batavia, now a museum",
+   "id": "Balai kota Batavia, kini museum"
+  },
+  "description": {
+   "en": "The present building was completed in 1710 as the city hall of Batavia.",
+   "id": "Bangunan sekarang selesai 1710 sebagai balai kota Batavia."
+  },
+  "currentCondition": {
+   "en": "Museum",
+   "id": "Museum"
+  },
+  "sources": [
+   "wp-museum",
+   "wp-jkt-timeline",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "jkt-sion",
+  "city": "jakarta",
+  "name": "Gereja Sion",
+  "historicalNames": [],
+  "type": "worship",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.81783,
+    -6.13813
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "A",
+  "factKind": "official",
+  "start": {
+   "year": 1695,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Protestant church",
+   "id": "Gereja Protestan"
+  },
+  "description": {
+   "en": "Built in 1695 and still in use.",
+   "id": "Dibangun 1695 dan masih digunakan."
+  },
+  "currentCondition": {
+   "en": "Standing",
+   "id": "Masih berdiri"
+  },
+  "sources": [
+   "indotravel-jkt",
+   "wp-jkt-timeline",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "jkt-kota-station",
+  "city": "jakarta",
+  "name": "Stasiun Jakarta Kota",
+  "historicalNames": [
+   "Beos",
+   "Batavia Zuid (predecessor)"
+  ],
+  "type": "station",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.81462,
+    -6.13758
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1929,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "Railway terminus",
+   "id": "Stasiun terminus"
+  },
+  "description": {
+   "en": "The current building dates from 1929 and succeeded Batavia Zuid station.",
+   "id": "Bangunan sekarang berasal dari 1929, menggantikan Stasiun Batavia Zuid."
+  },
+  "currentCondition": {
+   "en": "In service",
+   "id": "Beroperasi"
+  },
+  "sources": [
+   "jp-halls",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ },
+ {
+  "id": "jkt-monas",
+  "city": "jakarta",
+  "name": "Monumen Nasional",
+  "historicalNames": [],
+  "type": "monument",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    106.82717,
+    -6.1754
+   ]
+  },
+  "crs": "EPSG:4326",
+  "uncertaintyM": 10,
+  "geometryEvidence": "B",
+  "recordEvidence": "D",
+  "factKind": "reference",
+  "start": {
+   "year": 1975,
+   "precision": "year"
+  },
+  "end": null,
+  "lastDocumented": 2026,
+  "status": [
+   "visible"
+  ],
+  "function": {
+   "en": "National monument",
+   "id": "Monumen nasional"
+  },
+  "description": {
+   "en": "Work began in 1961 and the monument opened to the public in 1975.",
+   "id": "Pembangunan dimulai 1961 dan dibuka untuk umum pada 1975."
+  },
+  "currentCondition": {
+   "en": "Standing",
+   "id": "Masih berdiri"
+  },
+  "sources": [
+   "wp-jkt-timeline",
+   "indotravel-jkt",
+   "osm"
+  ],
+  "assets": [],
+  "versions": [],
+  "changeHistory": [
+   {
+    "version": 1,
+    "date": "2026-12-31",
+    "note": "Initial record compiled from the listed sources"
+   }
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+# Versions used to build the bundled data
+numpy==2.5.3
+rasterio==1.5.2
+pyproj==3.8.0
+shapely==2.2.0
+scikit-learn==1.9.1
+pillow==13.0.0.post1
+mapbox-vector-tile==2.3.0
+pytest==9.1.1

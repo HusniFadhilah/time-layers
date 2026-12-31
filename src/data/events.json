@@ -1,0 +1,527 @@
+[
+ {
+  "id": "s1",
+  "city": "semarang",
+  "year": 1678,
+  "precision": "year",
+  "title": {
+   "en": "VOC–Mataram agreement",
+   "id": "Perjanjian VOC–Mataram"
+  },
+  "text": {
+   "en": "An agreement dated 15 January 1678 opened the way for the VOC in Semarang.",
+   "id": "Perjanjian tertanggal 15 Januari 1678 membuka jalan bagi VOC di Semarang."
+  },
+  "kind": "reference",
+  "category": "founding",
+  "sources": [
+   "wp-kotalama"
+  ],
+  "featureId": "sem-kota-lama"
+ },
+ {
+  "id": "s2",
+  "city": "semarang",
+  "year": 1753,
+  "precision": "year",
+  "title": {
+   "en": "Blenduk Church founded",
+   "id": "Gereja Blenduk berdiri"
+  },
+  "text": {
+   "en": "The first church building was in joglo style.",
+   "id": "Bangunan gereja pertama bergaya joglo."
+  },
+  "kind": "reference",
+  "category": "building",
+  "sources": [
+   "wp-blenduk"
+  ],
+  "featureId": "sem-blenduk"
+ },
+ {
+  "id": "s3",
+  "city": "semarang",
+  "year": 1824,
+  "precision": "year",
+  "title": {
+   "en": "Town fortifications removed",
+   "id": "Benteng kota dibongkar"
+  },
+  "text": {
+   "en": "The fortifications around the European town were demolished.",
+   "id": "Fortifikasi di sekeliling kota Eropa dibongkar."
+  },
+  "kind": "reference",
+  "category": "demolition",
+  "sources": [
+   "wp-kotalama",
+   "jp-fortress"
+  ],
+  "featureId": "sem-vijfhoek"
+ },
+ {
+  "id": "s4",
+  "city": "semarang",
+  "year": 1867,
+  "precision": "year",
+  "title": {
+   "en": "First railway line opens",
+   "id": "Jalur kereta pertama dibuka"
+  },
+  "text": {
+   "en": "Samarang–Tanggung opened to the public on 10 August.",
+   "id": "Jalur Samarang–Tanggung dibuka untuk umum 10 Agustus."
+  },
+  "kind": "reference",
+  "category": "transport",
+  "sources": [
+   "wp-nis"
+  ],
+  "featureId": "sem-samarang-nis"
+ },
+ {
+  "id": "s5",
+  "city": "semarang",
+  "year": 1882,
+  "precision": "year",
+  "title": {
+   "en": "Steam tram station at Jurnatan",
+   "id": "Stasiun trem Jurnatan"
+  },
+  "text": {
+   "en": "SJS built its station, the hub of the city tram.",
+   "id": "SJS membangun stasiunnya, pusat trem kota."
+  },
+  "kind": "reference",
+  "category": "transport",
+  "sources": [
+   "wp-jurnatan"
+  ],
+  "featureId": "sem-jurnatan"
+ },
+ {
+  "id": "s6",
+  "city": "semarang",
+  "year": 1907,
+  "precision": "year",
+  "title": {
+   "en": "Lawang Sewu building A complete",
+   "id": "Gedung A Lawang Sewu selesai"
+  },
+  "text": {
+   "en": "The remaining buildings followed by 1919.",
+   "id": "Gedung lainnya menyusul hingga 1919."
+  },
+  "kind": "reference",
+  "category": "building",
+  "sources": [
+   "wp-lawang"
+  ],
+  "featureId": "sem-lawang-sewu"
+ },
+ {
+  "id": "s7",
+  "city": "semarang",
+  "year": 1914,
+  "precision": "year",
+  "title": {
+   "en": "Tawang station opens",
+   "id": "Stasiun Tawang diresmikan"
+  },
+  "text": {
+   "en": "Opened 1 June; the old station was largely dismantled.",
+   "id": "Diresmikan 1 Juni; stasiun lama sebagian besar dibongkar."
+  },
+  "kind": "reference",
+  "category": "transport",
+  "sources": [
+   "wp-tawang",
+   "wp-nis"
+  ],
+  "featureId": "sem-tawang"
+ },
+ {
+  "id": "s8",
+  "city": "semarang",
+  "year": 1945,
+  "precision": "year",
+  "title": {
+   "en": "Five-Day Battle of Semarang",
+   "id": "Pertempuran Lima Hari di Semarang"
+  },
+  "text": {
+   "en": "Fighting between Semarang youth and a Japanese battalion, 14–19 October.",
+   "id": "Pertempuran pemuda Semarang melawan batalion Jepang, 14–19 Oktober."
+  },
+  "kind": "reference",
+  "category": "political",
+  "sources": [
+   "wp-tugumuda"
+  ],
+  "featureId": "sem-tugu-muda"
+ },
+ {
+  "id": "s9",
+  "city": "semarang",
+  "year": 1953,
+  "precision": "year",
+  "title": {
+   "en": "Tugu Muda inaugurated",
+   "id": "Tugu Muda diresmikan"
+  },
+  "text": {
+   "en": "Inaugurated by President Sukarno on 20 May.",
+   "id": "Diresmikan Presiden Soekarno pada 20 Mei."
+  },
+  "kind": "reference",
+  "category": "heritage",
+  "sources": [
+   "wp-tugumuda"
+  ],
+  "featureId": "sem-tugu-muda"
+ },
+ {
+  "id": "s10",
+  "city": "semarang",
+  "year": 1969,
+  "precision": "year",
+  "title": {
+   "en": "Pancasila Field at Simpang Lima",
+   "id": "Lapangan Pancasila di Simpang Lima"
+  },
+  "text": {
+   "en": "The new city square was completed.",
+   "id": "Alun-alun baru kota terwujud."
+  },
+  "kind": "reference",
+  "category": "building",
+  "sources": [
+   "wp-simpanglima"
+  ],
+  "featureId": "sem-simpang-lima"
+ },
+ {
+  "id": "s11",
+  "city": "semarang",
+  "year": 1980,
+  "precision": "decade",
+  "title": {
+   "en": "Jurnatan station demolished",
+   "id": "Stasiun Jurnatan dibongkar"
+  },
+  "text": {
+   "en": "Demolished in the early 1980s; shops were built on the site.",
+   "id": "Dibongkar awal 1980-an; pertokoan dibangun di lokasinya."
+  },
+  "kind": "reference",
+  "category": "demolition",
+  "sources": [
+   "wp-jurnatan"
+  ],
+  "featureId": "sem-jurnatan"
+ },
+ {
+  "id": "s12",
+  "city": "semarang",
+  "year": 1992,
+  "precision": "year",
+  "title": {
+   "en": "Lawang Sewu listed as heritage",
+   "id": "Lawang Sewu menjadi cagar budaya"
+  },
+  "text": {
+   "en": "Designated as cultural heritage.",
+   "id": "Ditetapkan sebagai cagar budaya."
+  },
+  "kind": "reference",
+  "category": "heritage",
+  "sources": [
+   "wp-lawang"
+  ],
+  "featureId": "sem-lawang-sewu"
+ },
+ {
+  "id": "s13",
+  "city": "semarang",
+  "year": 1998,
+  "precision": "year",
+  "title": {
+   "en": "Flood polder built at Tawang",
+   "id": "Polder dibangun di Tawang"
+  },
+  "text": {
+   "en": "A polder in front of the station to counter flooding.",
+   "id": "Polder di depan stasiun untuk mengatasi banjir."
+  },
+  "kind": "reference",
+  "category": "disaster",
+  "sources": [
+   "wp-tawang"
+  ],
+  "featureId": "sem-tawang"
+ },
+ {
+  "id": "y1",
+  "city": "yogyakarta",
+  "year": 1755,
+  "precision": "year",
+  "title": {
+   "en": "Tugu Golong-Gilig erected",
+   "id": "Tugu Golong-Gilig didirikan"
+  },
+  "text": {
+   "en": "Built by Sultan Hamengkubuwono I.",
+   "id": "Dibangun Sultan Hamengkubuwono I."
+  },
+  "kind": "official",
+  "category": "building",
+  "sources": [
+   "jogja-tugu",
+   "wp-tugu-yk"
+  ],
+  "featureId": "yk-tugu-golong-gilig"
+ },
+ {
+  "id": "y2",
+  "city": "yogyakarta",
+  "year": 1756,
+  "precision": "year",
+  "title": {
+   "en": "The Sultan moves into the Keraton",
+   "id": "Sultan menempati Keraton"
+  },
+  "text": {
+   "en": "Hamengkubuwono I moved in on 7 October.",
+   "id": "Hamengkubuwono I mulai menempati pada 7 Oktober."
+  },
+  "kind": "reference",
+  "category": "founding",
+  "sources": [
+   "wp-yogya"
+  ],
+  "featureId": "yk-keraton"
+ },
+ {
+  "id": "y3",
+  "city": "yogyakarta",
+  "year": 1867,
+  "precision": "year",
+  "title": {
+   "en": "Great earthquake",
+   "id": "Gempa besar"
+  },
+  "text": {
+   "en": "The 10 June earthquake brought down the Tugu and destroyed the old fort.",
+   "id": "Gempa 10 Juni merobohkan Tugu dan menghancurkan benteng lama."
+  },
+  "kind": "official",
+  "category": "disaster",
+  "sources": [
+   "jogja-tugu",
+   "wp-vredeburg"
+  ],
+  "featureId": "yk-tugu-golong-gilig"
+ },
+ {
+  "id": "y4",
+  "city": "yogyakarta",
+  "year": 1872,
+  "precision": "year",
+  "title": {
+   "en": "Railway reaches the city",
+   "id": "Kereta api masuk kota"
+  },
+  "text": {
+   "en": "Lempuyangan station inaugurated on 2 March.",
+   "id": "Stasiun Lempuyangan diresmikan 2 Maret."
+  },
+  "kind": "reference",
+  "category": "transport",
+  "sources": [
+   "wp-st-lpn"
+  ],
+  "featureId": "yk-st-lempuyangan"
+ },
+ {
+  "id": "y5",
+  "city": "yogyakarta",
+  "year": 1887,
+  "precision": "year",
+  "title": {
+   "en": "Tugu station opens",
+   "id": "Stasiun Tugu dibuka"
+  },
+  "text": {
+   "en": "Opened with the Staatsspoorwegen line.",
+   "id": "Dibuka bersama jalur Staatsspoorwegen."
+  },
+  "kind": "reference",
+  "category": "transport",
+  "sources": [
+   "wp-st-tugu"
+  ],
+  "featureId": "yk-st-tugu"
+ },
+ {
+  "id": "y6",
+  "city": "yogyakarta",
+  "year": 1889,
+  "precision": "year",
+  "title": {
+   "en": "Tugu rebuilt",
+   "id": "Tugu dibangun kembali"
+  },
+  "text": {
+   "en": "Inaugurated on 3 October in a new form.",
+   "id": "Diresmikan 3 Oktober dengan bentuk baru."
+  },
+  "kind": "official",
+  "category": "building",
+  "sources": [
+   "jogja-tugu"
+  ],
+  "featureId": "yk-tugu"
+ },
+ {
+  "id": "j1",
+  "city": "jakarta",
+  "year": 1695,
+  "precision": "year",
+  "title": {
+   "en": "Sion Church built",
+   "id": "Gereja Sion dibangun"
+  },
+  "text": {
+   "en": "Still in use today.",
+   "id": "Masih digunakan hingga kini."
+  },
+  "kind": "official",
+  "category": "building",
+  "sources": [
+   "indotravel-jkt"
+  ],
+  "featureId": "jkt-sion"
+ },
+ {
+  "id": "j2",
+  "city": "jakarta",
+  "year": 1710,
+  "precision": "year",
+  "title": {
+   "en": "City Hall completed",
+   "id": "Balai kota selesai"
+  },
+  "text": {
+   "en": "The building that now houses the Jakarta History Museum.",
+   "id": "Gedung yang kini menjadi Museum Sejarah Jakarta."
+  },
+  "kind": "reference",
+  "category": "building",
+  "sources": [
+   "wp-museum"
+  ],
+  "featureId": "jkt-cityhall"
+ },
+ {
+  "id": "j3",
+  "city": "jakarta",
+  "year": 1809,
+  "precision": "year",
+  "title": {
+   "en": "Batavia Castle demolished",
+   "id": "Kastel Batavia dibongkar"
+  },
+  "text": {
+   "en": "Material reused for Weltevreden.",
+   "id": "Materialnya dipakai untuk Weltevreden."
+  },
+  "kind": "reference",
+  "category": "demolition",
+  "sources": [
+   "wp-castle"
+  ],
+  "featureId": "jkt-castle"
+ },
+ {
+  "id": "j4",
+  "city": "jakarta",
+  "year": 1929,
+  "precision": "year",
+  "title": {
+   "en": "Jakarta Kota station building",
+   "id": "Gedung Stasiun Jakarta Kota"
+  },
+  "text": {
+   "en": "Successor to Batavia Zuid station.",
+   "id": "Pengganti Stasiun Batavia Zuid."
+  },
+  "kind": "reference",
+  "category": "transport",
+  "sources": [
+   "jp-halls"
+  ],
+  "featureId": "jkt-kota-station"
+ },
+ {
+  "id": "j5",
+  "city": "jakarta",
+  "year": 1950,
+  "precision": "year",
+  "title": {
+   "en": "Amsterdam Gate removed",
+   "id": "Amsterdamse Poort dihapus"
+  },
+  "text": {
+   "en": "The last remnant of the castle area disappeared.",
+   "id": "Sisa terakhir kawasan kastel hilang."
+  },
+  "kind": "reference",
+  "category": "demolition",
+  "sources": [
+   "wp-kotatua"
+  ],
+  "featureId": "jkt-amsterdam-gate"
+ },
+ {
+  "id": "j6",
+  "city": "jakarta",
+  "year": 1975,
+  "precision": "year",
+  "title": {
+   "en": "Monas opens to the public",
+   "id": "Monas dibuka untuk umum"
+  },
+  "text": {
+   "en": "Construction had begun in 1961.",
+   "id": "Pembangunan dimulai 1961."
+  },
+  "kind": "reference",
+  "category": "building",
+  "sources": [
+   "indotravel-jkt",
+   "wp-jkt-timeline"
+  ],
+  "featureId": "jkt-monas"
+ },
+ {
+  "id": "j7",
+  "city": "jakarta",
+  "year": 1985,
+  "precision": "year",
+  "title": {
+   "en": "Harmonie building demolished",
+   "id": "Gedung Harmonie dibongkar"
+  },
+  "text": {
+   "en": "Removed for road widening and parking.",
+   "id": "Dibongkar demi pelebaran jalan dan parkir."
+  },
+  "kind": "reference",
+  "category": "demolition",
+  "sources": [
+   "wp-harmonie"
+  ],
+  "featureId": "jkt-harmonie"
+ }
+]
