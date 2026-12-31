@@ -1,0 +1,130 @@
+[
+ {
+  "asset_id": "way/345181044",
+  "name": "Shopping Centre Johar",
+  "anchor_lonlat": [
+   110.4249302,
+   -6.9711138
+  ],
+  "anchor_height_m": 4.85,
+  "crs": "EPSG:32749",
+  "vertical_datum": "EGM2008 orthometric height (Copernicus GLO-30)",
+  "transform": {
+   "translation_utm": [
+    436760.16,
+    9229731.28,
+    4.837
+   ],
+   "rotation_deg": 0,
+   "scale": 1
+  },
+  "valid_from": 1994,
+  "valid_to": null,
+  "geometry_version": "1",
+  "texture_version": "none (flat materials)",
+  "evidence": [
+   "osm"
+  ],
+  "method": "see fidelity and height_method in footprints.geojson",
+  "fidelity": "D",
+  "license": "ODbL 1.0 (footprint-derived)"
+ },
+ {
+  "asset_id": "way/1418750680",
+  "name": "Gereja Blenduk (GPIB Immanuel)",
+  "anchor_lonlat": [
+   110.4274808,
+   -6.9681626
+  ],
+  "anchor_height_m": 4.73,
+  "crs": "EPSG:32749",
+  "vertical_datum": "EGM2008 orthometric height (Copernicus GLO-30)",
+  "transform": {
+   "translation_utm": [
+    436760.16,
+    9229731.28,
+    4.837
+   ],
+   "rotation_deg": 0,
+   "scale": 1
+  },
+  "valid_from": 1753,
+  "valid_to": null,
+  "geometry_version": "1",
+  "texture_version": "none (flat materials)",
+  "evidence": [
+   "osm",
+   "bayuaji2015",
+   "moedjiono2011",
+   "aisya",
+   "visitjateng",
+   "wp_blenduk",
+   "idntimes"
+  ],
+  "method": "see fidelity and height_method in footprints.geojson",
+  "fidelity": "C",
+  "license": "ODbL 1.0 (footprint-derived)"
+ },
+ {
+  "asset_id": "way/342907139",
+  "name": "Gedung Jiwasraya (ex NILLMIJ)",
+  "anchor_lonlat": [
+   110.427367,
+   -6.9686674
+  ],
+  "anchor_height_m": 4.88,
+  "crs": "EPSG:32749",
+  "vertical_datum": "EGM2008 orthometric height (Copernicus GLO-30)",
+  "transform": {
+   "translation_utm": [
+    436760.16,
+    9229731.28,
+    4.837
+   ],
+   "rotation_deg": 0,
+   "scale": 1
+  },
+  "valid_from": 1916,
+  "valid_to": null,
+  "geometry_version": "1",
+  "texture_version": "none (flat materials)",
+  "evidence": [
+   "osm",
+   "nillmij_blog"
+  ],
+  "method": "see fidelity and height_method in footprints.geojson",
+  "fidelity": "D",
+  "license": "ODbL 1.0 (footprint-derived)"
+ },
+ {
+  "asset_id": "way/340412397",
+  "name": "Gedung Marba",
+  "anchor_lonlat": [
+   110.4278953,
+   -6.9685604
+  ],
+  "anchor_height_m": 4.99,
+  "crs": "EPSG:32749",
+  "vertical_datum": "EGM2008 orthometric height (Copernicus GLO-30)",
+  "transform": {
+   "translation_utm": [
+    436760.16,
+    9229731.28,
+    4.837
+   ],
+   "rotation_deg": 0,
+   "scale": 1
+  },
+  "valid_from": 1894,
+  "valid_to": null,
+  "geometry_version": "1",
+  "texture_version": "none (flat materials)",
+  "evidence": [
+   "osm",
+   "indraswara"
+  ],
+  "method": "see fidelity and height_method in footprints.geojson",
+  "fidelity": "D",
+  "license": "ODbL 1.0 (footprint-derived)"
+ }
+]

@@ -53,7 +53,7 @@ Browser tests ran in Chrome with software WebGL, with every external host blocke
 - Some metadata, method notes and export footers are English only.
 - Modern footprints cover only the historic-core window of each city.
 - Scenario model is uncalibrated.
-- Not deployed.
+- Deployed on Vercel from `main`: https://time-layers-sigma.vercel.app
 
 ## Suggested next steps
 1. Obtain licensed photographs and maps (KITLV/Leiden, ANRI, Wikimedia Commons), with per-item rights records.

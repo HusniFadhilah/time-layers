@@ -1,0 +1,34 @@
+"""Checks on the delivered Reality Engine files. Run after the pipeline: pytest -q scripts/reality"""
+import json, struct
+from pathlib import Path
+
+P = Path(__file__).resolve().parents[2] / "public" / "reality"
+
+def glb_json(path):
+    data = path.read_bytes()
+    magic, version, length = struct.unpack("<4sII", data[:12])
+    assert magic == b"glTF" and version == 2 and length == len(data)
+    n, kind = struct.unpack("<I4s", data[12:20])
+    assert kind == b"JSON"
+    return json.loads(data[20:20 + n])
+
+def test_blend_is_real():
+    head = (P / "TIME_LAYERS_CITY.blend").read_bytes()[:7]
+    assert head == b"BLENDER" or head[:4] == b"\x28\xb5\x2f\xfd"  # plain or zstd-compressed
+
+def test_glb_carries_temporal_metadata():
+    for lod in (0, 1):
+        extras = [n.get("extras", {}) for n in glb_json(P / f"kota_lama_lod{lod}.glb")["nodes"]]
+        assert any(e.get("layer") == "terrain" for e in extras)
+        assert any(e.get("group") == "church" and e.get("valid_from") == 1895 for e in extras)
+        assert any(e.get("valid_to") == 1894 for e in extras)
+
+def test_validation_results():
+    v = json.loads((P / "validation.json").read_text())
+    assert v["assets_missing_metadata"] == 0
+    assert v["footprint_fidelity_to_source"]["max_m"] < 0.01
+    assert all(r["exists"] for r in v["renders"].values()) and len(v["renders"]) == 6
+
+def test_no_google_content_in_manifest():
+    urls = [s["url"] for s in json.loads((P / "sources.json").read_text()).values()]
+    assert not any("google.com" in u for u in urls)

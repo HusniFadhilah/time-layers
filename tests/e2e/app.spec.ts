@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => expect(errors).toEqual([]));
 
-const ROUTES = ["/", "/explore/", "/place/", "/time-machine/", "/compare/", "/lost/", "/ghost/", "/evolution/", "/future/", "/stories/", "/georeference/", "/collections/", "/community/", "/sources/", "/about/"];
+const ROUTES = ["/", "/explore/", "/place/", "/time-machine/", "/compare/", "/lost/", "/ghost/", "/evolution/", "/future/", "/stories/", "/georeference/", "/collections/", "/community/", "/sources/", "/about/", "/reality/", "/google-3d/"];
 
 for (const r of ROUTES)
   test(`route ${r} renders in both languages without horizontal overflow on a phone`, async ({ page }) => {
@@ -45,6 +45,7 @@ test("time machine: map, years, inspector with sources, export, saved view", asy
   await expect(page.getByTestId("inspector")).toContainText(/Source|source/);
   expect(await downloaded(page, /GeoJSON/)).toMatch(/\.geojson$/);
   await page.getByRole("button", { name: /Save view/i }).click();
+  await expect(page.getByText("Saved to My Collections")).toBeVisible(); // the write is async: leaving early drops it
   await page.goto("/collections/");
   await expect(page.getByTestId("collections").getByRole("link")).toHaveCount(1);
 });
@@ -144,4 +145,29 @@ test("3D scene builds with WebGL and structures can be selected from the list", 
   await expect(page.getByTestId("scene3d")).toHaveAttribute("data-state", "ready", { timeout: 40_000 });
   await page.getByTestId("feature-list").getByRole("button", { name: /Jurnatan/ }).click();
   await expect(page.getByTestId("inspector")).toContainText("Jurnatan");
+});
+
+test("reality engine: model loads, periods change, a building shows its evidence", async ({ page }) => {
+  await page.goto("/reality/");
+  const viewer = page.getByTestId("reality-viewer");
+  await expect(viewer).toHaveAttribute("data-status", "ready", { timeout: 60_000 });
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await page.waitForTimeout(2500);
+  const box = (await viewer.locator("canvas").boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByTestId("asset-info")).toContainText("GPIB Immanuel");
+  await page.getByTestId("periods").getByRole("button", { name: "1850" }).click();
+  await expect(page.getByTestId("period-note")).toContainText("without the towers");
+  await expect(page.getByTestId("periods").getByRole("button", { name: "1756" })).toBeDisabled();
+  await expect(page.getByTestId("renders").locator("img").first()).toHaveAttribute("src", /renders/);
+});
+
+test("google 3d page draws nothing and calls nobody until a key is given", async ({ page }) => {
+  const google: string[] = [];
+  page.on("request", (r) => { if (/google/.test(new URL(r.url()).hostname)) google.push(r.url()); });
+  await page.goto("/google-3d/");
+  await expect(page.getByRole("button", { name: "Load" })).toBeDisabled();
+  await expect(page.getByTestId("google-host")).toBeEmpty();
+  await expect(page.locator(".maplibregl-map, canvas")).toHaveCount(0);
+  expect(google).toEqual([]);
 });

@@ -1,0 +1,24 @@
+{
+ "crs": "EPSG:32749",
+ "origin_utm": [
+  436760.16,
+  9229731.28
+ ],
+ "origin_lonlat": [
+  110.427488,
+  -6.968172
+ ],
+ "origin_height_m": 4.837,
+ "vertical_datum": "EGM2008 orthometric height (Copernicus GLO-30)",
+ "units": "metres",
+ "axes": "x = grid east, y = grid north, z = up",
+ "grid_convergence_deg": 0.0695,
+ "bbox_lonlat": [
+  110.4238,
+  -6.9712,
+  110.4312,
+  -6.9657
+ ],
+ "gltf_axes": "x = east, y = up, z = south (glTF Y-up)",
+ "to_utm": "easting = origin_utm[0] + x; northing = origin_utm[1] - z; height = origin_height_m + y"
+}

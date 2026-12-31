@@ -1,0 +1,96 @@
+"""Export GLB (two levels of detail) plus GeoJSON, anchors and the web manifest from the .blend.
+The .blend is only read; objects are merged in memory to keep browser draw calls low."""
+import json, shutil, sys
+from collections import defaultdict
+import bpy
+from pyproj import Transformer
+from config import BLEND, PUBLIC, OUT, ROOT, ACCESSED, BBOX
+
+scene_data = json.loads((OUT / "scene.json").read_text())
+evidence = json.loads((ROOT / "reality" / "evidence.json").read_text())
+facts = json.loads((OUT / "model_facts.json").read_text())
+meta = scene_data["meta"]
+inv = Transformer.from_crs(meta["crs"], "EPSG:4326", always_xy=True)
+SKIP = {"02_BUILDING_FOOTPRINTS", "11_LIGHTING", "12_CAMERAS", "13_CONTROL_POINTS", "14_VALIDATION_REFERENCES"}
+KEYS = ("group", "fidelity", "valid_from", "valid_to")
+
+def export(path, lod):
+    bpy.ops.wm.open_mainfile(filepath=str(BLEND / "TIME_LAYERS_CITY.blend"))
+    groups = defaultdict(list)
+    for o in list(bpy.data.objects):
+        col = o.users_collection[0].name
+        drop = o.type != "MESH" or col in SKIP
+        if lod == 1 and not drop:
+            drop = o.get("part") in ("openings", "cornice", "plinth") or (o.get("part") == "roof" and o.get("fidelity") != None and o.get("valid_from") is None)
+        if drop:
+            bpy.data.objects.remove(o)
+            continue
+        separate = o.get("group") == "building" and o.get("valid_from") is not None
+        key = ((o.get("asset_id") if separate else None), *[o.get(k) for k in KEYS], o.data.materials[0].name)
+        if o.get("group") is None:
+            key = (o.name,)
+        groups[key].append(o)
+    merged = bpy.data.collections.new("export")
+    bpy.context.scene.collection.children.link(merged)
+    for n, (key, objs) in enumerate(groups.items()):
+        verts, faces = [], []
+        for o in objs:
+            base = len(verts)
+            mw = o.matrix_world
+            verts += [tuple(mw @ v.co) for v in o.data.vertices]
+            faces += [[base + i for i in p.vertices] for p in o.data.polygons]
+        first = objs[0]
+        me = bpy.data.meshes.new(f"m{n}")
+        me.from_pydata(verts, [], faces)
+        me.materials.append(first.data.materials[0])
+        new = bpy.data.objects.new(f"n{n}", me)
+        merged.objects.link(new)
+        for k in (*KEYS, "asset_id"):
+            if first.get(k) is not None and (k != "asset_id" or first.get("group") == "church" or first.get("valid_from") is not None):
+                new[k] = first[k]
+        if first.get("group") is None:
+            new["layer"] = first.name
+        for o in objs:
+            bpy.data.objects.remove(o)
+    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_extras=True, export_yup=True,
+                              export_cameras=False, export_lights=False, export_apply=False)
+    return len(groups)
+
+PUBLIC.mkdir(parents=True, exist_ok=True)
+counts = {lod: export(PUBLIC / f"kota_lama_lod{lod}.glb", lod) for lod in (0, 1)}
+shutil.copy(BLEND / "TIME_LAYERS_CITY.blend", PUBLIC / "TIME_LAYERS_CITY.blend")
+
+def ll(x, y):
+    lon, lat = inv.transform(x + meta["origin_utm"][0], y + meta["origin_utm"][1])
+    return [round(lon, 7), round(lat, 7)]
+
+features = [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[ll(*p) for p in b["ring"] + b["ring"][:1]]]},
+             "properties": {**{k: b[k] for k in ("id", "name", "dataset", "height", "height_method", "start", "start_note", "sources")},
+                            "fidelity": "C" if b["slug"] == "blenduk" else b["fidelity"]}}
+            for b in scene_data["buildings"]]
+(PUBLIC / "footprints.geojson").write_text(json.dumps({"type": "FeatureCollection", "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors, Overture Maps Foundation", "features": features}, ensure_ascii=False))
+
+anchors = []
+for b in scene_data["buildings"]:
+    if b["start"] is None:
+        continue
+    anchors.append({"asset_id": b["id"], "name": b["name"], "anchor_lonlat": b["lonlat"], "anchor_height_m": round(b["base"] + meta["origin_height_m"], 2),
+        "crs": meta["crs"], "vertical_datum": meta["vertical_datum"], "transform": {"translation_utm": meta["origin_utm"] + [meta["origin_height_m"]], "rotation_deg": 0, "scale": 1},
+        "valid_from": b["start"], "valid_to": None, "geometry_version": "1", "texture_version": "none (flat materials)",
+        "evidence": b["sources"], "method": "see fidelity and height_method in footprints.geojson", "fidelity": "C" if b["slug"] == "blenduk" else b["fidelity"],
+        "license": "ODbL 1.0 (footprint-derived)"})
+(PUBLIC / "anchors.json").write_text(json.dumps(anchors, indent=1, ensure_ascii=False))
+(PUBLIC / "georeference.json").write_text(json.dumps({**meta, "gltf_axes": "x = east, y = up, z = south (glTF Y-up)",
+    "to_utm": "easting = origin_utm[0] + x; northing = origin_utm[1] - z; height = origin_height_m + y"}, indent=1))
+
+renders = json.loads((OUT / "render_log.json").read_text()) if (OUT / "render_log.json").exists() else {}
+(PUBLIC / "pilot.json").write_text(json.dumps({
+    "meta": meta, "generated": ACCESSED, "facts": facts, "periods": evidence["periods"], "sources": evidence["sources"],
+    "buildings": [{"id": b["id"], "n": b["name"], "r": [[round(x, 1), round(y, 1)] for x, y in b["ring"]], "h": b["height"], "m": b["height_method"],
+                   "f": "C" if b["slug"] == "blenduk" else b["fidelity"], "s": b["sources"], "from": b["start"], "note": b["start_note"], "c": b["confidence"]}
+                  for b in scene_data["buildings"]],
+    "renders": renders,
+    "downloads": [{"file": f.name, "bytes": f.stat().st_size} for f in sorted(PUBLIC.iterdir()) if f.suffix in (".glb", ".blend", ".geojson") or f.name in ("anchors.json", "georeference.json")],
+}, ensure_ascii=False))
+print(counts, [(f.name, f.stat().st_size) for f in PUBLIC.iterdir() if f.is_file()])

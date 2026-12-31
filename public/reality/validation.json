@@ -1,0 +1,121 @@
+{
+ "footprint_fidelity_to_source": {
+  "vertices": 5471,
+  "rmse_m": 0.0004,
+  "max_m": 0.0007,
+  "meaning": "How faithfully the .blend keeps the source coordinates. Not accuracy against the ground."
+ },
+ "assets_missing_metadata": 0,
+ "collections": {
+  "01_TERRAIN": 1,
+  "02_BUILDING_FOOTPRINTS": 1102,
+  "03_LANDMARK_BUILDINGS": 123,
+  "04_CONTEXT_BUILDINGS": 2198,
+  "05_ROADS": 2,
+  "06_RAILWAYS": 1,
+  "07_RIVERS": 5,
+  "08_COASTLINE": 0,
+  "09_VEGETATION": 8,
+  "10_HISTORICAL_ASSETS": 23,
+  "11_LIGHTING": 1,
+  "12_CAMERAS": 5,
+  "13_CONTROL_POINTS": 1,
+  "14_VALIDATION_REFERENCES": 1
+ },
+ "glb": {
+  "lod0": {
+   "meshes": 47,
+   "triangles": 60837,
+   "terrain_extent_error_m": 0.0,
+   "bytes": 3431284
+  },
+  "lod1": {
+   "meshes": 39,
+   "triangles": 44879,
+   "terrain_extent_error_m": 0.0,
+   "bytes": 2607760
+  }
+ },
+ "elevation_agreement_glo30_vs_srtm": {
+  "samples": 540,
+  "mean_difference_m": -3.22,
+  "rmse_m": 4.39,
+  "p95_abs_m": 8.22,
+  "note": "SRTM is EGM96 and GLO-30 is EGM2008; both are surface models that include roofs and trees."
+ },
+ "overlapping_footprint_pairs_over_2m2": 0,
+ "renders": {
+  "aerial": {
+   "file": "renders/aerial.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1920,
+   "height": 1080,
+   "samples": 48,
+   "seconds": 87.5,
+   "year_shown": 2026,
+   "bytes": 235628,
+   "exists": true
+  },
+  "landmark": {
+   "file": "renders/landmark.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1200,
+   "samples": 64,
+   "seconds": 116.6,
+   "year_shown": 2026,
+   "bytes": 134911,
+   "exists": true
+  },
+  "street": {
+   "file": "renders/street.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1200,
+   "samples": 64,
+   "seconds": 82.7,
+   "year_shown": 2026,
+   "bytes": 91904,
+   "exists": true
+  },
+  "now": {
+   "file": "renders/now.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1100,
+   "samples": 56,
+   "seconds": 104.8,
+   "year_shown": 2026,
+   "bytes": 143359,
+   "exists": true
+  },
+  "then_1850": {
+   "file": "renders/then_1850.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 1600,
+   "height": 1100,
+   "samples": 56,
+   "seconds": 73.4,
+   "year_shown": 1850,
+   "bytes": 67931,
+   "exists": true
+  },
+  "aerial_4k": {
+   "file": "renders/aerial_4k.jpg",
+   "engine": "Cycles CPU",
+   "blender": "5.3.1",
+   "width": 3840,
+   "height": 2160,
+   "samples": 32,
+   "seconds": 249.7,
+   "year_shown": 2026,
+   "bytes": 603389,
+   "exists": true
+  }
+ }
+}

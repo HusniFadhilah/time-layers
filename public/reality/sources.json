@@ -1,0 +1,93 @@
+{
+ "osm": {
+  "title": "OpenStreetMap extract of the study area",
+  "institution": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/#map=18/-6.96815/110.42740",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "accessed": "2026-12-31",
+  "note": "Footprints, tags, roads, rail, water. Positional accuracy not stated."
+ },
+ "overture": {
+  "title": "Overture Maps buildings, release 2026-12-16.0",
+  "institution": "Overture Maps Foundation (OpenStreetMap, Google Open Buildings, Microsoft ML Buildings)",
+  "url": "https://docs.overturemaps.org/attribution/",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+  "accessed": "2026-12-31",
+  "note": "Machine-derived footprints where OSM has none. Google Open Buildings is a separately licensed open dataset, not Google Maps content."
+ },
+ "glo30": {
+  "title": "Copernicus DEM GLO-30",
+  "institution": "European Space Agency / Airbus",
+  "url": "https://registry.opendata.aws/copernicus-dem/",
+  "license": "Copernicus DEM licence (free use with attribution)",
+  "attribution": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "accessed": "2026-12-31",
+  "note": "Surface model at about 30 m (includes roofs and trees). Heights relative to EGM2008."
+ },
+ "bayuaji2015": {
+  "title": "Aplikasi Fotogrametri Jarak Dekat untuk Pemodelan 3D Gereja Blenduk Semarang",
+  "institution": "Bayuaji, Suprayogi & Sasmito, Jurnal Geodesi Undip 4(2), 2015",
+  "url": "https://ejournal3.undip.ac.id/index.php/geodesi/article/download/8517/8281",
+  "license": "Cited for facts only; no content reproduced",
+  "accessed": "2026-12-31",
+  "note": "Total-station distances. The paper does not state the end points of each distance."
+ },
+ "moedjiono2011": {
+  "title": "Article on Gereja Blenduk, MODUL 2011",
+  "institution": "Moedjiono & Indriastjario, Universitas Diponegoro",
+  "url": "https://ejournal.undip.ac.id/index.php/modul/article/download/1458/1223",
+  "license": "Cited for facts only",
+  "accessed": "2026-12-31",
+  "note": "Plan, dome, lantern, towers, portico, windows."
+ },
+ "aisya": {
+  "title": "Karakter Spasial Bangunan Gereja Blenduk (GPIB Immanuel) Semarang",
+  "institution": "Aisya, Antariksa & Suryasari, Universitas Brawijaya",
+  "url": "https://arsitektur.studentjournal.ub.ac.id/index.php/jma/article/view/210/204",
+  "license": "Cited for facts only",
+  "accessed": "2026-12-31",
+  "note": "Renovation history, ceiling and sill heights."
+ },
+ "visitjateng": {
+  "title": "Blenduk Church",
+  "institution": "Central Java provincial tourism site",
+  "url": "https://visitjawatengah.jatengprov.go.id/en/destinations/blenduk-church",
+  "license": "Cited for facts only",
+  "accessed": "2026-12-31",
+  "note": "1756 city map shows a different massing; rebuilt 1894-1895."
+ },
+ "wp_blenduk": {
+  "title": "Blenduk Church",
+  "institution": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Blenduk_Church",
+  "license": "CC BY-SA 4.0 (cited for facts only)",
+  "accessed": "2026-12-31",
+  "note": "States the dome was added in 1894, which conflicts with Aisya et al."
+ },
+ "idntimes": {
+  "title": "Info Wisata Gereja Blenduk",
+  "institution": "IDN Times",
+  "url": "https://www.idntimes.com/travel/destination/gereja-blenduk-1-00-cqkqh-hn20dq",
+  "license": "Cited for facts only",
+  "accessed": "2026-12-31",
+  "note": "Colours: brick-red dome, white walls."
+ },
+ "indraswara": {
+  "title": "Kajian Konservasi Gedung Marba",
+  "institution": "M. Sahid Indraswara, MODUL, Universitas Diponegoro",
+  "url": "https://ejournal.undip.ac.id/index.php/modul/article/download/1456/1221",
+  "license": "Cited for facts only",
+  "accessed": "2026-12-31",
+  "note": "Dates Marba to about 1894 'according to several opinions'; brick and timber; tiled gable and hip roofs."
+ },
+ "nillmij_blog": {
+  "title": "NILLMIJ building, first modern-style building in Semarang",
+  "institution": "Personal blog (low reliability)",
+  "url": "https://yogifajri.blogspot.com/2011/02/nillmij-building-first-modern-style.html",
+  "license": "Cited for facts only",
+  "accessed": "2026-12-31",
+  "note": "Gives 1916 and Thomas Karsten."
+ }
+}

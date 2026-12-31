@@ -53,3 +53,27 @@ python3 scripts/build-data-sources-doc.py
 ## Honesty rules the app follows
 
 Each record carries an evidence class (A recorded source, B geographic observation, C reconstruction, D approximation, E speculative future). Missing data is shown as missing. No image is generated and presented as historical.
+
+## Reality Engine (Kota Lama Semarang pilot)
+
+`/reality/` shows a digital twin built in Blender from open data; `/google-3d/` is a separate page that
+loads Google's photorealistic 3D map with the visitor's own API key (untested with a key). Google content
+never enters the .blend, GLB or renders. Geographic accuracy has not been evaluated.
+
+The viewer works from the committed files in `public/reality/`. To rebuild them (Python 3.13):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r scripts/reality/requirements.txt
+cd scripts/reality
+../../.venv/bin/python acquire_authorized_data.py
+../../.venv/bin/python prepare_geospatial_data.py
+../../.venv/bin/python build_blender_scene.py
+../../.venv/bin/python render_cycles.py        # CPU, several minutes
+../../.venv/bin/python export_glb.py           # after rendering, so the page lists the renders
+../../.venv/bin/python validate_outputs.py
+../../.venv/bin/python -m pytest -q .
+```
+
+Downloaded inputs (`reality/data/`) and the working .blend (`reality/blender/`) are not committed;
+upstream data changes over time, so a rebuild can differ. Evidence and sources: `reality/evidence.json`,
+reports in `reality/reports/`.

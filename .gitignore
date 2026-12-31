@@ -9,3 +9,8 @@ playwright-report/
 __pycache__/
 .pytest_cache/
 public/vendor/
+
+# Reality Engine inputs are re-downloadable
+reality/data/
+reality/blender/
+.venv/

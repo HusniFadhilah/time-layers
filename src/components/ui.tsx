@@ -64,7 +64,7 @@ export function useQuery(key: string, fallback: string): [string, (v: string) =>
 const NAV: [string, string, string][] = [
   ["/explore/", "Explore the World", "Jelajahi Dunia"], ["/place/", "Location Explorer", "Penjelajah Lokasi"], ["/time-machine/", "Time Machine", "Mesin Waktu"],
   ["/compare/", "Then and Now", "Dulu dan Kini"], ["/lost/", "Lost World", "Dunia yang Hilang"], ["/ghost/", "Ghost Architecture", "Arsitektur Bayangan"],
-  ["/evolution/", "Urban Evolution Lab", "Lab Evolusi Kota"], ["/future/", "Future Layers", "Lapisan Masa Depan"], ["/stories/", "Historical Stories", "Cerita Sejarah"],
+  ["/reality/", "Reality Engine 3D", "Reality Engine 3D"], ["/google-3d/", "Google 3D view", "Tampilan 3D Google"], ["/evolution/", "Urban Evolution Lab", "Lab Evolusi Kota"], ["/future/", "Future Layers", "Lapisan Masa Depan"], ["/stories/", "Historical Stories", "Cerita Sejarah"],
   ["/georeference/", "Map Alignment", "Penyelarasan Peta"], ["/collections/", "My Collections", "Koleksi Saya"], ["/community/", "Community Contributions", "Kontribusi Komunitas"],
   ["/sources/", "Sources and Methodology", "Sumber dan Metodologi"], ["/about/", "About", "Tentang"],
 ];
